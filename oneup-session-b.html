@@ -12,7 +12,7 @@
     <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/assets/css/main.css?v=1797460476" type="text/css">
+    <link rel="stylesheet" href="/assets/css/main.css?v=1797460789" type="text/css">
 
     <link rel="icon" type="image/x-icon" href="/favicon.ico" crossorigin="use-credentials">
 
@@ -137,12 +137,12 @@
     
     
     
-    <a href="#session-01" class="session-slide is-active">
+    <a href="#session-09" class="session-slide is-active">
         <picture>
-            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-01-still-01-mobile.jpg">
-            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-01-still-01-desktop.jpg" draggable="false" alt="Pixelated rainbow pattern swirling like an eye">
+            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-09-still-01-mobile.jpg">
+            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-09-still-01-desktop.jpg" draggable="false" alt="Rows of white tilted slabs on black">
         </picture>
-        <span class="session-slide-caption">Session 01</span>
+        <span class="session-slide-caption">Session 09</span>
     </a>
     
     
@@ -228,12 +228,12 @@
     
     
     
-    <a href="#session-09" class="session-slide" tabindex="-1" aria-hidden="true">
+    <a href="#session-13" class="session-slide" tabindex="-1" aria-hidden="true">
         <picture>
-            <source media="screen and (max-width: 799px)" data-srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-09-still-01-mobile.jpg">
-            <img data-src="/assets/keynotes/oneup-session-b/oneup-session-b-09-still-01-desktop.jpg" draggable="false" alt="Rows of white tilted slabs on black">
+            <source media="screen and (max-width: 799px)" data-srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-13-still-01-mobile.jpg">
+            <img data-src="/assets/keynotes/oneup-session-b/oneup-session-b-13-still-01-desktop.jpg" draggable="false" alt="Rows of small squares in grey, blue and brown">
         </picture>
-        <span class="session-slide-caption">Session 09</span>
+        <span class="session-slide-caption">Session 13</span>
     </a>
     
     
@@ -241,12 +241,12 @@
     
     
     
-    <a href="#session-13" class="session-slide" tabindex="-1" aria-hidden="true">
+    <a href="#session-01" class="session-slide" tabindex="-1" aria-hidden="true">
         <picture>
-            <source media="screen and (max-width: 799px)" data-srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-13-still-01-mobile.jpg">
-            <img data-src="/assets/keynotes/oneup-session-b/oneup-session-b-13-still-01-desktop.jpg" draggable="false" alt="Rows of small squares in grey, blue and brown">
+            <source media="screen and (max-width: 799px)" data-srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-01-still-01-mobile.jpg">
+            <img data-src="/assets/keynotes/oneup-session-b/oneup-session-b-01-still-01-desktop.jpg" draggable="false" alt="Pixelated rainbow pattern swirling like an eye">
         </picture>
-        <span class="session-slide-caption">Session 13</span>
+        <span class="session-slide-caption">Session 01</span>
     </a>
     
     <!-- shared style: .pause-dot in _sass/_marks.scss. Shown by the script, only when the header rotates -->
@@ -257,7 +257,7 @@
 (function () {
     var header = document.getElementById('session-header');
     var slides = header.querySelectorAll('.session-slide');
-    var HOLD_MS = 5600, FADE_MS = 1600;
+    var HOLD_MS = 3300, FADE_MS = 1600;
     var activeIndex = 0, previousIndex = 0, lastSwitchTime = 0, rotationTimer = null;
     var isOnScreen = true, isHeld = false, isPaused = false;
     var pauseButton = header.querySelector('.pause-dot');
@@ -317,11 +317,7 @@
         window.location.hash = slides[previousIndex].getAttribute('href');
     });
 
-    if (window.matchMedia('(hover: hover)').matches) {
-        // the image holds still under the mouse, the dot does not: there only the click counts
-        header.addEventListener('mouseover', function (event) { event.target === pauseButton ? release() : hold(); });
-        header.addEventListener('mouseleave', release);
-    }
+    // Runs on its own, also under the mouse. Only the dot, or reaching a slide by keyboard, stops it
     header.addEventListener('focusin', function (event) { if (event.target.matches(':focus-visible')) hold(); });
     header.addEventListener('focusout', release);
     document.addEventListener('visibilitychange', updateRotation);
@@ -370,9 +366,25 @@
 <!-- Series page: optional chapters, then sessions. Data: _data/oneup_*.json, styles: _sass/_sessions.scss -->
 
 
-<!-- Thumbnail links to sessions. Needs include.sessions and include.media_folder -->
+<!-- Jump links to all chapters; include.current marks the one you are in -->
+<nav class="chapter-links" aria-label="Chapters">
+    
+    <a href="#colour">Colour</a>
+    
+    <a href="#monochrome-structure">Monochrome and Structure</a>
+    
+</nav>
 
-<nav class="session-index in-fives" aria-label="All sessions">
+
+
+<section class="chapter" id="colour">
+    <header class="container chapter-label">
+        <h2>Colour</h2>
+        
+    </header>
+    <!-- Thumbnail links to sessions. Needs include.sessions and include.media_folder -->
+
+<nav class="session-index" aria-label="Colour">
     
     <a href="#session-01">
         <img src="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-01-still-01-mobile.jpg"
@@ -395,13 +407,6 @@
         <span>Session 03</span>
     </a>
     
-    <a href="#session-04">
-        <img src="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-04-still-01-mobile.jpg"
-             width="1920" height="1080"
-             loading="lazy" decoding="async" draggable="false" alt="Bright woven square tilted on black">
-        <span>Session 04</span>
-    </a>
-    
     <a href="#session-05">
         <img src="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-05-still-01-mobile.jpg"
              width="1920" height="1080"
@@ -409,18 +414,481 @@
         <span>Session 05</span>
     </a>
     
-    <a href="#session-06">
-        <img src="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-06-still-01-mobile.jpg"
-             width="1920" height="1080"
-             loading="lazy" decoding="async" draggable="false" alt="Black and white shards bursting from the centre">
-        <span>Session 06</span>
-    </a>
-    
     <a href="#session-07">
         <img src="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-07-still-01-mobile.jpg"
              width="640" height="480"
              loading="lazy" decoding="async" draggable="false" alt="Vertical blocks in red, blue, green and cream">
         <span>Session 07</span>
+    </a>
+    
+    <a href="#session-10">
+        <img src="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-10-still-01-mobile.jpg"
+             width="640" height="480"
+             loading="lazy" decoding="async" draggable="false" alt="Pixelated arrow in cyan, green and blue">
+        <span>Session 10</span>
+    </a>
+    
+</nav>
+
+    
+    
+
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<section class="session" id="session-01">
+    <div class="container session-label">
+        <h3>Session 01</h3>
+        <a class="session-share" href="/s/b01" aria-label="Share session 01" title="Share"
+           data-address="https://character.vision/s/b01?utm_source=share" data-title="oneUpSession B 01">
+            <svg viewBox="0 0 16 16" width="32" height="32" aria-hidden="true" focusable="false"><path d="M8 10V1.5M4.8 4.6 8 1.5l3.2 3.1M4.5 7H2.5v7.5h11V7h-2"/></svg>
+        </a>
+        <span class="session-share-status" role="status"></span>
+        <p>31 July 2026, 4:19 min</p>
+    </div>
+
+    <div class="session-video" data-flashes="true">
+        <video playsinline muted loop preload="none" tabindex="0"
+               width="640" height="480"
+               aria-label="oneUpSession B 01, Colour, silent video excerpt. Press Enter to play or pause."
+               poster="/assets/keynotes/oneup-session-b/oneup-session-b-01_splash.jpg"
+               src="/assets/keynotes/oneup-session-b/oneup-session-b-01.mp4"></video>
+        <button type="button" class="session-play" aria-label="Play (flashing images), session 01">Play (flashing images)</button>
+    </div>
+
+    <div class="session-stills">
+        
+        <picture>
+            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-01-still-01-mobile.jpg">
+            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-01-still-01-desktop.jpg"
+                 width="640" height="480"
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 01, Colour, still 1 of 6: Pixelated rainbow pattern swirling like an eye">
+        </picture>
+        
+        <picture>
+            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-01-still-02-mobile.jpg">
+            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-01-still-02-desktop.jpg"
+                 width="640" height="480"
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 01, Colour, still 2 of 6: Violet, blue and red bands bent into an arrow">
+        </picture>
+        
+        <picture>
+            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-01-still-03-mobile.jpg">
+            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-01-still-03-desktop.jpg"
+                 width="640" height="480"
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 01, Colour, still 3 of 6: Violet ring with stepped edges on black">
+        </picture>
+        
+        <picture>
+            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-01-still-04-mobile.jpg">
+            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-01-still-04-desktop.jpg"
+                 width="640" height="480"
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 01, Colour, still 4 of 6: Black block with wavy edges on green">
+        </picture>
+        
+        <picture>
+            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-01-still-05-mobile.jpg">
+            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-01-still-05-desktop.jpg"
+                 width="640" height="480"
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 01, Colour, still 5 of 6: Small black block on bright orange">
+        </picture>
+        
+        <picture>
+            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-01-still-06-mobile.jpg">
+            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-01-still-06-desktop.jpg"
+                 width="640" height="480"
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 01, Colour, still 6 of 6: Large blue block with a small dark centre">
+        </picture>
+        
+    </div>
+</section>
+
+    
+    
+
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<section class="session" id="session-02">
+    <div class="container session-label">
+        <h3>Session 02</h3>
+        <a class="session-share" href="/s/b02" aria-label="Share session 02" title="Share"
+           data-address="https://character.vision/s/b02?utm_source=share" data-title="oneUpSession B 02">
+            <svg viewBox="0 0 16 16" width="32" height="32" aria-hidden="true" focusable="false"><path d="M8 10V1.5M4.8 4.6 8 1.5l3.2 3.1M4.5 7H2.5v7.5h11V7h-2"/></svg>
+        </a>
+        <span class="session-share-status" role="status"></span>
+        <p>27 July 2026, 25:32 min</p>
+    </div>
+
+    <div class="session-video" data-flashes="false">
+        <video playsinline muted loop preload="none" tabindex="0"
+               width="1280" height="720"
+               aria-label="oneUpSession B 02, Colour, silent video excerpt. Press Enter to play or pause."
+               poster="/assets/keynotes/oneup-session-b/oneup-session-b-02_splash.jpg"
+               src="/assets/keynotes/oneup-session-b/oneup-session-b-02.mp4"></video>
+        <button type="button" class="session-play" aria-label="Play, session 02">Play</button>
+    </div>
+
+    <div class="session-stills">
+        
+        <picture>
+            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-02-still-01-mobile.jpg">
+            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-02-still-01-desktop.jpg"
+                 width="1920" height="1080"
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 02, Colour, still 1 of 6: Tilted squares in orange, blue, red and olive">
+        </picture>
+        
+        <picture>
+            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-02-still-02-mobile.jpg">
+            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-02-still-02-desktop.jpg"
+                 width="1920" height="1080"
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 02, Colour, still 2 of 6: Tilted orange and blue squares breaking up on black">
+        </picture>
+        
+        <picture>
+            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-02-still-03-mobile.jpg">
+            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-02-still-03-desktop.jpg"
+                 width="1920" height="1080"
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 02, Colour, still 3 of 6: Large tilted squares in blue, orange and red">
+        </picture>
+        
+        <picture>
+            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-02-still-04-mobile.jpg">
+            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-02-still-04-desktop.jpg"
+                 width="1920" height="1080"
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 02, Colour, still 4 of 6: Soft grey curves like folded cloth">
+        </picture>
+        
+        <picture>
+            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-02-still-05-mobile.jpg">
+            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-02-still-05-desktop.jpg"
+                 width="1920" height="1080"
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 02, Colour, still 5 of 6: Black and white bars with jagged edges">
+        </picture>
+        
+        <picture>
+            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-02-still-06-mobile.jpg">
+            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-02-still-06-desktop.jpg"
+                 width="1920" height="1080"
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 02, Colour, still 6 of 6: Blurred black and white columns">
+        </picture>
+        
+    </div>
+</section>
+
+    
+    
+
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<section class="session" id="session-03">
+    <div class="container session-label">
+        <h3>Session 03</h3>
+        <a class="session-share" href="/s/b03" aria-label="Share session 03" title="Share"
+           data-address="https://character.vision/s/b03?utm_source=share" data-title="oneUpSession B 03">
+            <svg viewBox="0 0 16 16" width="32" height="32" aria-hidden="true" focusable="false"><path d="M8 10V1.5M4.8 4.6 8 1.5l3.2 3.1M4.5 7H2.5v7.5h11V7h-2"/></svg>
+        </a>
+        <span class="session-share-status" role="status"></span>
+        <p>26 July 2026, 18:14 min</p>
+    </div>
+
+    <div class="session-video" data-flashes="false">
+        <video playsinline muted loop preload="none" tabindex="0"
+               width="640" height="480"
+               aria-label="oneUpSession B 03, Colour, silent video excerpt. Press Enter to play or pause."
+               poster="/assets/keynotes/oneup-session-b/oneup-session-b-03_splash.jpg"
+               src="/assets/keynotes/oneup-session-b/oneup-session-b-03.mp4"></video>
+        <button type="button" class="session-play" aria-label="Play, session 03">Play</button>
+    </div>
+
+    <div class="session-stills">
+        
+        <picture>
+            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-03-still-01-mobile.jpg">
+            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-03-still-01-desktop.jpg"
+                 width="640" height="480"
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 03, Colour, still 1 of 6: Violet field with frayed edges">
+        </picture>
+        
+        <picture>
+            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-03-still-02-mobile.jpg">
+            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-03-still-02-desktop.jpg"
+                 width="640" height="480"
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 03, Colour, still 2 of 6: Blurred vertical bands in white, blue and brown">
+        </picture>
+        
+        <picture>
+            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-03-still-03-mobile.jpg">
+            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-03-still-03-desktop.jpg"
+                 width="640" height="480"
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 03, Colour, still 3 of 6: Pale blue and black bands bent into arrows">
+        </picture>
+        
+        <picture>
+            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-03-still-04-mobile.jpg">
+            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-03-still-04-desktop.jpg"
+                 width="640" height="480"
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 03, Colour, still 4 of 6: Grey waves with a strip of brown and blue">
+        </picture>
+        
+        <picture>
+            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-03-still-05-mobile.jpg">
+            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-03-still-05-desktop.jpg"
+                 width="640" height="480"
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 03, Colour, still 5 of 6: Blurred grey waves">
+        </picture>
+        
+        <picture>
+            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-03-still-06-mobile.jpg">
+            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-03-still-06-desktop.jpg"
+                 width="640" height="480"
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 03, Colour, still 6 of 6: Blue, green and pink fields with frayed edges">
+        </picture>
+        
+    </div>
+</section>
+
+    
+    
+
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<section class="session" id="session-05">
+    <div class="container session-label">
+        <h3>Session 05</h3>
+        <a class="session-share" href="/s/b05" aria-label="Share session 05" title="Share"
+           data-address="https://character.vision/s/b05?utm_source=share" data-title="oneUpSession B 05">
+            <svg viewBox="0 0 16 16" width="32" height="32" aria-hidden="true" focusable="false"><path d="M8 10V1.5M4.8 4.6 8 1.5l3.2 3.1M4.5 7H2.5v7.5h11V7h-2"/></svg>
+        </a>
+        <span class="session-share-status" role="status"></span>
+        <p>26 July 2026, 12:07 min</p>
+    </div>
+
+    <div class="session-video" data-flashes="true">
+        <video playsinline muted loop preload="none" tabindex="0"
+               width="1280" height="720"
+               aria-label="oneUpSession B 05, Colour, silent video excerpt. Press Enter to play or pause."
+               poster="/assets/keynotes/oneup-session-b/oneup-session-b-05_splash.jpg"
+               src="/assets/keynotes/oneup-session-b/oneup-session-b-05.mp4"></video>
+        <button type="button" class="session-play" aria-label="Play (flashing images), session 05">Play (flashing images)</button>
+    </div>
+
+    <div class="session-stills">
+        
+        <picture>
+            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-05-still-01-mobile.jpg">
+            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-05-still-01-desktop.jpg"
+                 width="1920" height="1080"
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 05, Colour, still 1 of 6: White and violet waves with frayed edges and a green glow">
+        </picture>
+        
+        <picture>
+            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-05-still-02-mobile.jpg">
+            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-05-still-02-desktop.jpg"
+                 width="1920" height="1080"
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 05, Colour, still 2 of 6: White and grey columns with wavy edges">
+        </picture>
+        
+        <picture>
+            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-05-still-03-mobile.jpg">
+            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-05-still-03-desktop.jpg"
+                 width="1920" height="1080"
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 05, Colour, still 3 of 6: Black and white stripes in four directions">
+        </picture>
+        
+        <picture>
+            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-05-still-04-mobile.jpg">
+            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-05-still-04-desktop.jpg"
+                 width="1920" height="1080"
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 05, Colour, still 4 of 6: Grey light with blue and orange streaks">
+        </picture>
+        
+        <picture>
+            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-05-still-05-mobile.jpg">
+            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-05-still-05-desktop.jpg"
+                 width="1920" height="1080"
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 05, Colour, still 5 of 6: Nested pale rectangles with jagged edges">
+        </picture>
+        
+        <picture>
+            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-05-still-06-mobile.jpg">
+            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-05-still-06-desktop.jpg"
+                 width="1920" height="1080"
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 05, Colour, still 6 of 6: Soft grey rectangles with frayed edges">
+        </picture>
+        
+    </div>
+</section>
+
+    
+    
+
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<section class="session" id="session-07">
+    <div class="container session-label">
+        <h3>Session 07</h3>
+        <a class="session-share" href="/s/b07" aria-label="Share session 07" title="Share"
+           data-address="https://character.vision/s/b07?utm_source=share" data-title="oneUpSession B 07">
+            <svg viewBox="0 0 16 16" width="32" height="32" aria-hidden="true" focusable="false"><path d="M8 10V1.5M4.8 4.6 8 1.5l3.2 3.1M4.5 7H2.5v7.5h11V7h-2"/></svg>
+        </a>
+        <span class="session-share-status" role="status"></span>
+        <p>14 June 2026, 0:04 min</p>
+    </div>
+
+    <div class="session-video" data-flashes="false">
+        <video playsinline muted loop preload="none" tabindex="0"
+               width="640" height="480"
+               aria-label="oneUpSession B 07, Colour, silent video excerpt. Press Enter to play or pause."
+               poster="/assets/keynotes/oneup-session-b/oneup-session-b-07_splash.jpg"
+               src="/assets/keynotes/oneup-session-b/oneup-session-b-07.mp4"></video>
+        <button type="button" class="session-play" aria-label="Play, session 07">Play</button>
+    </div>
+
+    <div class="session-stills">
+        
+        <picture>
+            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-07-still-01-mobile.jpg">
+            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-07-still-01-desktop.jpg"
+                 width="640" height="480"
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 07, Colour, still 1 of 6: Vertical blocks in red, blue, green and cream">
+        </picture>
+        
+        <picture>
+            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-07-still-02-mobile.jpg">
+            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-07-still-02-desktop.jpg"
+                 width="640" height="480"
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 07, Colour, still 2 of 6: Vertical colour blocks around a green centre">
+        </picture>
+        
+        <picture>
+            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-07-still-03-mobile.jpg">
+            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-07-still-03-desktop.jpg"
+                 width="640" height="480"
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 07, Colour, still 3 of 6: Tall colour blocks in red, blue, orange and green">
+        </picture>
+        
+        <picture>
+            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-07-still-04-mobile.jpg">
+            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-07-still-04-desktop.jpg"
+                 width="640" height="480"
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 07, Colour, still 4 of 6: Darkened colour blocks in vertical rows">
+        </picture>
+        
+        <picture>
+            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-07-still-05-mobile.jpg">
+            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-07-still-05-desktop.jpg"
+                 width="640" height="480"
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 07, Colour, still 5 of 6: Dark colour blocks cut by a black band">
+        </picture>
+        
+        <picture>
+            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-07-still-06-mobile.jpg">
+            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-07-still-06-desktop.jpg"
+                 width="640" height="480"
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 07, Colour, still 6 of 6: Vertical colour blocks under a broken black band">
+        </picture>
+        
+    </div>
+</section>
+
+    
+    
+
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<section class="session" id="session-10">
+    <div class="container session-label">
+        <h3>Session 10</h3>
+        <a class="session-share" href="/s/b10" aria-label="Share session 10" title="Share"
+           data-address="https://character.vision/s/b10?utm_source=share" data-title="oneUpSession B 10">
+            <svg viewBox="0 0 16 16" width="32" height="32" aria-hidden="true" focusable="false"><path d="M8 10V1.5M4.8 4.6 8 1.5l3.2 3.1M4.5 7H2.5v7.5h11V7h-2"/></svg>
+        </a>
+        <span class="session-share-status" role="status"></span>
+        <p>31 July 2026, 0:49 min</p>
+    </div>
+
+    <div class="session-video" data-flashes="true">
+        <video playsinline muted loop preload="none" tabindex="0"
+               width="640" height="480"
+               aria-label="oneUpSession B 10, Colour, silent video excerpt. Press Enter to play or pause."
+               poster="/assets/keynotes/oneup-session-b/oneup-session-b-10_splash.jpg"
+               src="/assets/keynotes/oneup-session-b/oneup-session-b-10.mp4"></video>
+        <button type="button" class="session-play" aria-label="Play (flashing images), session 10">Play (flashing images)</button>
+    </div>
+
+    <div class="session-stills">
+        
+        <picture>
+            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-10-still-01-mobile.jpg">
+            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-10-still-01-desktop.jpg"
+                 width="640" height="480"
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 10, Colour, still 1 of 6: Pixelated arrow in cyan, green and blue">
+        </picture>
+        
+        <picture>
+            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-10-still-02-mobile.jpg">
+            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-10-still-02-desktop.jpg"
+                 width="640" height="480"
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 10, Colour, still 2 of 6: Black arrow shape on violet">
+        </picture>
+        
+        <picture>
+            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-10-still-03-mobile.jpg">
+            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-10-still-03-desktop.jpg"
+                 width="640" height="480"
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 10, Colour, still 3 of 6: Black slanted block on pink">
+        </picture>
+        
+        <picture>
+            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-10-still-04-mobile.jpg">
+            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-10-still-04-desktop.jpg"
+                 width="640" height="480"
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 10, Colour, still 4 of 6: Red, green and blue dotted outlines on dark red">
+        </picture>
+        
+        <picture>
+            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-10-still-05-mobile.jpg">
+            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-10-still-05-desktop.jpg"
+                 width="640" height="480"
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 10, Colour, still 5 of 6: Dark block between blue and red flares">
+        </picture>
+        
+        <picture>
+            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-10-still-06-mobile.jpg">
+            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-10-still-06-desktop.jpg"
+                 width="640" height="480"
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 10, Colour, still 6 of 6: Thin cyan arrow outline on dark teal">
+        </picture>
+        
+    </div>
+</section>
+
+    
+</section>
+
+
+<section class="chapter" id="monochrome-structure">
+    <header class="container chapter-label">
+        <h2>Monochrome and Structure</h2>
+        <!-- Jump links to all chapters; include.current marks the one you are in -->
+<nav class="chapter-links" aria-label="Chapters">
+    
+    <a href="#colour">Colour</a>
+    
+    <a href="#monochrome-structure" aria-current="true">Monochrome and Structure</a>
+    
+</nav>
+
+    </header>
+    <!-- Thumbnail links to sessions. Needs include.sessions and include.media_folder -->
+
+<nav class="session-index" aria-label="Monochrome and Structure">
+    
+    <a href="#session-04">
+        <img src="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-04-still-01-mobile.jpg"
+             width="1920" height="1080"
+             loading="lazy" decoding="async" draggable="false" alt="Bright woven square tilted on black">
+        <span>Session 04</span>
+    </a>
+    
+    <a href="#session-06">
+        <img src="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-06-still-01-mobile.jpg"
+             width="1920" height="1080"
+             loading="lazy" decoding="async" draggable="false" alt="Black and white shards bursting from the centre">
+        <span>Session 06</span>
     </a>
     
     <a href="#session-08">
@@ -435,13 +903,6 @@
              width="1920" height="1080"
              loading="lazy" decoding="async" draggable="false" alt="Rows of white tilted slabs on black">
         <span>Session 09</span>
-    </a>
-    
-    <a href="#session-10">
-        <img src="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-10-still-01-mobile.jpg"
-             width="640" height="480"
-             loading="lazy" decoding="async" draggable="false" alt="Pixelated arrow in cyan, green and blue">
-        <span>Session 10</span>
     </a>
     
     <a href="#session-11">
@@ -481,226 +942,13 @@
     
 </nav>
 
-
-
-
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
-<section class="session" id="session-01">
-    <div class="container session-label">
-        <h2>Session 01</h2>
-        <a class="session-share" href="/s/b01" aria-label="Share session 01" title="Share"
-           data-address="https://character.vision/s/b01?utm_source=share" data-title="oneUpSession B 01">
-            <svg viewBox="0 0 16 16" width="32" height="32" aria-hidden="true" focusable="false"><path d="M8 10V1.5M4.8 4.6 8 1.5l3.2 3.1M4.5 7H2.5v7.5h11V7h-2"/></svg>
-        </a>
-        <span class="session-share-status" role="status"></span>
-        <p>31 July 2026, 4:19 min</p>
-    </div>
-
-    <div class="session-video" data-flashes="true">
-        <video playsinline muted loop preload="none" tabindex="0"
-               width="640" height="480"
-               aria-label="oneUpSession B 01, silent video excerpt. Press Enter to play or pause."
-               poster="/assets/keynotes/oneup-session-b/oneup-session-b-01_splash.jpg"
-               src="/assets/keynotes/oneup-session-b/oneup-session-b-01.mp4"></video>
-        <button type="button" class="session-play" aria-label="Play (flashing images), session 01">Play (flashing images)</button>
-    </div>
-
-    <div class="session-stills">
-        
-        <picture>
-            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-01-still-01-mobile.jpg">
-            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-01-still-01-desktop.jpg"
-                 width="640" height="480"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 01, still 1 of 6: Pixelated rainbow pattern swirling like an eye">
-        </picture>
-        
-        <picture>
-            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-01-still-02-mobile.jpg">
-            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-01-still-02-desktop.jpg"
-                 width="640" height="480"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 01, still 2 of 6: Violet, blue and red bands bent into an arrow">
-        </picture>
-        
-        <picture>
-            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-01-still-03-mobile.jpg">
-            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-01-still-03-desktop.jpg"
-                 width="640" height="480"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 01, still 3 of 6: Violet ring with stepped edges on black">
-        </picture>
-        
-        <picture>
-            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-01-still-04-mobile.jpg">
-            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-01-still-04-desktop.jpg"
-                 width="640" height="480"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 01, still 4 of 6: Black block with wavy edges on green">
-        </picture>
-        
-        <picture>
-            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-01-still-05-mobile.jpg">
-            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-01-still-05-desktop.jpg"
-                 width="640" height="480"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 01, still 5 of 6: Small black block on bright orange">
-        </picture>
-        
-        <picture>
-            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-01-still-06-mobile.jpg">
-            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-01-still-06-desktop.jpg"
-                 width="640" height="480"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 01, still 6 of 6: Large blue block with a small dark centre">
-        </picture>
-        
-    </div>
-</section>
-
-
-
-
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
-<section class="session" id="session-02">
-    <div class="container session-label">
-        <h2>Session 02</h2>
-        <a class="session-share" href="/s/b02" aria-label="Share session 02" title="Share"
-           data-address="https://character.vision/s/b02?utm_source=share" data-title="oneUpSession B 02">
-            <svg viewBox="0 0 16 16" width="32" height="32" aria-hidden="true" focusable="false"><path d="M8 10V1.5M4.8 4.6 8 1.5l3.2 3.1M4.5 7H2.5v7.5h11V7h-2"/></svg>
-        </a>
-        <span class="session-share-status" role="status"></span>
-        <p>27 July 2026, 25:32 min</p>
-    </div>
-
-    <div class="session-video" data-flashes="false">
-        <video playsinline muted loop preload="none" tabindex="0"
-               width="1280" height="720"
-               aria-label="oneUpSession B 02, silent video excerpt. Press Enter to play or pause."
-               poster="/assets/keynotes/oneup-session-b/oneup-session-b-02_splash.jpg"
-               src="/assets/keynotes/oneup-session-b/oneup-session-b-02.mp4"></video>
-        <button type="button" class="session-play" aria-label="Play, session 02">Play</button>
-    </div>
-
-    <div class="session-stills">
-        
-        <picture>
-            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-02-still-01-mobile.jpg">
-            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-02-still-01-desktop.jpg"
-                 width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 02, still 1 of 6: Tilted squares in orange, blue, red and olive">
-        </picture>
-        
-        <picture>
-            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-02-still-02-mobile.jpg">
-            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-02-still-02-desktop.jpg"
-                 width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 02, still 2 of 6: Tilted orange and blue squares breaking up on black">
-        </picture>
-        
-        <picture>
-            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-02-still-03-mobile.jpg">
-            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-02-still-03-desktop.jpg"
-                 width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 02, still 3 of 6: Large tilted squares in blue, orange and red">
-        </picture>
-        
-        <picture>
-            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-02-still-04-mobile.jpg">
-            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-02-still-04-desktop.jpg"
-                 width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 02, still 4 of 6: Soft grey curves like folded cloth">
-        </picture>
-        
-        <picture>
-            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-02-still-05-mobile.jpg">
-            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-02-still-05-desktop.jpg"
-                 width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 02, still 5 of 6: Black and white bars with jagged edges">
-        </picture>
-        
-        <picture>
-            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-02-still-06-mobile.jpg">
-            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-02-still-06-desktop.jpg"
-                 width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 02, still 6 of 6: Blurred black and white columns">
-        </picture>
-        
-    </div>
-</section>
-
-
-
-
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
-<section class="session" id="session-03">
-    <div class="container session-label">
-        <h2>Session 03</h2>
-        <a class="session-share" href="/s/b03" aria-label="Share session 03" title="Share"
-           data-address="https://character.vision/s/b03?utm_source=share" data-title="oneUpSession B 03">
-            <svg viewBox="0 0 16 16" width="32" height="32" aria-hidden="true" focusable="false"><path d="M8 10V1.5M4.8 4.6 8 1.5l3.2 3.1M4.5 7H2.5v7.5h11V7h-2"/></svg>
-        </a>
-        <span class="session-share-status" role="status"></span>
-        <p>26 July 2026, 18:14 min</p>
-    </div>
-
-    <div class="session-video" data-flashes="false">
-        <video playsinline muted loop preload="none" tabindex="0"
-               width="640" height="480"
-               aria-label="oneUpSession B 03, silent video excerpt. Press Enter to play or pause."
-               poster="/assets/keynotes/oneup-session-b/oneup-session-b-03_splash.jpg"
-               src="/assets/keynotes/oneup-session-b/oneup-session-b-03.mp4"></video>
-        <button type="button" class="session-play" aria-label="Play, session 03">Play</button>
-    </div>
-
-    <div class="session-stills">
-        
-        <picture>
-            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-03-still-01-mobile.jpg">
-            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-03-still-01-desktop.jpg"
-                 width="640" height="480"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 03, still 1 of 6: Violet field with frayed edges">
-        </picture>
-        
-        <picture>
-            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-03-still-02-mobile.jpg">
-            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-03-still-02-desktop.jpg"
-                 width="640" height="480"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 03, still 2 of 6: Blurred vertical bands in white, blue and brown">
-        </picture>
-        
-        <picture>
-            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-03-still-03-mobile.jpg">
-            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-03-still-03-desktop.jpg"
-                 width="640" height="480"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 03, still 3 of 6: Pale blue and black bands bent into arrows">
-        </picture>
-        
-        <picture>
-            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-03-still-04-mobile.jpg">
-            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-03-still-04-desktop.jpg"
-                 width="640" height="480"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 03, still 4 of 6: Grey waves with a strip of brown and blue">
-        </picture>
-        
-        <picture>
-            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-03-still-05-mobile.jpg">
-            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-03-still-05-desktop.jpg"
-                 width="640" height="480"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 03, still 5 of 6: Blurred grey waves">
-        </picture>
-        
-        <picture>
-            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-03-still-06-mobile.jpg">
-            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-03-still-06-desktop.jpg"
-                 width="640" height="480"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 03, still 6 of 6: Blue, green and pink fields with frayed edges">
-        </picture>
-        
-    </div>
-</section>
-
-
-
+    
+    
 
 <!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
 <section class="session" id="session-04">
     <div class="container session-label">
-        <h2>Session 04</h2>
+        <h3>Session 04</h3>
         <a class="session-share" href="/s/b04" aria-label="Share session 04" title="Share"
            data-address="https://character.vision/s/b04?utm_source=share" data-title="oneUpSession B 04">
             <svg viewBox="0 0 16 16" width="32" height="32" aria-hidden="true" focusable="false"><path d="M8 10V1.5M4.8 4.6 8 1.5l3.2 3.1M4.5 7H2.5v7.5h11V7h-2"/></svg>
@@ -712,7 +960,7 @@
     <div class="session-video" data-flashes="false">
         <video playsinline muted loop preload="none" tabindex="0"
                width="1280" height="720"
-               aria-label="oneUpSession B 04, silent video excerpt. Press Enter to play or pause."
+               aria-label="oneUpSession B 04, Monochrome and Structure, silent video excerpt. Press Enter to play or pause."
                poster="/assets/keynotes/oneup-session-b/oneup-session-b-04_splash.jpg"
                src="/assets/keynotes/oneup-session-b/oneup-session-b-04.mp4"></video>
         <button type="button" class="session-play" aria-label="Play, session 04">Play</button>
@@ -724,125 +972,54 @@
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-04-still-01-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-04-still-01-desktop.jpg"
                  width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 04, still 1 of 6: Bright woven square tilted on black">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 04, Monochrome and Structure, still 1 of 6: Bright woven square tilted on black">
         </picture>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-04-still-02-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-04-still-02-desktop.jpg"
                  width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 04, still 2 of 6: Bright woven square with rounded edges">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 04, Monochrome and Structure, still 2 of 6: Bright woven square with rounded edges">
         </picture>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-04-still-03-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-04-still-03-desktop.jpg"
                  width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 04, still 3 of 6: Small woven square standing on its corner">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 04, Monochrome and Structure, still 3 of 6: Small woven square standing on its corner">
         </picture>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-04-still-04-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-04-still-04-desktop.jpg"
                  width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 04, still 4 of 6: Glowing white disc with a soft edge">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 04, Monochrome and Structure, still 4 of 6: Glowing white disc with a soft edge">
         </picture>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-04-still-05-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-04-still-05-desktop.jpg"
                  width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 04, still 5 of 6: Woven square turning on black">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 04, Monochrome and Structure, still 5 of 6: Woven square turning on black">
         </picture>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-04-still-06-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-04-still-06-desktop.jpg"
                  width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 04, still 6 of 6: Woven square with curved sides on black">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 04, Monochrome and Structure, still 6 of 6: Woven square with curved sides on black">
         </picture>
         
     </div>
 </section>
 
-
-
-
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
-<section class="session" id="session-05">
-    <div class="container session-label">
-        <h2>Session 05</h2>
-        <a class="session-share" href="/s/b05" aria-label="Share session 05" title="Share"
-           data-address="https://character.vision/s/b05?utm_source=share" data-title="oneUpSession B 05">
-            <svg viewBox="0 0 16 16" width="32" height="32" aria-hidden="true" focusable="false"><path d="M8 10V1.5M4.8 4.6 8 1.5l3.2 3.1M4.5 7H2.5v7.5h11V7h-2"/></svg>
-        </a>
-        <span class="session-share-status" role="status"></span>
-        <p>26 July 2026, 12:07 min</p>
-    </div>
-
-    <div class="session-video" data-flashes="true">
-        <video playsinline muted loop preload="none" tabindex="0"
-               width="1280" height="720"
-               aria-label="oneUpSession B 05, silent video excerpt. Press Enter to play or pause."
-               poster="/assets/keynotes/oneup-session-b/oneup-session-b-05_splash.jpg"
-               src="/assets/keynotes/oneup-session-b/oneup-session-b-05.mp4"></video>
-        <button type="button" class="session-play" aria-label="Play (flashing images), session 05">Play (flashing images)</button>
-    </div>
-
-    <div class="session-stills">
-        
-        <picture>
-            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-05-still-01-mobile.jpg">
-            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-05-still-01-desktop.jpg"
-                 width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 05, still 1 of 6: White and violet waves with frayed edges and a green glow">
-        </picture>
-        
-        <picture>
-            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-05-still-02-mobile.jpg">
-            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-05-still-02-desktop.jpg"
-                 width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 05, still 2 of 6: White and grey columns with wavy edges">
-        </picture>
-        
-        <picture>
-            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-05-still-03-mobile.jpg">
-            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-05-still-03-desktop.jpg"
-                 width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 05, still 3 of 6: Black and white stripes in four directions">
-        </picture>
-        
-        <picture>
-            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-05-still-04-mobile.jpg">
-            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-05-still-04-desktop.jpg"
-                 width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 05, still 4 of 6: Grey light with blue and orange streaks">
-        </picture>
-        
-        <picture>
-            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-05-still-05-mobile.jpg">
-            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-05-still-05-desktop.jpg"
-                 width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 05, still 5 of 6: Nested pale rectangles with jagged edges">
-        </picture>
-        
-        <picture>
-            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-05-still-06-mobile.jpg">
-            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-05-still-06-desktop.jpg"
-                 width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 05, still 6 of 6: Soft grey rectangles with frayed edges">
-        </picture>
-        
-    </div>
-</section>
-
-
-
+    
+    
 
 <!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
 <section class="session" id="session-06">
     <div class="container session-label">
-        <h2>Session 06</h2>
+        <h3>Session 06</h3>
         <a class="session-share" href="/s/b06" aria-label="Share session 06" title="Share"
            data-address="https://character.vision/s/b06?utm_source=share" data-title="oneUpSession B 06">
             <svg viewBox="0 0 16 16" width="32" height="32" aria-hidden="true" focusable="false"><path d="M8 10V1.5M4.8 4.6 8 1.5l3.2 3.1M4.5 7H2.5v7.5h11V7h-2"/></svg>
@@ -854,7 +1031,7 @@
     <div class="session-video" data-flashes="false">
         <video playsinline muted loop preload="none" tabindex="0"
                width="1280" height="720"
-               aria-label="oneUpSession B 06, silent video excerpt. Press Enter to play or pause."
+               aria-label="oneUpSession B 06, Monochrome and Structure, silent video excerpt. Press Enter to play or pause."
                poster="/assets/keynotes/oneup-session-b/oneup-session-b-06_splash.jpg"
                src="/assets/keynotes/oneup-session-b/oneup-session-b-06.mp4"></video>
         <button type="button" class="session-play" aria-label="Play, session 06">Play</button>
@@ -866,125 +1043,54 @@
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-06-still-01-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-06-still-01-desktop.jpg"
                  width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 06, still 1 of 6: Black and white shards bursting from the centre">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 06, Monochrome and Structure, still 1 of 6: Black and white shards bursting from the centre">
         </picture>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-06-still-02-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-06-still-02-desktop.jpg"
                  width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 06, still 2 of 6: White wavy outlines of two nested squares">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 06, Monochrome and Structure, still 2 of 6: White wavy outlines of two nested squares">
         </picture>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-06-still-03-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-06-still-03-desktop.jpg"
                  width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 06, still 3 of 6: Wavy ring with coloured edges on black">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 06, Monochrome and Structure, still 3 of 6: Wavy ring with coloured edges on black">
         </picture>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-06-still-04-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-06-still-04-desktop.jpg"
                  width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 06, still 4 of 6: White outlines of nested squares with looping lines">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 06, Monochrome and Structure, still 4 of 6: White outlines of nested squares with looping lines">
         </picture>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-06-still-05-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-06-still-05-desktop.jpg"
                  width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 06, still 5 of 6: White wavy ring on black">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 06, Monochrome and Structure, still 5 of 6: White wavy ring on black">
         </picture>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-06-still-06-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-06-still-06-desktop.jpg"
                  width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 06, still 6 of 6: Black and white planes crossed by a diagonal line">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 06, Monochrome and Structure, still 6 of 6: Black and white planes crossed by a diagonal line">
         </picture>
         
     </div>
 </section>
 
-
-
-
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
-<section class="session" id="session-07">
-    <div class="container session-label">
-        <h2>Session 07</h2>
-        <a class="session-share" href="/s/b07" aria-label="Share session 07" title="Share"
-           data-address="https://character.vision/s/b07?utm_source=share" data-title="oneUpSession B 07">
-            <svg viewBox="0 0 16 16" width="32" height="32" aria-hidden="true" focusable="false"><path d="M8 10V1.5M4.8 4.6 8 1.5l3.2 3.1M4.5 7H2.5v7.5h11V7h-2"/></svg>
-        </a>
-        <span class="session-share-status" role="status"></span>
-        <p>14 June 2026, 0:04 min</p>
-    </div>
-
-    <div class="session-video" data-flashes="false">
-        <video playsinline muted loop preload="none" tabindex="0"
-               width="640" height="480"
-               aria-label="oneUpSession B 07, silent video excerpt. Press Enter to play or pause."
-               poster="/assets/keynotes/oneup-session-b/oneup-session-b-07_splash.jpg"
-               src="/assets/keynotes/oneup-session-b/oneup-session-b-07.mp4"></video>
-        <button type="button" class="session-play" aria-label="Play, session 07">Play</button>
-    </div>
-
-    <div class="session-stills">
-        
-        <picture>
-            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-07-still-01-mobile.jpg">
-            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-07-still-01-desktop.jpg"
-                 width="640" height="480"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 07, still 1 of 6: Vertical blocks in red, blue, green and cream">
-        </picture>
-        
-        <picture>
-            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-07-still-02-mobile.jpg">
-            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-07-still-02-desktop.jpg"
-                 width="640" height="480"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 07, still 2 of 6: Vertical colour blocks around a green centre">
-        </picture>
-        
-        <picture>
-            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-07-still-03-mobile.jpg">
-            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-07-still-03-desktop.jpg"
-                 width="640" height="480"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 07, still 3 of 6: Tall colour blocks in red, blue, orange and green">
-        </picture>
-        
-        <picture>
-            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-07-still-04-mobile.jpg">
-            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-07-still-04-desktop.jpg"
-                 width="640" height="480"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 07, still 4 of 6: Darkened colour blocks in vertical rows">
-        </picture>
-        
-        <picture>
-            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-07-still-05-mobile.jpg">
-            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-07-still-05-desktop.jpg"
-                 width="640" height="480"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 07, still 5 of 6: Dark colour blocks cut by a black band">
-        </picture>
-        
-        <picture>
-            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-07-still-06-mobile.jpg">
-            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-07-still-06-desktop.jpg"
-                 width="640" height="480"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 07, still 6 of 6: Vertical colour blocks under a broken black band">
-        </picture>
-        
-    </div>
-</section>
-
-
-
+    
+    
 
 <!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
 <section class="session" id="session-08">
     <div class="container session-label">
-        <h2>Session 08</h2>
+        <h3>Session 08</h3>
         <a class="session-share" href="/s/b08" aria-label="Share session 08" title="Share"
            data-address="https://character.vision/s/b08?utm_source=share" data-title="oneUpSession B 08">
             <svg viewBox="0 0 16 16" width="32" height="32" aria-hidden="true" focusable="false"><path d="M8 10V1.5M4.8 4.6 8 1.5l3.2 3.1M4.5 7H2.5v7.5h11V7h-2"/></svg>
@@ -996,7 +1102,7 @@
     <div class="session-video" data-flashes="false">
         <video playsinline muted loop preload="none" tabindex="0"
                width="1280" height="720"
-               aria-label="oneUpSession B 08, silent video excerpt. Press Enter to play or pause."
+               aria-label="oneUpSession B 08, Monochrome and Structure, silent video excerpt. Press Enter to play or pause."
                poster="/assets/keynotes/oneup-session-b/oneup-session-b-08_splash.jpg"
                src="/assets/keynotes/oneup-session-b/oneup-session-b-08.mp4"></video>
         <button type="button" class="session-play" aria-label="Play, session 08">Play</button>
@@ -1008,54 +1114,54 @@
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-08-still-01-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-08-still-01-desktop.jpg"
                  width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 08, still 1 of 6: Soft black and white shapes crossed by two bright lines">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 08, Monochrome and Structure, still 1 of 6: Soft black and white shapes crossed by two bright lines">
         </picture>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-08-still-02-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-08-still-02-desktop.jpg"
                  width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 08, still 2 of 6: Blurred light and dark shapes with thin white lines">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 08, Monochrome and Structure, still 2 of 6: Blurred light and dark shapes with thin white lines">
         </picture>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-08-still-03-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-08-still-03-desktop.jpg"
                  width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 08, still 3 of 6: Grey streaks with stepped edges">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 08, Monochrome and Structure, still 3 of 6: Grey streaks with stepped edges">
         </picture>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-08-still-04-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-08-still-04-desktop.jpg"
                  width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 08, still 4 of 6: Grey blocks in shifting shades">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 08, Monochrome and Structure, still 4 of 6: Grey blocks in shifting shades">
         </picture>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-08-still-05-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-08-still-05-desktop.jpg"
                  width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 08, still 5 of 6: Small blurred light on black">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 08, Monochrome and Structure, still 5 of 6: Small blurred light on black">
         </picture>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-08-still-06-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-08-still-06-desktop.jpg"
                  width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 08, still 6 of 6: Dark violet, blue and green streaks">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 08, Monochrome and Structure, still 6 of 6: Dark violet, blue and green streaks">
         </picture>
         
     </div>
 </section>
 
-
-
+    
+    
 
 <!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
 <section class="session" id="session-09">
     <div class="container session-label">
-        <h2>Session 09</h2>
+        <h3>Session 09</h3>
         <a class="session-share" href="/s/b09" aria-label="Share session 09" title="Share"
            data-address="https://character.vision/s/b09?utm_source=share" data-title="oneUpSession B 09">
             <svg viewBox="0 0 16 16" width="32" height="32" aria-hidden="true" focusable="false"><path d="M8 10V1.5M4.8 4.6 8 1.5l3.2 3.1M4.5 7H2.5v7.5h11V7h-2"/></svg>
@@ -1067,7 +1173,7 @@
     <div class="session-video" data-flashes="false">
         <video playsinline muted loop preload="none" tabindex="0"
                width="1280" height="720"
-               aria-label="oneUpSession B 09, silent video excerpt. Press Enter to play or pause."
+               aria-label="oneUpSession B 09, Monochrome and Structure, silent video excerpt. Press Enter to play or pause."
                poster="/assets/keynotes/oneup-session-b/oneup-session-b-09_splash.jpg"
                src="/assets/keynotes/oneup-session-b/oneup-session-b-09.mp4"></video>
         <button type="button" class="session-play" aria-label="Play, session 09">Play</button>
@@ -1079,125 +1185,54 @@
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-09-still-01-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-09-still-01-desktop.jpg"
                  width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 09, still 1 of 6: Rows of white tilted slabs on black">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 09, Monochrome and Structure, still 1 of 6: Rows of white tilted slabs on black">
         </picture>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-09-still-02-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-09-still-02-desktop.jpg"
                  width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 09, still 2 of 6: Small white rectangles turning on black">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 09, Monochrome and Structure, still 2 of 6: Small white rectangles turning on black">
         </picture>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-09-still-03-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-09-still-03-desktop.jpg"
                  width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 09, still 3 of 6: White rectangles scattered in rows on black">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 09, Monochrome and Structure, still 3 of 6: White rectangles scattered in rows on black">
         </picture>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-09-still-04-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-09-still-04-desktop.jpg"
                  width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 09, still 4 of 6: White rectangles cut into fragments">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 09, Monochrome and Structure, still 4 of 6: White rectangles cut into fragments">
         </picture>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-09-still-05-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-09-still-05-desktop.jpg"
                  width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 09, still 5 of 6: Grey and white tilted slabs on black">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 09, Monochrome and Structure, still 5 of 6: Grey and white tilted slabs on black">
         </picture>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-09-still-06-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-09-still-06-desktop.jpg"
                  width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 09, still 6 of 6: A few white fragments on black">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 09, Monochrome and Structure, still 6 of 6: A few white fragments on black">
         </picture>
         
     </div>
 </section>
 
-
-
-
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
-<section class="session" id="session-10">
-    <div class="container session-label">
-        <h2>Session 10</h2>
-        <a class="session-share" href="/s/b10" aria-label="Share session 10" title="Share"
-           data-address="https://character.vision/s/b10?utm_source=share" data-title="oneUpSession B 10">
-            <svg viewBox="0 0 16 16" width="32" height="32" aria-hidden="true" focusable="false"><path d="M8 10V1.5M4.8 4.6 8 1.5l3.2 3.1M4.5 7H2.5v7.5h11V7h-2"/></svg>
-        </a>
-        <span class="session-share-status" role="status"></span>
-        <p>31 July 2026, 0:49 min</p>
-    </div>
-
-    <div class="session-video" data-flashes="true">
-        <video playsinline muted loop preload="none" tabindex="0"
-               width="640" height="480"
-               aria-label="oneUpSession B 10, silent video excerpt. Press Enter to play or pause."
-               poster="/assets/keynotes/oneup-session-b/oneup-session-b-10_splash.jpg"
-               src="/assets/keynotes/oneup-session-b/oneup-session-b-10.mp4"></video>
-        <button type="button" class="session-play" aria-label="Play (flashing images), session 10">Play (flashing images)</button>
-    </div>
-
-    <div class="session-stills">
-        
-        <picture>
-            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-10-still-01-mobile.jpg">
-            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-10-still-01-desktop.jpg"
-                 width="640" height="480"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 10, still 1 of 6: Pixelated arrow in cyan, green and blue">
-        </picture>
-        
-        <picture>
-            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-10-still-02-mobile.jpg">
-            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-10-still-02-desktop.jpg"
-                 width="640" height="480"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 10, still 2 of 6: Black arrow shape on violet">
-        </picture>
-        
-        <picture>
-            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-10-still-03-mobile.jpg">
-            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-10-still-03-desktop.jpg"
-                 width="640" height="480"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 10, still 3 of 6: Black slanted block on pink">
-        </picture>
-        
-        <picture>
-            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-10-still-04-mobile.jpg">
-            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-10-still-04-desktop.jpg"
-                 width="640" height="480"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 10, still 4 of 6: Red, green and blue dotted outlines on dark red">
-        </picture>
-        
-        <picture>
-            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-10-still-05-mobile.jpg">
-            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-10-still-05-desktop.jpg"
-                 width="640" height="480"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 10, still 5 of 6: Dark block between blue and red flares">
-        </picture>
-        
-        <picture>
-            <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-10-still-06-mobile.jpg">
-            <img src="/assets/keynotes/oneup-session-b/oneup-session-b-10-still-06-desktop.jpg"
-                 width="640" height="480"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 10, still 6 of 6: Thin cyan arrow outline on dark teal">
-        </picture>
-        
-    </div>
-</section>
-
-
-
+    
+    
 
 <!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
 <section class="session" id="session-11">
     <div class="container session-label">
-        <h2>Session 11</h2>
+        <h3>Session 11</h3>
         <a class="session-share" href="/s/b11" aria-label="Share session 11" title="Share"
            data-address="https://character.vision/s/b11?utm_source=share" data-title="oneUpSession B 11">
             <svg viewBox="0 0 16 16" width="32" height="32" aria-hidden="true" focusable="false"><path d="M8 10V1.5M4.8 4.6 8 1.5l3.2 3.1M4.5 7H2.5v7.5h11V7h-2"/></svg>
@@ -1209,7 +1244,7 @@
     <div class="session-video" data-flashes="false">
         <video playsinline muted loop preload="none" tabindex="0"
                width="1280" height="720"
-               aria-label="oneUpSession B 11, silent video excerpt. Press Enter to play or pause."
+               aria-label="oneUpSession B 11, Monochrome and Structure, silent video excerpt. Press Enter to play or pause."
                poster="/assets/keynotes/oneup-session-b/oneup-session-b-11_splash.jpg"
                src="/assets/keynotes/oneup-session-b/oneup-session-b-11.mp4"></video>
         <button type="button" class="session-play" aria-label="Play, session 11">Play</button>
@@ -1221,54 +1256,54 @@
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-11-still-01-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-11-still-01-desktop.jpg"
                  width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 11, still 1 of 6: Brown woven stripes in four directions">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 11, Monochrome and Structure, still 1 of 6: Brown woven stripes in four directions">
         </picture>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-11-still-02-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-11-still-02-desktop.jpg"
                  width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 11, still 2 of 6: Brown woven stripes crossing in sections">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 11, Monochrome and Structure, still 2 of 6: Brown woven stripes crossing in sections">
         </picture>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-11-still-03-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-11-still-03-desktop.jpg"
                  width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 11, still 3 of 6: Grey mesh with a faint round shape">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 11, Monochrome and Structure, still 3 of 6: Grey mesh with a faint round shape">
         </picture>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-11-still-04-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-11-still-04-desktop.jpg"
                  width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 11, still 4 of 6: Dark brown mesh in horizontal bands">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 11, Monochrome and Structure, still 4 of 6: Dark brown mesh in horizontal bands">
         </picture>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-11-still-05-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-11-still-05-desktop.jpg"
                  width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 11, still 5 of 6: Dark rectangle on a brown woven ground">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 11, Monochrome and Structure, still 5 of 6: Dark rectangle on a brown woven ground">
         </picture>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-11-still-06-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-11-still-06-desktop.jpg"
                  width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 11, still 6 of 6: Large dark rectangle in a brown woven frame">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 11, Monochrome and Structure, still 6 of 6: Large dark rectangle in a brown woven frame">
         </picture>
         
     </div>
 </section>
 
-
-
+    
+    
 
 <!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
 <section class="session" id="session-12">
     <div class="container session-label">
-        <h2>Session 12</h2>
+        <h3>Session 12</h3>
         <a class="session-share" href="/s/b12" aria-label="Share session 12" title="Share"
            data-address="https://character.vision/s/b12?utm_source=share" data-title="oneUpSession B 12">
             <svg viewBox="0 0 16 16" width="32" height="32" aria-hidden="true" focusable="false"><path d="M8 10V1.5M4.8 4.6 8 1.5l3.2 3.1M4.5 7H2.5v7.5h11V7h-2"/></svg>
@@ -1280,7 +1315,7 @@
     <div class="session-video" data-flashes="false">
         <video playsinline muted loop preload="none" tabindex="0"
                width="1280" height="720"
-               aria-label="oneUpSession B 12, silent video excerpt. Press Enter to play or pause."
+               aria-label="oneUpSession B 12, Monochrome and Structure, silent video excerpt. Press Enter to play or pause."
                poster="/assets/keynotes/oneup-session-b/oneup-session-b-12_splash.jpg"
                src="/assets/keynotes/oneup-session-b/oneup-session-b-12.mp4"></video>
         <button type="button" class="session-play" aria-label="Play, session 12">Play</button>
@@ -1292,54 +1327,54 @@
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-12-still-01-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-12-still-01-desktop.jpg"
                  width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 12, still 1 of 6: Dark broken patch on mottled grey">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 12, Monochrome and Structure, still 1 of 6: Dark broken patch on mottled grey">
         </picture>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-12-still-02-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-12-still-02-desktop.jpg"
                  width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 12, still 2 of 6: Dark patch with torn edges on grey">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 12, Monochrome and Structure, still 2 of 6: Dark patch with torn edges on grey">
         </picture>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-12-still-03-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-12-still-03-desktop.jpg"
                  width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 12, still 3 of 6: Grey and black horizontal stripes">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 12, Monochrome and Structure, still 3 of 6: Grey and black horizontal stripes">
         </picture>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-12-still-04-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-12-still-04-desktop.jpg"
                  width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 12, still 4 of 6: Black rectangle on fine grey lines">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 12, Monochrome and Structure, still 4 of 6: Black rectangle on fine grey lines">
         </picture>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-12-still-05-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-12-still-05-desktop.jpg"
                  width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 12, still 5 of 6: Grey striped blocks in broken rows">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 12, Monochrome and Structure, still 5 of 6: Grey striped blocks in broken rows">
         </picture>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-12-still-06-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-12-still-06-desktop.jpg"
                  width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 12, still 6 of 6: Slightly tilted grey and black stripes">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 12, Monochrome and Structure, still 6 of 6: Slightly tilted grey and black stripes">
         </picture>
         
     </div>
 </section>
 
-
-
+    
+    
 
 <!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
 <section class="session" id="session-13">
     <div class="container session-label">
-        <h2>Session 13</h2>
+        <h3>Session 13</h3>
         <a class="session-share" href="/s/b13" aria-label="Share session 13" title="Share"
            data-address="https://character.vision/s/b13?utm_source=share" data-title="oneUpSession B 13">
             <svg viewBox="0 0 16 16" width="32" height="32" aria-hidden="true" focusable="false"><path d="M8 10V1.5M4.8 4.6 8 1.5l3.2 3.1M4.5 7H2.5v7.5h11V7h-2"/></svg>
@@ -1351,7 +1386,7 @@
     <div class="session-video" data-flashes="false">
         <video playsinline muted loop preload="none" tabindex="0"
                width="1280" height="720"
-               aria-label="oneUpSession B 13, silent video excerpt. Press Enter to play or pause."
+               aria-label="oneUpSession B 13, Monochrome and Structure, silent video excerpt. Press Enter to play or pause."
                poster="/assets/keynotes/oneup-session-b/oneup-session-b-13_splash.jpg"
                src="/assets/keynotes/oneup-session-b/oneup-session-b-13.mp4"></video>
         <button type="button" class="session-play" aria-label="Play, session 13">Play</button>
@@ -1363,54 +1398,54 @@
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-13-still-01-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-13-still-01-desktop.jpg"
                  width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 13, still 1 of 6: Rows of small squares in grey, blue and brown">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 13, Monochrome and Structure, still 1 of 6: Rows of small squares in grey, blue and brown">
         </picture>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-13-still-02-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-13-still-02-desktop.jpg"
                  width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 13, still 2 of 6: Teal and cream bands with diagonal stripes">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 13, Monochrome and Structure, still 2 of 6: Teal and cream bands with diagonal stripes">
         </picture>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-13-still-03-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-13-still-03-desktop.jpg"
                  width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 13, still 3 of 6: Grey and white blocks in uneven rows">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 13, Monochrome and Structure, still 3 of 6: Grey and white blocks in uneven rows">
         </picture>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-13-still-04-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-13-still-04-desktop.jpg"
                  width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 13, still 4 of 6: Large grey blocks with white patches">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 13, Monochrome and Structure, still 4 of 6: Large grey blocks with white patches">
         </picture>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-13-still-05-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-13-still-05-desktop.jpg"
                  width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 13, still 5 of 6: Blue-grey horizontal streaks with one bright line">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 13, Monochrome and Structure, still 5 of 6: Blue-grey horizontal streaks with one bright line">
         </picture>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-13-still-06-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-13-still-06-desktop.jpg"
                  width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 13, still 6 of 6: Fine grey grid beside plain grey blocks">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 13, Monochrome and Structure, still 6 of 6: Fine grey grid beside plain grey blocks">
         </picture>
         
     </div>
 </section>
 
-
-
+    
+    
 
 <!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
 <section class="session" id="session-14">
     <div class="container session-label">
-        <h2>Session 14</h2>
+        <h3>Session 14</h3>
         <a class="session-share" href="/s/b14" aria-label="Share session 14" title="Share"
            data-address="https://character.vision/s/b14?utm_source=share" data-title="oneUpSession B 14">
             <svg viewBox="0 0 16 16" width="32" height="32" aria-hidden="true" focusable="false"><path d="M8 10V1.5M4.8 4.6 8 1.5l3.2 3.1M4.5 7H2.5v7.5h11V7h-2"/></svg>
@@ -1422,7 +1457,7 @@
     <div class="session-video" data-flashes="false">
         <video playsinline muted loop preload="none" tabindex="0"
                width="1280" height="720"
-               aria-label="oneUpSession B 14, silent video excerpt. Press Enter to play or pause."
+               aria-label="oneUpSession B 14, Monochrome and Structure, silent video excerpt. Press Enter to play or pause."
                poster="/assets/keynotes/oneup-session-b/oneup-session-b-14_splash.jpg"
                src="/assets/keynotes/oneup-session-b/oneup-session-b-14.mp4"></video>
         <button type="button" class="session-play" aria-label="Play, session 14">Play</button>
@@ -1434,54 +1469,54 @@
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-14-still-01-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-14-still-01-desktop.jpg"
                  width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 14, still 1 of 6: Light and dark grey blocks made of fine wavy lines">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 14, Monochrome and Structure, still 1 of 6: Light and dark grey blocks made of fine wavy lines">
         </picture>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-14-still-02-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-14-still-02-desktop.jpg"
                  width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 14, still 2 of 6: Grey wavy-lined blocks in broken rows">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 14, Monochrome and Structure, still 2 of 6: Grey wavy-lined blocks in broken rows">
         </picture>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-14-still-03-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-14-still-03-desktop.jpg"
                  width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 14, still 3 of 6: Grey striped blocks on black">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 14, Monochrome and Structure, still 3 of 6: Grey striped blocks on black">
         </picture>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-14-still-04-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-14-still-04-desktop.jpg"
                  width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 14, still 4 of 6: Mottled dark grey surface">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 14, Monochrome and Structure, still 4 of 6: Mottled dark grey surface">
         </picture>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-14-still-05-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-14-still-05-desktop.jpg"
                  width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 14, still 5 of 6: Light and dark striped blocks in rows">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 14, Monochrome and Structure, still 5 of 6: Light and dark striped blocks in rows">
         </picture>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-14-still-06-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-14-still-06-desktop.jpg"
                  width="1920" height="1080"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 14, still 6 of 6: Dense dark grey weave">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 14, Monochrome and Structure, still 6 of 6: Dense dark grey weave">
         </picture>
         
     </div>
 </section>
 
-
-
+    
+    
 
 <!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
 <section class="session" id="session-15">
     <div class="container session-label">
-        <h2>Session 15</h2>
+        <h3>Session 15</h3>
         <a class="session-share" href="/s/b15" aria-label="Share session 15" title="Share"
            data-address="https://character.vision/s/b15?utm_source=share" data-title="oneUpSession B 15">
             <svg viewBox="0 0 16 16" width="32" height="32" aria-hidden="true" focusable="false"><path d="M8 10V1.5M4.8 4.6 8 1.5l3.2 3.1M4.5 7H2.5v7.5h11V7h-2"/></svg>
@@ -1493,7 +1528,7 @@
     <div class="session-video" data-flashes="false">
         <video playsinline muted loop preload="none" tabindex="0"
                width="640" height="480"
-               aria-label="oneUpSession B 15, silent video excerpt. Press Enter to play or pause."
+               aria-label="oneUpSession B 15, Monochrome and Structure, silent video excerpt. Press Enter to play or pause."
                poster="/assets/keynotes/oneup-session-b/oneup-session-b-15_splash.jpg"
                src="/assets/keynotes/oneup-session-b/oneup-session-b-15.mp4"></video>
         <button type="button" class="session-play" aria-label="Play, session 15">Play</button>
@@ -1505,47 +1540,49 @@
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-15-still-01-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-15-still-01-desktop.jpg"
                  width="640" height="480"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 15, still 1 of 6: Grey square on fine horizontal lines">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 15, Monochrome and Structure, still 1 of 6: Grey square on fine horizontal lines">
         </picture>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-15-still-02-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-15-still-02-desktop.jpg"
                  width="640" height="480"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 15, still 2 of 6: Light square on fine grey lines">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 15, Monochrome and Structure, still 2 of 6: Light square on fine grey lines">
         </picture>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-15-still-03-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-15-still-03-desktop.jpg"
                  width="640" height="480"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 15, still 3 of 6: Light square with jagged edges on grey lines">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 15, Monochrome and Structure, still 3 of 6: Light square with jagged edges on grey lines">
         </picture>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-15-still-04-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-15-still-04-desktop.jpg"
                  width="640" height="480"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 15, still 4 of 6: Dark grey square on fine lines">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 15, Monochrome and Structure, still 4 of 6: Dark grey square on fine lines">
         </picture>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-15-still-05-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-15-still-05-desktop.jpg"
                  width="640" height="480"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 15, still 5 of 6: Fine grey lines with shifted columns">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 15, Monochrome and Structure, still 5 of 6: Fine grey lines with shifted columns">
         </picture>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-session-b/mobile/oneup-session-b-15-still-06-mobile.jpg">
             <img src="/assets/keynotes/oneup-session-b/oneup-session-b-15-still-06-desktop.jpg"
                  width="640" height="480"
-                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 15, still 6 of 6: Fine grey lines shifted at the right edge">
+                 loading="lazy" decoding="async" draggable="false" alt="oneUpSession B 15, Monochrome and Structure, still 6 of 6: Fine grey lines shifted at the right edge">
         </picture>
         
     </div>
 </section>
 
+    
+</section>
 
 
 
