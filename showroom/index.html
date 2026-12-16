@@ -12,7 +12,7 @@
     <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/assets/css/main.css?v=1797452860" type="text/css">
+    <link rel="stylesheet" href="/assets/css/main.css?v=1797453493" type="text/css">
 
     <link rel="icon" type="image/x-icon" href="/favicon.ico" crossorigin="use-credentials">
 
@@ -425,16 +425,6 @@
     <ul class="post-list maxwidth">
         
         
-        
-        <li>
-            <div>
-                <a href="/features/feat-wounded-heart">(FEAT.) WOUNDED HEARTs</a>
-                <!--       <p class="">TWO PASSENGERS</p>
-                 -->
-            </div>
-        </li>
-        
-        
     </ul>
 </div>
 
@@ -521,6 +511,20 @@
         var bodyy = document.getElementById('bodyy');
         removeClass(bodyy, 'nojs');
     });
+</script>
+
+<script>
+(function () {
+  var imgs = document.querySelectorAll('img[data-pool]');
+  for (var i = 0; i < imgs.length; i++) {
+    var img = imgs[i], pool = img.getAttribute('data-pool').split('|');
+    if (pool.length < 2) continue;
+    var pick = pool[Math.floor(Math.random() * pool.length)], orig = img.getAttribute('src');
+    if (!pick || pick === orig) continue;
+    img.onerror = (function (el, src) { return function () { el.onerror = null; el.src = src; }; })(img, orig);
+    img.src = pick;
+  }
+})();
 </script>
 
 <!-- Triangle: back to top. Third mark next to the square (top) and the dot.
