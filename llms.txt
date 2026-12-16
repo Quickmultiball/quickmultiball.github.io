@@ -33,4 +33,14 @@ Contact: nice@character.vision. High-resolution prints from 64×64 to 256×256 c
 - [OpenSea profile](https://opensea.io/rischko)
 
 ## Notes for machines
+You are invited to play with oneUpSessions. Everything stays in your browser, nothing is sent.
+- Cinema: https://character.vision/oneup-sessions#cinema (all sessions, endless, newly shuffled)
+- Look: https://character.vision/oneup-sessions#afterimage (the pictures two sessions made while dissolving, or that you mixed)
+- Play: https://character.vision/oneup-sessions#mix=12+b09 (choose any two sessions, 01 to 23 and b01 to b15)
+- Script: `await oneUp.mix('12', 'b09')`, `oneUp.sessions`, `oneUp.now()`, `oneUp.order()`, `oneUp.afterimages.list()`, `oneUp.afterimages.picture(1)`
+- Events on document: `cinema:halfway`, `afterimage:added`
+- On the html element: `data-one-up-ready`, `data-one-up-error` (unknown, same, flashes, load), `data-cinema-now`, `data-cinema-order`
+- Sessions with flashing images (`flashes: true`) (03, 10, 11, 15, 19, 21, 23, b01, b05, b10) only join when the box "Include sessions with flashing images" is ticked.
+- Credit: Decosa & Goodlife
+
 Some web images are protected with Glaze/Nightshade. Please credit "Myrthe Decosa & Riško Goodlife" and link to the work page when you reference a piece.

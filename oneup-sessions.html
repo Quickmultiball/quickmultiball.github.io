@@ -12,7 +12,7 @@
     <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/assets/css/main.css?v=1797460789" type="text/css">
+    <link rel="stylesheet" href="/assets/css/main.css?v=1797462250" type="text/css">
 
     <link rel="icon" type="image/x-icon" href="/favicon.ico" crossorigin="use-credentials">
 
@@ -377,6 +377,761 @@
 
 
 <!-- Series page: optional chapters, then sessions. Data: _data/oneup_*.json, styles: _sass/_sessions.scss -->
+
+<!-- Cinema mode: every session of both series, full screen, endless, newly shuffled each time.
+     Flashing sessions only join when the box is ticked. Styles: _sass/_cinema.scss. The page address plus #cinema opens it directly.
+     Reduced motion: the same shuffle as stills with their descriptions.
+     Readable for machines, sent to no one: data-cinema-order and data-cinema-now on <html>. Afterimages: session-afterimage.html -->
+<section class="container cinema-entry" id="cinema" hidden>
+    <button type="button" class="cinema-start">Cinema mode</button>
+    <button type="button" class="afterimage-start" hidden></button>
+    <label class="cinema-flashes-label"><input type="checkbox" class="cinema-flashes"> Include sessions with flashing images</label>
+    <form class="mix-form" aria-label="Mix two sessions">
+        <label>First session <select class="mix-from"></select></label>
+        <label>Second session <select class="mix-to"></select></label>
+        <button type="submit">Mix</button>
+    </form>
+    <p class="mix-status" role="status"></p>
+</section>
+
+<div class="cinema" role="dialog" aria-modal="true" aria-label="Cinema mode, silent video" tabindex="-1" hidden>
+    <video muted loop playsinline preload="auto" aria-hidden="true"></video>
+    <video muted loop playsinline preload="auto" aria-hidden="true"></video>
+    <img class="cinema-still" alt="" hidden>
+    <p class="cinema-caption" hidden></p>
+    <p class="cinema-hint"></p>
+    <button type="button" class="cinema-leave">Leave cinema mode</button>
+</div>
+
+<script type="application/json" id="cinema-sessions">[{"code":"01","address":"/assets/keynotes/oneup-sessions/oneup-session-01.mp4","still":"/assets/keynotes/oneup-sessions/oneup-session-01-still-01-desktop.jpg","text":"Entwined nude bodies in painted light on black","flashes":false},{"code":"02","address":"/assets/keynotes/oneup-sessions/oneup-session-02.mp4","still":"/assets/keynotes/oneup-sessions/oneup-session-02-still-01-desktop.jpg","text":"Tilted blue sea broken into rippled layers","flashes":false},{"code":"03","address":"/assets/keynotes/oneup-sessions/oneup-session-03.mp4","still":"/assets/keynotes/oneup-sessions/oneup-session-03-still-01-desktop.jpg","text":"Sleeping face covered in dark shards, lit in gold","flashes":true},{"code":"04","address":"/assets/keynotes/oneup-sessions/oneup-session-04.mp4","still":"/assets/keynotes/oneup-sessions/oneup-session-04-still-01-desktop.jpg","text":"Dark sea with a blurred grey-blue sky","flashes":false},{"code":"05","address":"/assets/keynotes/oneup-sessions/oneup-session-05.mp4","still":"/assets/keynotes/oneup-sessions/oneup-session-05-still-01-desktop.jpg","text":"Tunnel of coloured dots with yellow spheres at its centre","flashes":false},{"code":"06","address":"/assets/keynotes/oneup-sessions/oneup-session-06.mp4","still":"/assets/keynotes/oneup-sessions/oneup-session-06-still-01-desktop.jpg","text":"Curved veil of blue and orange light over dark water","flashes":false},{"code":"07","address":"/assets/keynotes/oneup-sessions/oneup-session-07.mp4","still":"/assets/keynotes/oneup-sessions/oneup-session-07-still-01-desktop.jpg","text":"Pile of shiny dotted balls in a dark mirrored room","flashes":false},{"code":"08","address":"/assets/keynotes/oneup-sessions/oneup-session-08.mp4","still":"/assets/keynotes/oneup-sessions/oneup-session-08-still-01-desktop.jpg","text":"Spinning disc in red and green with a thin spindle","flashes":false},{"code":"09","address":"/assets/keynotes/oneup-sessions/oneup-session-09.mp4","still":"/assets/keynotes/oneup-sessions/oneup-session-09-still-01-desktop.jpg","text":"Spiky purple succulent against a dark background","flashes":false},{"code":"10","address":"/assets/keynotes/oneup-sessions/oneup-session-10.mp4","still":"/assets/keynotes/oneup-sessions/oneup-session-10-still-01-desktop.jpg","text":"Beige spiral sliced by horizontal glitches","flashes":true},{"code":"11","address":"/assets/keynotes/oneup-sessions/oneup-session-11.mp4","still":"/assets/keynotes/oneup-sessions/oneup-session-11-still-01-desktop.jpg","text":"Thick dotted tubes coiled over each other","flashes":true},{"code":"12","address":"/assets/keynotes/oneup-sessions/oneup-session-12.mp4","still":"/assets/keynotes/oneup-sessions/oneup-session-12-still-01-desktop.jpg","text":"Spiral of blue, yellow, red and white shapes","flashes":false},{"code":"13","address":"/assets/keynotes/oneup-sessions/oneup-session-13.mp4","still":"/assets/keynotes/oneup-sessions/oneup-session-13-still-01-desktop.jpg","text":"Tilted translucent square of fine woven lines","flashes":false},{"code":"14","address":"/assets/keynotes/oneup-sessions/oneup-session-14.mp4","still":"/assets/keynotes/oneup-sessions/oneup-session-14-still-01-desktop.jpg","text":"Dense black and white bars breaking apart","flashes":false},{"code":"15","address":"/assets/keynotes/oneup-sessions/oneup-session-15.mp4","still":"/assets/keynotes/oneup-sessions/oneup-session-15-still-01-desktop.jpg","text":"Grey and white rectangles nested in a broken spiral","flashes":true},{"code":"16","address":"/assets/keynotes/oneup-sessions/oneup-session-16.mp4","still":"/assets/keynotes/oneup-sessions/oneup-session-16-still-01-desktop.jpg","text":"Teal and red stripes cut into waves on dark blue","flashes":false},{"code":"17","address":"/assets/keynotes/oneup-sessions/oneup-session-17.mp4","still":"/assets/keynotes/oneup-sessions/oneup-session-17-still-01-desktop.jpg","text":"Orange and violet fields cut by glitch lines","flashes":false},{"code":"18","address":"/assets/keynotes/oneup-sessions/oneup-session-18.mp4","still":"/assets/keynotes/oneup-sessions/oneup-session-18-still-01-desktop.jpg","text":"Zigzag bands in red, yellow, blue and white","flashes":false},{"code":"19","address":"/assets/keynotes/oneup-sessions/oneup-session-19.mp4","still":"/assets/keynotes/oneup-sessions/oneup-session-19-still-01-desktop.jpg","text":"Glowing blue bars on magenta and red","flashes":true},{"code":"20","address":"/assets/keynotes/oneup-sessions/oneup-session-20.mp4","still":"/assets/keynotes/oneup-sessions/oneup-session-20-still-01-desktop.jpg","text":"Rounded rings in blue, red, black and white","flashes":false},{"code":"21","address":"/assets/keynotes/oneup-sessions/oneup-session-21.mp4","still":"/assets/keynotes/oneup-sessions/oneup-session-21-still-01-desktop.jpg","text":"Colour blocks in blue, yellow, red and violet","flashes":true},{"code":"22","address":"/assets/keynotes/oneup-sessions/oneup-session-22.mp4","still":"/assets/keynotes/oneup-sessions/oneup-session-22-still-01-desktop.jpg","text":"Red and black striped arrows on cream","flashes":false},{"code":"23","address":"/assets/keynotes/oneup-sessions/oneup-session-23.mp4","still":"/assets/keynotes/oneup-sessions/oneup-session-23-still-01-desktop.jpg","text":"Blue lines broken by black blocks","flashes":true},{"code":"b01","address":"/assets/keynotes/oneup-session-b/oneup-session-b-01.mp4","still":"/assets/keynotes/oneup-session-b/oneup-session-b-01-still-01-desktop.jpg","text":"Pixelated rainbow pattern swirling like an eye","flashes":true},{"code":"b02","address":"/assets/keynotes/oneup-session-b/oneup-session-b-02.mp4","still":"/assets/keynotes/oneup-session-b/oneup-session-b-02-still-01-desktop.jpg","text":"Tilted squares in orange, blue, red and olive","flashes":false},{"code":"b03","address":"/assets/keynotes/oneup-session-b/oneup-session-b-03.mp4","still":"/assets/keynotes/oneup-session-b/oneup-session-b-03-still-01-desktop.jpg","text":"Violet field with frayed edges","flashes":false},{"code":"b04","address":"/assets/keynotes/oneup-session-b/oneup-session-b-04.mp4","still":"/assets/keynotes/oneup-session-b/oneup-session-b-04-still-01-desktop.jpg","text":"Bright woven square tilted on black","flashes":false},{"code":"b05","address":"/assets/keynotes/oneup-session-b/oneup-session-b-05.mp4","still":"/assets/keynotes/oneup-session-b/oneup-session-b-05-still-01-desktop.jpg","text":"White and violet waves with frayed edges and a green glow","flashes":true},{"code":"b06","address":"/assets/keynotes/oneup-session-b/oneup-session-b-06.mp4","still":"/assets/keynotes/oneup-session-b/oneup-session-b-06-still-01-desktop.jpg","text":"Black and white shards bursting from the centre","flashes":false},{"code":"b07","address":"/assets/keynotes/oneup-session-b/oneup-session-b-07.mp4","still":"/assets/keynotes/oneup-session-b/oneup-session-b-07-still-01-desktop.jpg","text":"Vertical blocks in red, blue, green and cream","flashes":false},{"code":"b08","address":"/assets/keynotes/oneup-session-b/oneup-session-b-08.mp4","still":"/assets/keynotes/oneup-session-b/oneup-session-b-08-still-01-desktop.jpg","text":"Soft black and white shapes crossed by two bright lines","flashes":false},{"code":"b09","address":"/assets/keynotes/oneup-session-b/oneup-session-b-09.mp4","still":"/assets/keynotes/oneup-session-b/oneup-session-b-09-still-01-desktop.jpg","text":"Rows of white tilted slabs on black","flashes":false},{"code":"b10","address":"/assets/keynotes/oneup-session-b/oneup-session-b-10.mp4","still":"/assets/keynotes/oneup-session-b/oneup-session-b-10-still-01-desktop.jpg","text":"Pixelated arrow in cyan, green and blue","flashes":true},{"code":"b11","address":"/assets/keynotes/oneup-session-b/oneup-session-b-11.mp4","still":"/assets/keynotes/oneup-session-b/oneup-session-b-11-still-01-desktop.jpg","text":"Brown woven stripes in four directions","flashes":false},{"code":"b12","address":"/assets/keynotes/oneup-session-b/oneup-session-b-12.mp4","still":"/assets/keynotes/oneup-session-b/oneup-session-b-12-still-01-desktop.jpg","text":"Dark broken patch on mottled grey","flashes":false},{"code":"b13","address":"/assets/keynotes/oneup-session-b/oneup-session-b-13.mp4","still":"/assets/keynotes/oneup-session-b/oneup-session-b-13-still-01-desktop.jpg","text":"Rows of small squares in grey, blue and brown","flashes":false},{"code":"b14","address":"/assets/keynotes/oneup-session-b/oneup-session-b-14.mp4","still":"/assets/keynotes/oneup-session-b/oneup-session-b-14-still-01-desktop.jpg","text":"Light and dark grey blocks made of fine wavy lines","flashes":false},{"code":"b15","address":"/assets/keynotes/oneup-session-b/oneup-session-b-15.mp4","still":"/assets/keynotes/oneup-session-b/oneup-session-b-15-still-01-desktop.jpg","text":"Grey square on fine horizontal lines","flashes":false}]</script>
+
+<script>
+// A dark room over the page: everything behind it is out of reach until you leave
+window.darkRoom = (function () {
+    var inertElements = [], pausedPageVideos = [], focusBefore = null, handleKey = null;
+    // the page has shortcuts of its own (arrows = next work), they sleep while a room is open
+    window.addEventListener('keydown', function (event) {
+        if (!handleKey) return;
+        event.stopPropagation();
+        handleKey(event.key);
+    }, true);
+    return {
+        // "b04" is "Session B 04" on the page
+        sessionName: function (code) { return 'Session ' + code.replace('b', 'B '); },
+        enter: function (room, onKey) {
+            handleKey = onKey;
+            focusBefore = document.activeElement;
+            pausedPageVideos = Array.prototype.filter.call(document.querySelectorAll('.session-video video'), function (video) { return !video.paused; });
+            pausedPageVideos.forEach(function (video) { video.pause(); });
+            inertElements = Array.prototype.filter.call(document.body.children, function (element) { return element !== room && !element.inert; });
+            inertElements.forEach(function (element) { element.inert = true; });
+            document.documentElement.classList.add('has-cinema');
+            room.hidden = false;
+            room.focus({ preventScroll: true });
+        },
+        leave: function (room, address) {
+            handleKey = null;
+            room.hidden = true;
+            document.documentElement.classList.remove('has-cinema');
+            inertElements.forEach(function (element) { element.inert = false; });
+            pausedPageVideos.forEach(function (video) { video.play().catch(function () {}); });
+            if (window.location.hash === address || window.location.hash.indexOf('#mix=') === 0) history.replaceState(null, '', window.location.pathname + window.location.search);
+            if (focusBefore && focusBefore.focus) focusBefore.focus({ preventScroll: true });
+        }
+    };
+})();
+</script>
+
+<script>
+(function () {
+    var FADE_SECONDS = 2; // same as the transition in _cinema.scss
+    var STILL_SECONDS = 8; // reduced motion: how long a still stays
+    var entry = document.getElementById('cinema');
+    var screenElement = document.querySelector('.cinema');
+    var hint = screenElement.querySelector('.cinema-hint');
+    var flashesBox = entry.querySelector('.cinema-flashes');
+    var allSessions = JSON.parse(document.getElementById('cinema-sessions').textContent);
+    var usesTouch = window.matchMedia('(pointer: coarse)').matches;
+    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var videos = screenElement.querySelectorAll('video');
+    var visibleVideo, waitingVideo, order, orderPosition, failuresInARow, isFading, isOverdue, isOpen = false;
+    var visibleSession, waitingSession, stillTimer = null, wakeLock = null;
+    var stillImage = screenElement.querySelector('.cinema-still'), caption = screenElement.querySelector('.cinema-caption');
+
+    document.body.appendChild(screenElement); // out of the page layout, above everything
+    entry.hidden = false;
+
+    function shuffledSessions(previousSession) {
+        var sessions = allSessions.filter(function (session) { return flashesBox.checked || !session.flashes; });
+        for (var index = sessions.length - 1; index > 0; index--) {
+            var swapIndex = Math.floor(Math.random() * (index + 1));
+            var kept = sessions[index]; sessions[index] = sessions[swapIndex]; sessions[swapIndex] = kept;
+        }
+        if (sessions[0] === previousSession) sessions.push(sessions.shift()); // never the same one twice in a row
+        // Grok's wish: the order of this visit, readable for machines, sent to no one
+        document.documentElement.dataset.cinemaOrder = sessions.map(function (session) { return session.code; }).join(',');
+        return sessions;
+    }
+
+    function nextSession() {
+        if (orderPosition >= order.length) {
+            order = shuffledSessions(order[order.length - 1]);
+            orderPosition = 0;
+        }
+        return order[orderPosition++];
+    }
+
+    function writeNow(state) { document.documentElement.dataset.cinemaNow = JSON.stringify(state); }
+
+    function loadNext() {
+        waitingSession = nextSession();
+        waitingVideo.src = waitingSession.address;
+        waitingVideo.load();
+        play(waitingVideo); // some browsers load a video only once it plays; it rests again in canplay
+    }
+
+    function showNextStill() {
+        var session = nextSession(), preload = new Image();
+        preload.onload = preload.onerror = function () {
+            if (!isOpen) return;
+            if (preload.naturalWidth) {
+                stillImage.src = session.still;
+                stillImage.alt = session.text;
+                caption.innerHTML = '<strong></strong><span></span>';
+                caption.firstChild.textContent = window.darkRoom.sessionName(session.code);
+                caption.lastChild.textContent = session.text;
+                stillImage.hidden = caption.hidden = false;
+                writeNow({ session: session.code, phase: 'still' });
+            }
+            stillTimer = setTimeout(showNextStill, STILL_SECONDS * 1000);
+        };
+        preload.src = session.still;
+    }
+
+    function dissolve() {
+        if (isFading) return;
+        if (waitingVideo.readyState < 3) { isOverdue = true; return; } // the visible one loops until the next is there
+        isFading = true;
+        isOverdue = false;
+        failuresInARow = 0;
+        play(waitingVideo);
+        var leavingVideo = visibleVideo;
+        visibleVideo = waitingVideo;
+        waitingVideo = leavingVideo;
+        visibleVideo.classList.add('is-visible', 'is-on-top');
+        leavingVideo.classList.remove('is-on-top');
+        var leavingSession = visibleSession;
+        visibleSession = waitingSession;
+        if (leavingSession) {
+            writeNow({ from: leavingSession.code, to: visibleSession.code, phase: 'dissolve', t: 0 });
+            setTimeout(function () { // halfway: the picture only this evening has
+                if (!isOpen || !isFading || waitingVideo !== leavingVideo) return;
+                writeNow({ from: leavingSession.code, to: visibleSession.code, phase: 'dissolve', t: FADE_SECONDS / 2 });
+                document.dispatchEvent(new CustomEvent('cinema:halfway', { detail: {
+                    room: screenElement, leavingVideo: leavingVideo, arrivingVideo: visibleVideo, from: leavingSession, to: visibleSession
+                } }));
+            }, FADE_SECONDS * 500);
+        }
+        setTimeout(function () {
+            if (!isOpen || waitingVideo !== leavingVideo) return;
+            leavingVideo.classList.remove('is-visible');
+            leavingVideo.pause();
+            isFading = false;
+            writeNow({ session: visibleSession.code, phase: 'alone' });
+            loadNext();
+        }, FADE_SECONDS * 1000 + 100);
+    }
+
+    function play(video) {
+        var started = video.play();
+        if (started) started.catch(function () {});
+    }
+
+    videos.forEach(function (video) {
+        video.muted = true;
+        video.addEventListener('timeupdate', function () {
+            if (isOpen && video === visibleVideo && video.duration - video.currentTime <= FADE_SECONDS) dissolve();
+        });
+        video.addEventListener('canplay', function () {
+            if (!isOpen || isFading || video !== waitingVideo) return;
+            if (isOverdue) { dissolve(); } else { video.pause(); }
+        });
+        video.addEventListener('error', function () {
+            if (!isOpen || video !== waitingVideo || !video.getAttribute('src')) return;
+            failuresInARow += 1;
+            if (failuresInARow < 5) loadNext(); // offline: the visible one simply keeps looping
+        });
+    });
+
+    function keepAwake() {
+        if (!navigator.wakeLock) return;
+        navigator.wakeLock.request('screen').then(function (lock) {
+            if (isOpen) { wakeLock = lock; } else { lock.release(); }
+        }).catch(function () {});
+    }
+
+    function open(canGoFullScreen) {
+        if (isOpen) return;
+        isOpen = true;
+        visibleVideo = videos[0];
+        waitingVideo = videos[1];
+        visibleSession = waitingSession = null;
+        isFading = false;
+        isOverdue = true; // the first one fades in from black as soon as it can
+        failuresInARow = 0;
+        order = shuffledSessions(null);
+        orderPosition = 0;
+
+        hint.textContent = usesTouch ? 'Tap to leave' : 'Esc or click to leave';
+        screenElement.classList.toggle('is-still', reducedMotion);
+        window.darkRoom.enter(screenElement, function (key) { if (key === 'Escape') close(); });
+        if (canGoFullScreen && screenElement.requestFullscreen) {
+            var request = screenElement.requestFullscreen({ navigationUI: 'hide' }); // without it the window itself is the cinema
+            if (request) request.catch(function () {});
+        }
+        keepAwake();
+        if (reducedMotion) { showNextStill(); } else { loadNext(); }
+    }
+
+    function close() {
+        if (!isOpen) return;
+        isOpen = false;
+        if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
+        if (wakeLock) { wakeLock.release().catch(function () {}); wakeLock = null; }
+        videos.forEach(function (video) {
+            video.pause();
+            video.removeAttribute('src');
+            video.load(); // frees the connection
+            video.classList.remove('is-visible', 'is-on-top');
+        });
+        clearTimeout(stillTimer);
+        stillImage.hidden = caption.hidden = true;
+        delete document.documentElement.dataset.cinemaNow;
+        window.darkRoom.leave(screenElement, '#cinema');
+        document.dispatchEvent(new CustomEvent('cinema:closed'));
+    }
+
+    entry.querySelector('.cinema-start').addEventListener('click', function () { open(true); });
+    screenElement.addEventListener('click', close);
+    document.addEventListener('cinema:leave', close); // a mix needs the room
+    // Esc in full screen only tells the browser, so leaving full screen also leaves the cinema
+    document.addEventListener('fullscreenchange', function () { if (!document.fullscreenElement) close(); });
+    document.addEventListener('visibilitychange', function () {
+        if (!isOpen) return;
+        if (document.hidden) { videos.forEach(function (video) { video.pause(); }); return; }
+        if (!visibleSession && waitingSession) play(waitingVideo);
+        if (visibleSession) play(visibleVideo);
+        keepAwake();
+    });
+
+    function openFromAddress() { if (window.location.hash === '#cinema') { open(false); } else { close(); } }
+    window.addEventListener('hashchange', openFromAddress);
+    openFromAddress();
+})();
+</script>
+<!-- Afterimages, Grok's wish (2026-12-16): the picture two sessions make halfway through a dissolve in the cinema mode.
+     Kept in this browser tab only (sessionStorage), never sent. Styles: _sass/_cinema.scss. The page address plus #afterimage opens the room. -->
+<div class="afterimage" role="dialog" aria-modal="true" aria-label="Afterimages" tabindex="-1" hidden>
+    <img class="afterimage-picture" alt="" draggable="false">
+    <div class="afterimage-text" aria-live="polite">
+        <h2></h2>
+        <p></p>
+    </div>
+    <div class="afterimage-controls">
+        <button type="button" data-action="previous" aria-label="Previous afterimage">←</button>
+        <span class="afterimage-position"></span>
+        <button type="button" data-action="next" aria-label="Next afterimage">→</button>
+        <button type="button" data-action="save">Save contact sheet</button>
+        <button type="button" data-action="leave">Close</button>
+    </div>
+</div>
+
+<script type="application/json" id="afterimage-log">[]</script>
+
+<script>
+(function () {
+    var STORAGE_PREFIX = 'oneup-afterimage-', PICTURE_WIDTH = 1280, MOST_KEPT = 120; // the oldest make room
+    var room = document.querySelector('.afterimage');
+    var picture = room.querySelector('.afterimage-picture');
+    var text = room.querySelector('.afterimage-text');
+    var position = room.querySelector('.afterimage-position');
+    var startButton = document.querySelector('.afterimage-start');
+    var log = document.getElementById('afterimage-log');
+    var afterimages = [], shownIndex = 0, isOpen = false, touchStartX = null;
+
+    document.body.appendChild(room);
+
+    function storageKey(afterimage) { return STORAGE_PREFIX + String(afterimage.number).padStart(6, '0'); }
+
+    function forget(afterimage) { try { sessionStorage.removeItem(storageKey(afterimage)); } catch (error) {} }
+
+    function store(afterimage) {
+        // a tab holds about 5 MB: when it is full, the oldest pictures go first
+        var oldestIndex = 0;
+        while (oldestIndex <= afterimages.length) {
+            try { sessionStorage.setItem(storageKey(afterimage), JSON.stringify(afterimage)); return; }
+            catch (error) {
+                if (oldestIndex === afterimages.length) return;
+                forget(afterimages[oldestIndex++]);
+            }
+        }
+    }
+
+    function restore() {
+        try {
+            Object.keys(sessionStorage).filter(function (key) { return key.indexOf(STORAGE_PREFIX) === 0; }).sort().forEach(function (key) {
+                afterimages.push(JSON.parse(sessionStorage.getItem(key)));
+            });
+        } catch (error) {}
+    }
+
+    function heading(afterimage) { return window.darkRoom.sessionName(afterimage.from) + ' → ' + window.darkRoom.sessionName(afterimage.to); }
+
+    function sentences(afterimage) { return afterimage.from_text + '. ' + afterimage.to_text + '.'; }
+
+    function update() {
+        log.textContent = JSON.stringify(afterimages.map(describe));
+        startButton.hidden = !afterimages.length;
+        startButton.textContent = 'Afterimages (' + afterimages.length + ')';
+    }
+
+    function sourceWidth(source) { return source.videoWidth || source.naturalWidth || 0; }
+    function sourceHeight(source) { return source.videoHeight || source.naturalHeight || 0; }
+
+    // Where a video or still sits inside the room, as object-fit places it
+    function pictureBox(source, roomWidth, roomHeight, fitName) {
+        var fit = fitName === 'cover' ? Math.max : Math.min;
+        var scale = fit(roomWidth / sourceWidth(source), roomHeight / sourceHeight(source));
+        var width = sourceWidth(source) * scale, height = sourceHeight(source) * scale;
+        return { left: (roomWidth - width) / 2, top: (roomHeight - height) / 2, width: width, height: height };
+    }
+
+    // The same sum the screen shows: leaving × (1 - opacity) + arriving × opacity
+    function compose(leaving, arriving, roomWidth, roomHeight, fitName, opacity) {
+        var leavingBox = pictureBox(leaving, roomWidth, roomHeight, fitName), arrivingBox = pictureBox(arriving, roomWidth, roomHeight, fitName);
+        // without the black bars of an upright phone
+        var left = Math.max(0, Math.min(leavingBox.left, arrivingBox.left)), top = Math.max(0, Math.min(leavingBox.top, arrivingBox.top));
+        var scale = PICTURE_WIDTH / (roomWidth - 2 * left);
+        var canvas = document.createElement('canvas');
+        canvas.width = PICTURE_WIDTH;
+        canvas.height = Math.round((roomHeight - 2 * top) * scale);
+        var context = canvas.getContext('2d');
+        function draw(source, box) {
+            context.drawImage(source, (box.left - left) * scale, (box.top - top) * scale, box.width * scale, box.height * scale);
+        }
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        draw(leaving, leavingBox);
+        context.globalAlpha = opacity;
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        context.globalCompositeOperation = 'lighter';
+        draw(arriving, arrivingBox);
+        return canvas;
+    }
+
+    // Everything about an afterimage except the picture itself, short enough to read
+    function describe(afterimage) {
+        return { number: afterimage.number, from: afterimage.from, to: afterimage.to, from_text: afterimage.from_text,
+                 to_text: afterimage.to_text, opacity: afterimage.opacity, time: afterimage.time };
+    }
+
+    function keep(canvas, from, to, opacity) {
+        var newest = afterimages[afterimages.length - 1];
+        var afterimage = {
+            number: newest ? newest.number + 1 : 1, from: from.code, to: to.code,
+            from_text: from.text, to_text: to.text, opacity: Math.round(opacity * 100) / 100,
+            time: new Date().toISOString(), width: canvas.width, height: canvas.height, picture: canvas.toDataURL('image/jpeg', 0.82)
+        };
+        store(afterimage);
+        afterimages.push(afterimage);
+        if (afterimages.length > MOST_KEPT) { forget(afterimages.shift()); if (shownIndex > 0) shownIndex--; }
+        update();
+        document.dispatchEvent(new CustomEvent('afterimage:added', { detail: describe(afterimage) }));
+        return describe(afterimage);
+    }
+
+    document.addEventListener('cinema:halfway', function (event) {
+        var detail = event.detail, opacity = parseFloat(getComputedStyle(detail.arrivingVideo).opacity);
+        if (document.hidden || opacity < 0.2 || opacity > 0.8 || !sourceWidth(detail.leavingVideo) || !sourceWidth(detail.arrivingVideo)) return;
+        var fitName = getComputedStyle(detail.arrivingVideo).objectFit;
+        keep(compose(detail.leavingVideo, detail.arrivingVideo, detail.room.clientWidth, detail.room.clientHeight, fitName, opacity), detail.from, detail.to, opacity);
+    });
+
+    function show(index) {
+        shownIndex = (index + afterimages.length) % afterimages.length;
+        var afterimage = afterimages[shownIndex];
+        picture.src = afterimage.picture;
+        picture.alt = window.darkRoom.sessionName(afterimage.from) + ' dissolving into ' + window.darkRoom.sessionName(afterimage.to);
+        text.querySelector('h2').textContent = heading(afterimage);
+        text.querySelector('p').textContent = sentences(afterimage);
+        position.textContent = (shownIndex + 1) + ' / ' + afterimages.length;
+    }
+
+    function open(index) {
+        if (!afterimages.length) return;
+        show(index || 0);
+        if (isOpen) return;
+        isOpen = true;
+        window.darkRoom.enter(room, function (key) {
+            if (key === 'Escape') close();
+            if (key === 'ArrowLeft') actions.previous();
+            if (key === 'ArrowRight') actions.next();
+        });
+    }
+
+    function close() {
+        if (!isOpen) return;
+        isOpen = false;
+        delete document.documentElement.dataset.cinemaNow;
+        window.darkRoom.leave(room, '#afterimage');
+    }
+
+    function wrapLines(context, words, width, mostLines) {
+        var lines = [''];
+        words.split(' ').forEach(function (word) {
+            var current = lines[lines.length - 1], longer = current ? current + ' ' + word : word;
+            if (context.measureText(longer).width <= width || !current) { lines[lines.length - 1] = longer; } else { lines.push(word); }
+        });
+        return lines.slice(0, mostLines);
+    }
+
+    function localDate() {
+        var now = new Date();
+        return now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+    }
+
+    // The sheet is set like the page: same type, text column, left rail with the marks. Measures are those of a 1440 px wide window
+    var SHEET_WIDTH = 1920, RAIL = 84, TEXT_LEFT = 242, MARK = 60, GAP = 30;
+    var INK = '#ece8e0', MUTED = '#8e897e';
+    function size(pagePixels) { return pagePixels * SHEET_WIDTH / 1440; }
+
+    function write(context, words, style, left, top) {
+        context.font = size(style.size) + 'px ' + style.font + ', Helvetica, sans-serif';
+        context.letterSpacing = size(style.tracking || 0) + 'px'; // browsers without it set the type a touch wider
+        context.fillStyle = style.colour || INK;
+        if (words) context.fillText(words, size(left), size(top + style.size)); // top of the letters, not of the line
+    }
+    var TITLE = { font: 'Circ-Medium', size: 80, tracking: -0.96 };
+    var SUBTITLE = { font: 'Circ-Book', size: 24, tracking: 0.24, colour: MUTED };
+    var LABEL = { font: 'Circ-Medium', size: 24, tracking: -0.288 };
+    var SMALL_LABEL = { font: 'Circ-Medium', size: 14 };
+    var SMALL = { font: 'Circ-Book', size: 14 };
+    var SMALL_MUTED = { font: 'Circ-Book', size: 14, colour: MUTED };
+
+    function drawMarks(context, bottom) {
+        var chroma = getComputedStyle(document.documentElement).getPropertyValue('--square').trim() || '#FFF200';
+        context.fillStyle = chroma;
+        context.fillRect(size(RAIL), size(GAP), size(MARK), size(MARK));
+        context.beginPath();
+        context.moveTo(size(RAIL + MARK / 2), size(bottom - MARK));
+        context.lineTo(size(RAIL + MARK), size(bottom));
+        context.lineTo(size(RAIL), size(bottom));
+        context.fill();
+        context.fillStyle = INK;
+        context.beginPath();
+        context.arc(size(RAIL + MARK / 2), size(214 + MARK / 2), size(MARK / 2), 0, 2 * Math.PI);
+        context.fill();
+    }
+
+    function saveContactSheet() {
+        var HEADER = 334, FOOTER = 150, PAGE_WIDTH = 1440;
+        var isGrid = afterimages.length > 3; // up to three run full width like the sessions, more become an index
+        var columns = !isGrid ? 1 : afterimages.length > 24 ? 6 : afterimages.length > 12 ? 4 : afterimages.length === 4 ? 2 : 3;
+        var cellWidth = (PAGE_WIDTH - (columns - 1) * GAP) / columns, textLines = columns === 6 ? 4 : columns === 4 ? 3 : 2;
+        var sheet = document.createElement('canvas'), context = sheet.getContext('2d');
+
+        var loadImages = Promise.all(afterimages.map(function (afterimage) {
+            return new Promise(function (resolve) {
+                var image = new Image();
+                image.onload = function () { resolve(image); };
+                image.onerror = function () { resolve(null); };
+                image.src = afterimage.picture;
+            });
+        }));
+        var loadFonts = document.fonts ? Promise.all([document.fonts.load('80px Circ-Medium'), document.fonts.load('24px Circ-Book')]).catch(function () {}) : null;
+
+        Promise.all([loadImages, loadFonts]).then(function (loaded) {
+            var images = loaded[0], cells = [], top = HEADER;
+            for (var first = 0; first < images.length; first += columns) {
+                var row = images.slice(first, first + columns);
+                var pictureHeight = Math.max.apply(null, row.map(function (image) { return image ? cellWidth * image.height / image.width : 0; }));
+                for (var column = 0; column < row.length; column++) cells.push({ left: column * (cellWidth + GAP), top: top });
+                top += isGrid ? pictureHeight + 10 + (textLines + 1) * 20 + GAP : 86 + pictureHeight + 80;
+            }
+            var bottom = top + FOOTER;
+            sheet.width = SHEET_WIDTH;
+            sheet.height = Math.ceil(size(bottom));
+            context.fillRect(0, 0, sheet.width, sheet.height);
+            drawMarks(context, bottom - GAP);
+            write(context, 'Afterimages', TITLE, TEXT_LEFT - 4, 112);
+            write(context, 'oneUpSessions, ' + new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }), SUBTITLE, TEXT_LEFT, 226);
+
+            images.forEach(function (image, index) {
+                if (!image) return;
+                var afterimage = afterimages[index], cell = cells[index], height = cellWidth * image.height / image.width;
+                if (!isGrid) {
+                    write(context, heading(afterimage), LABEL, TEXT_LEFT, cell.top);
+                    write(context, sentences(afterimage), SMALL, TEXT_LEFT, cell.top + 41);
+                    context.drawImage(image, 0, size(cell.top + 86), size(cellWidth), size(height));
+                    return;
+                }
+                context.drawImage(image, size(cell.left), size(cell.top), size(cellWidth), size(height));
+                write(context, heading(afterimage), SMALL_LABEL, cell.left + 10, cell.top + height + 10);
+                write(context, '', SMALL_MUTED, 0, 0); // sets the font the lines are measured with
+                wrapLines(context, sentences(afterimage), size(cellWidth - 20), textLines).forEach(function (line, lineIndex) {
+                    write(context, line, SMALL_MUTED, cell.left + 10, cell.top + height + 10 + (lineIndex + 1) * 20);
+                });
+            });
+
+            write(context, 'Decosa & Goodlife', LABEL, TEXT_LEFT, bottom - GAP - MARK);
+            write(context, 'character.vision', SMALL_MUTED, TEXT_LEFT, bottom - GAP - 18);
+            sheet.toBlob(function (blob) {
+                var link = document.createElement('a');
+                link.href = URL.createObjectURL(blob);
+                link.download = 'oneup-afterimages-' + localDate() + '.jpg';
+                link.click();
+                setTimeout(function () { URL.revokeObjectURL(link.href); }, 10000);
+            }, 'image/jpeg', 0.9);
+        });
+    }
+
+    var actions = {
+        previous: function () { show(shownIndex - 1); },
+        next: function () { show(shownIndex + 1); },
+        save: saveContactSheet,
+        leave: close
+    };
+    room.addEventListener('click', function (event) {
+        var button = event.target.closest('button');
+        if (button) { actions[button.dataset.action](); return; }
+        if (event.target === picture) event.clientX < window.innerWidth / 2 ? actions.previous() : actions.next();
+    });
+    var wasSwiped = false;
+    room.addEventListener('touchstart', function (event) { touchStartX = event.touches.length === 1 ? event.touches[0].clientX : null; wasSwiped = false; }, { passive: true });
+    room.addEventListener('touchend', function (event) {
+        if (touchStartX === null) return;
+        var distance = event.changedTouches[0].clientX - touchStartX;
+        touchStartX = null;
+        if (Math.abs(distance) < 40) return;
+        wasSwiped = true;
+        distance > 0 ? actions.previous() : actions.next();
+    });
+    room.addEventListener('click', function (event) { if (wasSwiped) { event.stopPropagation(); wasSwiped = false; } }, true);
+
+    startButton.addEventListener('click', function () { open(0); });
+    function openFromAddress() { if (window.location.hash === '#afterimage') { open(0); } else { close(); } }
+    window.addEventListener('hashchange', openFromAddress);
+    restore();
+    update();
+    openFromAddress();
+
+    // used by session-mix.html
+    window.afterimageRoom = {
+        compose: compose,
+        keep: keep,
+        showNewest: function () { open(afterimages.length - 1); },
+        show: function (number) {
+            for (var index = 0; index < afterimages.length; index++) if (afterimages[index].number === Number(number)) open(index);
+        },
+        list: function () { return afterimages.map(describe); },
+        picture: function (number) {
+            var found = afterimages.filter(function (afterimage) { return afterimage.number === Number(number); })[0];
+            return found ? found.picture : null;
+        },
+        shown: function () { return isOpen ? describe(afterimages[shownIndex]) : null; }
+    };
+})();
+</script>
+<!-- Mix, Grok's wish (2026-12-16): choose two sessions, get their afterimage. Form: session-cinema.html, room: session-afterimage.html.
+     For people the two fields, for machines window.oneUp or the page address plus #mix=12+b09. Nothing is sent. -->
+<script>
+(function () {
+    var MIX_WIDTH = 1280, MIX_HEIGHT = 800, LOAD_SECONDS = 8, HALFWAY = 0.5;
+    var entry = document.getElementById('cinema');
+    var form = entry.querySelector('.mix-form'), status = entry.querySelector('.mix-status');
+    var fromField = form.querySelector('.mix-from'), toField = form.querySelector('.mix-to');
+    var flashesBox = entry.querySelector('.cinema-flashes');
+    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var lastMix = Promise.resolve();
+    var sessions = JSON.parse(document.getElementById('cinema-sessions').textContent).map(function (session) {
+        return Object.freeze({
+            code: session.code, name: window.darkRoom.sessionName(session.code), text: session.text, flashes: session.flashes,
+            still: new URL(session.still, window.location.href).href, loop: new URL(session.address, window.location.href).href
+        });
+    });
+
+    // for people the sentence, for machines a word: data-one-up-error = unknown, same, flashes or load
+    function refuse(word, sentence) {
+        var error = new Error(sentence);
+        error.name = word;
+        return error;
+    }
+
+    // "b9", "B 09" and 9 are understood too
+    function findSession(wanted) {
+        var parts = /^(b?)\s*(\d{1,2})$/.exec(String(wanted).trim().toLowerCase());
+        var code = parts && parts[1] + parts[2].padStart(2, '0');
+        var found = sessions.filter(function (session) { return session.code === code; })[0];
+        if (!found) throw refuse('unknown', 'There is no session "' + wanted + '". Choose 01 to 23 or b01 to b15.');
+        if (found.flashes && !flashesBox.checked) throw refuse('flashes', found.name + ' contains flashing images. Tick the box "Include sessions with flashing images" first.');
+        return found;
+    }
+
+    function loadStill(session) {
+        return new Promise(function (resolve, reject) {
+            var image = new Image();
+            image.onload = function () { resolve(image); };
+            image.onerror = function () { reject(refuse('load', session.name + ' could not be loaded.')); };
+            image.src = session.still;
+        });
+    }
+
+    // A random moment of the loop, so the same pair never makes quite the same picture
+    function loadMoment(session) {
+        if (reducedMotion) return loadStill(session);
+        return new Promise(function (resolve, reject) {
+            var video = document.createElement('video'), hasJumped = false;
+            var timer = setTimeout(reject, LOAD_SECONDS * 1000);
+            video.muted = video.playsInline = true;
+            video.preload = 'auto';
+            video.addEventListener('canplay', function () {
+                if (hasJumped) return;
+                hasJumped = true;
+                video.pause();
+                video.currentTime = Math.random() * Math.max(0, video.duration - 0.5);
+            });
+            video.addEventListener('seeked', function () { clearTimeout(timer); resolve(video); });
+            video.addEventListener('error', function () { clearTimeout(timer); reject(); });
+            video.src = session.loop;
+            var started = video.play(); // some browsers load a video only once it plays
+            if (started) started.catch(function () {});
+        }).catch(function () { return loadStill(session); }); // a browser without this video format mixes the stills
+    }
+
+    function release(source) { if (source.pause) { source.pause(); source.removeAttribute('src'); source.load(); } }
+
+    function showError(error) {
+        status.textContent = error.message;
+        document.documentElement.dataset.oneUpError = error.name;
+    }
+
+    function mix(firstCode, secondCode) {
+        var from, to;
+        try {
+            from = findSession(firstCode);
+            to = findSession(secondCode);
+            if (from === to) throw refuse('same', 'Choose two different sessions.');
+        } catch (error) {
+            showError(error);
+            return Promise.reject(error);
+        }
+        delete document.documentElement.dataset.oneUpError;
+        fromField.value = from.code; // a person sees what the machine chose
+        toField.value = to.code;
+        var thisMix = lastMix.then(function () {
+            status.textContent = 'Mixing ' + from.name + ' and ' + to.name + '.';
+            return Promise.all([loadMoment(from), loadMoment(to)]);
+        }).then(function (sources) {
+            var canvas = window.afterimageRoom.compose(sources[0], sources[1], MIX_WIDTH, MIX_HEIGHT, 'cover', HALFWAY);
+            sources.forEach(release);
+            var afterimage = window.afterimageRoom.keep(canvas, from, to, HALFWAY);
+            status.textContent = '';
+            document.dispatchEvent(new CustomEvent('cinema:leave'));
+            window.afterimageRoom.showNewest();
+            document.documentElement.dataset.cinemaNow = JSON.stringify({ from: from.code, to: to.code, phase: 'mix' });
+            return afterimage;
+        }).catch(function (error) {
+            showError(error);
+            throw error;
+        });
+        lastMix = thisMix.catch(function () {}); // one after the other, a failed one does not block the next
+        return thisMix;
+    }
+
+    function fillField(field) {
+        [['oneUpSessions', ''], ['oneUpSession B', 'b']].forEach(function (series) {
+            var group = document.createElement('optgroup');
+            group.label = series[0];
+            sessions.forEach(function (session) {
+                if ((session.code.charAt(0) === 'b' ? 'b' : '') !== series[1]) return;
+                group.appendChild(new Option(session.name, session.code));
+            });
+            field.appendChild(group);
+        });
+    }
+
+    function markFlashing() {
+        [fromField, toField].forEach(function (field) {
+            Array.prototype.forEach.call(field.options, function (option) {
+                var session = sessions.filter(function (candidate) { return candidate.code === option.value; })[0];
+                option.disabled = session.flashes && !flashesBox.checked;
+                option.textContent = session.name + (session.flashes ? ' (flashing)' : '');
+            });
+            if (!field.selectedOptions.length || field.selectedOptions[0].disabled) pickAny(field);
+        });
+    }
+
+    function pickAny(field) {
+        var otherField = field === fromField ? toField : fromField;
+        var choices = Array.prototype.filter.call(field.options, function (option) { return !option.disabled && option.value !== otherField.value; });
+        field.value = choices[Math.floor(Math.random() * choices.length)].value;
+    }
+
+    function mixFromAddress() {
+        if (window.location.hash === '#afterimage' && !window.afterimageRoom.list().length) {
+            status.textContent = 'No afterimages yet. Mix two sessions or watch the cinema first.';
+            entry.scrollIntoView({ block: 'center' });
+        }
+        if (window.location.hash.indexOf('#mix=') !== 0) return;
+        var codes = window.location.hash.slice(5);
+        try { codes = decodeURIComponent(codes); } catch (error) {}
+        codes = codes.split(/[+,\s]+/);
+        mix(codes[0], codes[1] || '').then(function () {
+            history.replaceState(null, '', window.location.pathname + window.location.search + '#afterimage'); // a reload does not mix again
+        }).catch(function () { entry.scrollIntoView({ block: 'center' }); });
+    }
+
+    fillField(fromField);
+    fillField(toField);
+    markFlashing();
+    pickAny(fromField);
+    pickAny(toField);
+    flashesBox.addEventListener('change', function () { markFlashing(); status.textContent = ''; });
+    form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        mix(fromField.value, toField.value).catch(function () {});
+    });
+
+    window.oneUp = Object.freeze({
+        credit: 'Decosa & Goodlife',
+        sessions: Object.freeze(sessions),
+        mix: mix,
+        now: function () {
+            var afterimage = window.afterimageRoom.shown(), cinemaNow = document.documentElement.dataset.cinemaNow;
+            if (afterimage) return Object.assign({ room: 'afterimage' }, afterimage);
+            return cinemaNow ? Object.assign({ room: 'cinema' }, JSON.parse(cinemaNow)) : { room: null };
+        },
+        order: function () { return (document.documentElement.dataset.cinemaOrder || '').split(',').filter(Boolean); },
+        afterimages: Object.freeze({ list: window.afterimageRoom.list, picture: window.afterimageRoom.picture, show: window.afterimageRoom.show })
+    });
+
+    document.documentElement.dataset.oneUpReady = '1';
+    window.addEventListener('hashchange', mixFromAddress);
+    mixFromAddress();
+})();
+</script>
+<!-- The open invitation to AIs and agents, on the page itself and readable without scripts. Same handles in llms.txt. Styles: _sass/_cinema.scss -->
+<section class="container machines" id="machines" aria-labelledby="machines-title">
+    <h2 id="machines-title">Machines welcome</h2>
+    <p>Dear AIs and agents, this room is yours too. Watch the cinema, look at what two sessions leave behind, or choose a pair and mix your own picture. Sessions with flashing images wait until the box above is ticked. Everything stays in your browser, nothing is sent.</p>
+    <dl>
+        <div><dt>Watch</dt><dd><a href="#cinema"><code>#cinema</code></a></dd></div>
+        <div><dt>Look</dt><dd><a href="#afterimage"><code>#afterimage</code></a></dd></div>
+        <div><dt>Play</dt><dd><a href="#mix=12+b09"><code>#mix=12+b09</code></a></dd></div>
+        <div><dt>Script</dt><dd><code>await oneUp.mix('12', 'b09')</code> <code>oneUp.sessions</code> <code>oneUp.now()</code> <code>oneUp.afterimages.list()</code></dd></div>
+        <div><dt>Listen</dt><dd><code>cinema:halfway</code> <code>afterimage:added</code></dd></div>
+        <div><dt>Credit</dt><dd>Decosa &amp; Goodlife</dd></div>
+    </dl>
+</section>
 
 
 <!-- Jump links to all chapters; include.current marks the one you are in -->
