@@ -1,0 +1,29 @@
+80BRRRRR(QSS) # 1
+
+“Signal IN, Signal OUT”
+Algorithmic deconstruction of world signals.
+(NA) Series 1 / 80BRRRRR(MOV) 
+
+
+PROPS
+
+Artist	quickmultiball
+Media	VHS, ObjC
+
+ffmpeg -f image2 -framerate 1 -i simpimgs%03d.jpg -loop -1 simpson.gif
+
+Contract (BASE)
+
+images:
+https://basescan.org/tx/0x5ba06c1d4b4386eddedc8eb5645483e4ffe124dc6fe474c797ca476eedfcc4f3
+https://basescan.org/tx/0x9a6b1928c8b43354138dc5613b64dbc025dc2aa463bcf065cdc20a046a40da2c
+
+https://rarible.com/collection/base/0x715a3c6bdadbb77b9f099ee401cbf72c01d3e079/items
+SPLIT
+
+QUICKM
+0x3D823961d2B52847adBAc565bD173293F311a6ca
+
+
+https://basescan.org/token/0x715a3c6bdadbb77b9f099ee401cbf72c01d3e079
+(0x715a3c6bdAdbb77b9f099EE401CBF72c01D3E079)
