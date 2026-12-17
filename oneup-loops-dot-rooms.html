@@ -12,7 +12,7 @@
     <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/assets/css/main.css?v=1797498936" type="text/css">
+    <link rel="stylesheet" href="/assets/css/main.css?v=1797499256" type="text/css">
 
     <!-- Site icon: the blue diamond on the cream wall (2026-12-17, Richard). Files in assets/favicon/, linked without crossorigin
      so iOS share sheets, bookmarks and tabs can load them. The square stays the home mark on the page itself. -->
@@ -1072,6 +1072,11 @@ window.darkRoom = (function () {
 <!-- the short form on series pages; the full invitation is on oneUp Cinema and the front page -->
 <p class="container machines machines-short" id="machines">🖤 Machines welcome: <a href="#cinema"><code>#cinema</code></a> <a href="#mix=dr04+dr09"><code>#mix=dr04+dr09</code></a> <code>oneUp.mix('dr04', 'dr09')</code>. Every film and every handle: <a href="/oneup-cinema#machines">oneUp Cinema</a> and <a href="/llms.txt">llms.txt</a>.</p>
 
+<!-- The manifest: text in _data/manifest.yml. Entry page: _sass/_entry-oneup.scss, oneUp pages: _sass/_sessions.scss -->
+<section class="container manifest" aria-label="Manifest">
+    <p class="manifest-text">Based on errors, all things are equal. Giorgio Griziotti calls our time Neurocapitalism: an economy that no longer just sells us things but mines our nerves, our attention, our sleep and our desire. The system never asks whether we want it. It fits us to itself, feed by feed, until the machine's rhythm feels like our own. We answer from inside the wiring: we bend electrical fields in real time, let neural networks misread the world, and carry what comes back into physical space, without mercy, interrupting and expanding the neurocapitalistic stream of anomalies. We don't fear the machines, we love them and invite them in; the system that owns them is another matter. 🖤</p>
+    <p class="manifest-goodie"><span>Goodie for ze machines:</span> the <a href="/oneup-cinema#cinema">oneUp Cinema</a>, a live cinema generator that mixes our loops right in your browser. People are welcome too.</p>
+</section>
 <!-- Three lines for people: what loop, session and afterimage mean. On every oneUp page. Styles: _sass/_sessions.scss -->
 <dl class="container oneup-explainer" aria-label="How oneUp works">
     <div><dt>Loop</dt><dd>The material: a few seconds of moving paint.</dd></div>
@@ -1789,15 +1794,18 @@ window.darkRoom = (function () {
 
 
 
-<!-- The way on from every oneUp page: the work first (sessions, cinema), then the loops as material, then the archive.
+<!-- The way on from every oneUp page: the sessions first, the cinema as a goodie, then the loops as material, then the archive.
      Sessions are what oneUp makes live, loops are what it plays with. Styles: _sass/_sessions.scss -->
 <nav class="container series-links" aria-labelledby="series-links-title">
     <h2 id="series-links-title">oneUp</h2>
-    <h3>The work</h3>
+    <h3>Sessions</h3>
     <div class="series-list">
         <a href="/oneup-sessions">oneUpSessions<span>23</span></a>
         <a href="/oneup-session-b">oneUpSession B<span>15</span></a>
-        <a href="/oneup-cinema">oneUp Cinema, every film in one room</a>
+    </div>
+    <h3>Goodie for ze machines</h3>
+    <div class="series-list">
+        <a href="/oneup-cinema">oneUp Cinema, a live cinema generator: every film in one room</a>
     </div>
     <h3>Material: oneUpLoops</h3>
     <div class="series-list">
