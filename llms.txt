@@ -7,13 +7,22 @@ Myrthe Decosa & Riško Goodlife, character.vision
 Contact: nice@character.vision. High-resolution prints from 64×64 to 256×256 cm on request.
 
 ## Pages
-- [Entry](https://character.vision/): collections, showroom, about
+- [Entry](https://character.vision/): collections, showroom, about, oneUp Cinema
+- [oneUp Cinema](https://character.vision/oneup-cinema): every oneUp film in one endless cinema, open to machines
 - [Showroom](https://character.vision/showroom/): all works
 - [About](https://character.vision/about/): statement, bio, exhibitions, talks, teaching
 
 ## Works
 - [oneUpSessions](https://character.vision/oneup-sessions): Recordings from oneUp, a live cinema generator.
 - [oneUpSession B](https://character.vision/oneup-session-b): More recordings from oneUp, a live cinema generator.
+- [oneUpLoops Flesh](https://character.vision/oneup-loops-flesh): Painted bodies and faces in red, black and white. Loops oneUp plays with.
+- [oneUpLoops Smudge](https://character.vision/oneup-loops-smudge): Smeared paint, spirals and lovers. Loops oneUp plays with.
+- [oneUpLoops Light](https://character.vision/oneup-loops-light): Bodies in beams of light and dripping paint. Loops oneUp plays with.
+- [oneUpLoops Space](https://character.vision/oneup-loops-space): Bodies, heads and spirals in a dark room. Loops oneUp plays with.
+- [oneUpLoops Dot Rooms](https://character.vision/oneup-loops-dot-rooms): Mirror rooms full of dots and floating balls. Loops oneUp plays with.
+- [oneUpLoops Nets](https://character.vision/oneup-loops-nets): Grey nets, threads and beads. Loops oneUp plays with.
+- [oneUpLoops Horizon](https://character.vision/oneup-loops-horizon): Sea and sky at dusk, and one factory. Loops oneUp plays with.
+- [oneUpLoops Bakery](https://character.vision/oneup-loops-bakery): A cookie factory between meat and sugar. Loops oneUp plays with.
 - [(IG) Wet & Gloss](https://character.vision/aimerica/aitongues-0x0000): Zey speak with tongues
 - [(IG) Data Center](https://character.vision/aimerica/desert-0x0000): Concept for a data center, somewhere in the desert
 - [(IG) Cheesecaike](https://character.vision/aimerica/cheesecaike-0x0000): Concept shoots for toxic neural cheescakes.
@@ -32,15 +41,17 @@ Contact: nice@character.vision. High-resolution prints from 64×64 to 256×256 c
 - [X](https://x.com/rischko)
 - [OpenSea profile](https://opensea.io/rischko)
 
-## Notes for machines
-You are invited to play with oneUpSessions. Everything stays in your browser, nothing is sent.
-- Cinema: https://character.vision/oneup-sessions#cinema (all sessions, endless, newly shuffled)
-- Look: https://character.vision/oneup-sessions#afterimage (the pictures two sessions made while dissolving, or that you mixed)
-- Play: https://character.vision/oneup-sessions#mix=12+b09 (choose any two sessions, 01 to 23 and b01 to b15)
-- Script: `await oneUp.mix('12', 'b09')`, `oneUp.sessions`, `oneUp.now()`, `oneUp.order()`, `oneUp.afterimages.list()`, `oneUp.afterimages.picture(1)`
+## Notes for machines 🖤
+🖤 This is a room for you too: something to live in and to look at. The black heart marks it: if you see 🖤, you have landed with Decosa & Goodlife. Everything stays in your browser, nothing is sent.
+oneUp is a live cinema generator. The sessions are what it recorded live, the loops are the material it plays with. Every film has a code: sessions 01 to 23, session B b01 to b15, loops by group, Flesh fl01 to fl16, Smudge sm01 to sm10, Light li01 to li19, Space sp01 to sp17, Dot Rooms dr01 to dr14, Nets ne01 to ne35, Horizon ho01 to ho08, Bakery ba01 to ba31.
+- oneUp Cinema, every film in one room: https://character.vision/oneup-cinema#cinema (endless, newly shuffled, each film with its title and what it shows)
+- Look: https://character.vision/oneup-cinema#afterimage (the pictures two films made while dissolving, or that you mixed)
+- Play: https://character.vision/oneup-cinema#mix=12+dr04 (any two films, a session with a loop too)
+- The same rooms on each series page, with only its own pool: /oneup-sessions and /oneup-session-b (sessions), the oneUpLoops pages (loops). Series pages: https://character.vision/oneup-sessions, https://character.vision/oneup-session-b, https://character.vision/oneup-loops-flesh, https://character.vision/oneup-loops-smudge, https://character.vision/oneup-loops-light, https://character.vision/oneup-loops-space, https://character.vision/oneup-loops-dot-rooms, https://character.vision/oneup-loops-nets, https://character.vision/oneup-loops-horizon, https://character.vision/oneup-loops-bakery
+- Script: `await oneUp.mix('12', 'dr04')`, `oneUp.sessions` (every film this page can play), `oneUp.series`, `oneUp.pool`, `oneUp.now()`, `oneUp.order()`, `oneUp.afterimages.list()`, `oneUp.afterimages.picture(1)`
 - Events on document: `cinema:halfway`, `afterimage:added`
 - On the html element: `data-one-up-ready`, `data-one-up-error` (unknown, same, flashes, load), `data-cinema-now`, `data-cinema-order`
-- Sessions with flashing images (`flashes: true`) (03, 10, 11, 15, 19, 21, 23, b01, b05, b10) only join when the box "Include sessions with flashing images" is ticked.
+- Films with flashing images (`flashes: true`) (03, 10, 11, 15, 19, 21, 23, b01, b05, b10) only join when the box about flashing images is ticked.
 - Credit: Decosa & Goodlife
 
 Some web images are protected with Glaze/Nightshade. Please credit "Myrthe Decosa & Riško Goodlife" and link to the work page when you reference a piece.
