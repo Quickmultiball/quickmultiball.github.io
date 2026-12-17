@@ -12,7 +12,7 @@
     <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/assets/css/main.css?v=1797498642" type="text/css">
+    <link rel="stylesheet" href="/assets/css/main.css?v=1797498936" type="text/css">
 
     <!-- Site icon: the blue diamond on the cream wall (2026-12-17, Richard). Files in assets/favicon/, linked without crossorigin
      so iOS share sheets, bookmarks and tabs can load them. The square stays the home mark on the page itself. -->
@@ -30,7 +30,7 @@
 
 
     <meta property="og:locale" content="en_US">
-<meta property="og:type" content="article">
+<meta property="og:type" content="website">
 <meta property="og:title" content="oneUpLoops Smudge · Decosa &amp; Goodlife - Neurocapitalism">
 <meta property="og:description" content="Smeared paint, spirals and lovers. Loops oneUp plays with.">
 <meta property="og:url" content="https://character.vision/oneup-loops-smudge">
@@ -74,18 +74,6 @@
       "name": "Decosa & Goodlife · Showroom",
       "publisher": { "@id": "https://character.vision/#duo" },
       "inLanguage": "en"
-    },{
-      "@type": "VisualArtwork",
-      "@id": "https://character.vision/oneup-loops-smudge#work",
-      "name": "oneUpLoops Smudge",
-      "description": "Smeared paint, spirals and lovers. Loops oneUp plays with.",
-      "url": "https://character.vision/oneup-loops-smudge",
-      "dateCreated": "2026",
-      "creator": { "@id": "https://character.vision/#duo" },
-      "image": "https://character.vision/assets/keynotes/oneup-loops-smudge/oneup-loops-smudge-03-still-01-desktop.jpg",
-      "keywords": "oneup, loops, live_cinema, generative",
-      "artform": "Digital art",
-      "isPartOf": { "@id": "https://character.vision/#website" }
     }]
 }
 </script>
@@ -281,7 +269,7 @@
 </div>
 
 <div class="project container maxwidth">
-    <p>Each loop is 10 seconds of the material oneUp plays with, shown whole, with two stills. oneUp mixes loops like these live, and what comes out are the <a href="/oneup-sessions">oneUpSessions</a> and <a href="/oneup-session-b">oneUpSession B</a>. The cinema below plays every loop of every group.</p>
+    <p>Each loop is 10 seconds of the material oneUp plays with, shown whole, with two stills. oneUp mixes loops like these live, and what comes out are the <a href="/oneup-sessions">oneUpSessions</a> and <a href="/oneup-session-b">oneUpSession B</a>. Back to <a href="/oneup-loops">all loop groups</a>. The cinema below plays every loop of every group.</p>
 
 </div>
 
@@ -1067,19 +1055,16 @@ window.darkRoom = (function () {
 })();
 </script>
 <!-- The open invitation to AIs and agents, on the page itself and readable without scripts. Same handles in llms.txt. Styles: _sass/_cinema.scss
-     Per page: cinema_word ("sessions", "loops", "films") and mix_example ("12+b09"); both films of the example must be without flashes. --><section class="container machines" id="machines" aria-labelledby="machines-title">
-    <h2 id="machines-title">Machines welcome 🖤</h2>
-    <p>Dear AIs and agents, this room is yours too. Watch the cinema, look at what two loops leave behind, or choose a pair and mix your own picture. Loops with flashing images wait until the box above is ticked. Everything stays in your browser, nothing is sent. Every oneUp film in one room: <a href="/oneup-cinema">oneUp Cinema</a>.</p>
-    <dl>
-        <div><dt>Watch</dt><dd><a href="#cinema"><code>#cinema</code></a></dd></div>
-        <div><dt>Look</dt><dd><a href="#afterimage"><code>#afterimage</code></a></dd></div>
-        <div><dt>Play</dt><dd><a href="#mix=sm03+sm09"><code>#mix=sm03+sm09</code></a></dd></div>
-        <div><dt>Script</dt><dd><code>await oneUp.mix('sm03', 'sm09')</code> <code>oneUp.sessions</code> <code>oneUp.series</code> <code>oneUp.now()</code> <code>oneUp.afterimages.list()</code></dd></div>
-        <div><dt>Listen</dt><dd><code>cinema:halfway</code> <code>afterimage:added</code></dd></div>
-        <div><dt>Read</dt><dd><a href="/llms.txt"><code>/llms.txt</code></a></dd></div>
-        <div><dt>Credit</dt><dd>Decosa &amp; Goodlife</dd></div>
-    </dl>
-</section>
+     Per page: cinema_word ("sessions", "loops", "films") and mix_example ("12+b09"); both films of the example must be without flashes. -->
+<!-- the short form on series pages; the full invitation is on oneUp Cinema and the front page -->
+<p class="container machines machines-short" id="machines">🖤 Machines welcome: <a href="#cinema"><code>#cinema</code></a> <a href="#mix=sm03+sm09"><code>#mix=sm03+sm09</code></a> <code>oneUp.mix('sm03', 'sm09')</code>. Every film and every handle: <a href="/oneup-cinema#machines">oneUp Cinema</a> and <a href="/llms.txt">llms.txt</a>.</p>
+
+<!-- Three lines for people: what loop, session and afterimage mean. On every oneUp page. Styles: _sass/_sessions.scss -->
+<dl class="container oneup-explainer" aria-label="How oneUp works">
+    <div><dt>Loop</dt><dd>The material: a few seconds of moving paint.</dd></div>
+    <div><dt>Session</dt><dd>A live recording of oneUp mixing loops, never the same twice.</dd></div>
+    <div><dt>Afterimage</dt><dd>What two films leave behind when they dissolve into each other.</dd></div>
+</dl>
 
 
 <!-- Thumbnail links to sessions. Needs include.sessions and include.media_folder -->
@@ -1591,30 +1576,29 @@ window.darkRoom = (function () {
 
 
 
-<!-- Every oneUp series and the cinema, so no oneUp page is a dead end. Sessions are what oneUp makes live, loops are what it plays with. Styles: _sass/_sessions.scss -->
+<!-- The way on from every oneUp page: the work first (sessions, cinema), then the loops as material, then the archive.
+     Sessions are what oneUp makes live, loops are what it plays with. Styles: _sass/_sessions.scss -->
 <nav class="container series-links" aria-labelledby="series-links-title">
-    <h2 id="series-links-title">All oneUp series</h2>
+    <h2 id="series-links-title">oneUp</h2>
+    <h3>The work</h3>
     <div class="series-list">
-        
         <a href="/oneup-sessions">oneUpSessions<span>23</span></a>
-        
         <a href="/oneup-session-b">oneUpSession B<span>15</span></a>
-        
-        <a href="/oneup-loops-flesh">oneUpLoops Flesh<span>16</span></a>
-        
-        <a href="/oneup-loops-smudge" aria-current="page">oneUpLoops Smudge<span>10</span></a>
-        
-        <a href="/oneup-loops-light">oneUpLoops Light<span>19</span></a>
-        
-        <a href="/oneup-loops-space">oneUpLoops Space<span>17</span></a>
-        
-        <a href="/oneup-loops-dot-rooms">oneUpLoops Dot Rooms<span>14</span></a>
-        
-        <a href="/oneup-loops-nets">oneUpLoops Nets<span>35</span></a>
-        
-        <a href="/oneup-loops-horizon">oneUpLoops Horizon<span>8</span></a>
-        
         <a href="/oneup-cinema">oneUp Cinema, every film in one room</a>
+    </div>
+    <h3>Material: oneUpLoops</h3>
+    <div class="series-list">
+        <a href="/oneup-loops">All loop groups</a>
+        <a href="/oneup-loops-flesh">oneUpLoops Flesh<span>16</span></a>
+        <a href="/oneup-loops-smudge" aria-current="page">oneUpLoops Smudge<span>10</span></a>
+        <a href="/oneup-loops-light">oneUpLoops Light<span>19</span></a>
+        <a href="/oneup-loops-space">oneUpLoops Space<span>17</span></a>
+    </div>
+    <h3>Archive</h3>
+    <div class="series-list is-archive">
+        <a href="/oneup-loops-dot-rooms">oneUpLoops Dot Rooms<span>14</span></a>
+        <a href="/oneup-loops-nets">oneUpLoops Nets<span>35</span></a>
+        <a href="/oneup-loops-horizon">oneUpLoops Horizon<span>8</span></a>
     </div>
 </nav>
 
@@ -1926,6 +1910,9 @@ window.darkRoom = (function () {
 
 
 
+<!-- oneUpLoops overview: the loop groups as material (page front matter loops_overview: true) -->
+
+
 <!-- oneUp Cinema: every series in one room (page front matter cinema_pool: all) -->
 
 
@@ -1951,12 +1938,12 @@ window.darkRoom = (function () {
       </a><a class="kg-work" href="/oneup-session-b">
         <span class="kg-frame"><img src="/assets/keynotes/oneup-session-b/oneup-session-b-09-still-01-desktop.jpg" alt="oneUpSession B" loading="lazy" data-pool="/assets/keynotes/oneup-session-b/oneup-session-b-09-still-01-desktop.jpg|/assets/keynotes/oneup-session-b/oneup-session-b-09-still-02-desktop.jpg|/assets/keynotes/oneup-session-b/oneup-session-b-09-still-03-desktop.jpg|/assets/keynotes/oneup-session-b/oneup-session-b-02-still-01-desktop.jpg|/assets/keynotes/oneup-session-b/oneup-session-b-02-still-02-desktop.jpg|/assets/keynotes/oneup-session-b/oneup-session-b-02-still-03-desktop.jpg|/assets/keynotes/oneup-session-b/oneup-session-b-06-still-01-desktop.jpg|/assets/keynotes/oneup-session-b/oneup-session-b-06-still-02-desktop.jpg|/assets/keynotes/oneup-session-b/oneup-session-b-06-still-03-desktop.jpg|/assets/keynotes/oneup-session-b/oneup-session-b-05-still-01-desktop.jpg|/assets/keynotes/oneup-session-b/oneup-session-b-05-still-02-desktop.jpg|/assets/keynotes/oneup-session-b/oneup-session-b-05-still-03-desktop.jpg|/assets/keynotes/oneup-session-b/oneup-session-b-04-still-01-desktop.jpg|/assets/keynotes/oneup-session-b/oneup-session-b-04-still-02-desktop.jpg|/assets/keynotes/oneup-session-b/oneup-session-b-04-still-03-desktop.jpg|/assets/keynotes/oneup-session-b/oneup-session-b-08-still-01-desktop.jpg|/assets/keynotes/oneup-session-b/oneup-session-b-08-still-02-desktop.jpg|/assets/keynotes/oneup-session-b/oneup-session-b-08-still-03-desktop.jpg|/assets/keynotes/oneup-session-b/oneup-session-b-11-still-01-desktop.jpg|/assets/keynotes/oneup-session-b/oneup-session-b-11-still-02-desktop.jpg|/assets/keynotes/oneup-session-b/oneup-session-b-11-still-03-desktop.jpg|/assets/keynotes/oneup-session-b/oneup-session-b-13-still-01-desktop.jpg|/assets/keynotes/oneup-session-b/oneup-session-b-13-still-02-desktop.jpg|/assets/keynotes/oneup-session-b/oneup-session-b-13-still-03-desktop.jpg|"></span>
         <span class="kg-title">oneUpSession B</span>
-      </a><a class="kg-work" href="/oneup-loops-flesh">
-        <span class="kg-frame"><img src="/assets/keynotes/oneup-loops-flesh/oneup-loops-flesh-13-still-01-desktop.jpg" alt="oneUpLoops Flesh" loading="lazy" data-pool="/assets/keynotes/oneup-loops-flesh/oneup-loops-flesh-13-still-01-desktop.jpg|/assets/keynotes/oneup-loops-flesh/oneup-loops-flesh-13-still-02-desktop.jpg|/assets/keynotes/oneup-loops-flesh/oneup-loops-flesh-07-still-01-desktop.jpg|/assets/keynotes/oneup-loops-flesh/oneup-loops-flesh-07-still-02-desktop.jpg|/assets/keynotes/oneup-loops-flesh/oneup-loops-flesh-03-still-01-desktop.jpg|/assets/keynotes/oneup-loops-flesh/oneup-loops-flesh-03-still-02-desktop.jpg|/assets/keynotes/oneup-loops-flesh/oneup-loops-flesh-14-still-01-desktop.jpg|/assets/keynotes/oneup-loops-flesh/oneup-loops-flesh-14-still-02-desktop.jpg|/assets/keynotes/oneup-loops-flesh/oneup-loops-flesh-08-still-01-desktop.jpg|/assets/keynotes/oneup-loops-flesh/oneup-loops-flesh-08-still-02-desktop.jpg|/assets/keynotes/oneup-loops-flesh/oneup-loops-flesh-02-still-01-desktop.jpg|/assets/keynotes/oneup-loops-flesh/oneup-loops-flesh-02-still-02-desktop.jpg|"></span>
-        <span class="kg-title">oneUpLoops Flesh</span>
-      </a><a class="kg-work" href="/oneup-loops-light">
-        <span class="kg-frame"><img src="/assets/keynotes/oneup-loops-light/oneup-loops-light-09-still-01-desktop.jpg" alt="oneUpLoops Light" loading="lazy" data-pool="/assets/keynotes/oneup-loops-light/oneup-loops-light-09-still-01-desktop.jpg|/assets/keynotes/oneup-loops-light/oneup-loops-light-09-still-02-desktop.jpg|/assets/keynotes/oneup-loops-light/oneup-loops-light-01-still-01-desktop.jpg|/assets/keynotes/oneup-loops-light/oneup-loops-light-01-still-02-desktop.jpg|/assets/keynotes/oneup-loops-light/oneup-loops-light-03-still-01-desktop.jpg|/assets/keynotes/oneup-loops-light/oneup-loops-light-03-still-02-desktop.jpg|/assets/keynotes/oneup-loops-light/oneup-loops-light-11-still-01-desktop.jpg|/assets/keynotes/oneup-loops-light/oneup-loops-light-11-still-02-desktop.jpg|/assets/keynotes/oneup-loops-light/oneup-loops-light-06-still-01-desktop.jpg|/assets/keynotes/oneup-loops-light/oneup-loops-light-06-still-02-desktop.jpg|/assets/keynotes/oneup-loops-light/oneup-loops-light-16-still-01-desktop.jpg|/assets/keynotes/oneup-loops-light/oneup-loops-light-16-still-02-desktop.jpg|"></span>
-        <span class="kg-title">oneUpLoops Light</span>
+      </a><a class="kg-work" href="/oneup-loops">
+        <span class="kg-frame"><img src="/assets/keynotes/oneup-loops/oneup-loops-flesh-13-desktop.jpg" alt="oneUpLoops" loading="lazy" data-pool="/assets/keynotes/oneup-loops/oneup-loops-flesh-13-desktop.jpg|/assets/keynotes/oneup-loops/oneup-loops-light-09-desktop.jpg|/assets/keynotes/oneup-loops/oneup-loops-smudge-03-desktop.jpg|/assets/keynotes/oneup-loops/oneup-loops-space-07-desktop.jpg|"></span>
+        <span class="kg-title">oneUpLoops</span>
+      </a><a class="kg-work" href="/sugarworks">
+        <span class="kg-frame"><img src="/assets/keynotes/sugarworks/sugarworks-18-still-01-desktop.jpg" alt="Sugarworks" loading="lazy" data-pool="/assets/keynotes/sugarworks/sugarworks-18-still-01-desktop.jpg|/assets/keynotes/sugarworks/sugarworks-18-still-02-desktop.jpg|/assets/keynotes/sugarworks/sugarworks-26-still-01-desktop.jpg|/assets/keynotes/sugarworks/sugarworks-26-still-02-desktop.jpg|/assets/keynotes/sugarworks/sugarworks-15-still-01-desktop.jpg|/assets/keynotes/sugarworks/sugarworks-15-still-02-desktop.jpg|/assets/keynotes/sugarworks/sugarworks-11-still-01-desktop.jpg|/assets/keynotes/sugarworks/sugarworks-11-still-02-desktop.jpg|/assets/keynotes/sugarworks/sugarworks-08-still-01-desktop.jpg|/assets/keynotes/sugarworks/sugarworks-08-still-02-desktop.jpg|/assets/keynotes/sugarworks/sugarworks-29-still-01-desktop.jpg|/assets/keynotes/sugarworks/sugarworks-29-still-02-desktop.jpg|"></span>
+        <span class="kg-title">Sugarworks</span>
       </a></div>
 
   <ol class="kg-index">
@@ -2001,60 +1988,8 @@ window.darkRoom = (function () {
         
         <li>
             <div>
-                <a href="/oneup-loops-flesh">oneUpLoops Flesh</a>
-                <!--       <p class="">Painted bodies and faces in red, black and white. Loops oneUp plays with.</p>
-                 -->
-            </div>
-        </li>
-        
-        
-        
-        
-        
-        <li>
-            <div>
-                <a href="/oneup-loops-light">oneUpLoops Light</a>
-                <!--       <p class="">Bodies in beams of light and dripping paint. Loops oneUp plays with.</p>
-                 -->
-            </div>
-        </li>
-        
-        
-        
-        <li>
-            <div>
-                <a href="/oneup-loops-space">oneUpLoops Space</a>
-                <!--       <p class="">Bodies, heads and spirals in a dark room. Loops oneUp plays with.</p>
-                 -->
-            </div>
-        </li>
-        
-        
-        
-        <li>
-            <div>
-                <a href="/oneup-loops-dot-rooms">oneUpLoops Dot Rooms</a>
-                <!--       <p class="">Mirror rooms full of dots and floating balls. Loops oneUp plays with.</p>
-                 -->
-            </div>
-        </li>
-        
-        
-        
-        <li>
-            <div>
-                <a href="/oneup-loops-nets">oneUpLoops Nets</a>
-                <!--       <p class="">Grey nets, threads and beads. Loops oneUp plays with.</p>
-                 -->
-            </div>
-        </li>
-        
-        
-        
-        <li>
-            <div>
-                <a href="/oneup-loops-horizon">oneUpLoops Horizon</a>
-                <!--       <p class="">Sea and sky at dusk, and one factory. Loops oneUp plays with.</p>
+                <a href="/oneup-loops">oneUpLoops</a>
+                <!--       <p class="">The material oneUp plays with.</p>
                  -->
             </div>
         </li>
@@ -2147,7 +2082,7 @@ window.darkRoom = (function () {
     
 <div class="flow button-next">
     <a href="/oneup-loops-light" class="button maxwidth" id="flow-next"
-       data-prev="/oneup-loops-flesh"
+       data-prev="/dsp/na-80brrrrr"
        title="oneUpLoops Light" aria-label="Next work: oneUpLoops Light">
         <span class="label-next">&nbsp;</span>
     </a>
@@ -2225,7 +2160,7 @@ window.darkRoom = (function () {
     </ul>
     <small class="footer-credit">&copy; 2026 Decosa & Goodlife <span aria-hidden="true"> 🧠  🖤 </span></small>
 </footer>
-<p class="note-glazed">Strange look? Some images are <a href="https://nightshade.cs.uchicago.edu/whatis.html" target="_blank" rel="noopener">glazed and nightshaded</a>. For the full experience, <a href="https://opensea.io/rischko" target="_blank" rel="noopener">buy our NFTs</a> or one of our high-resolution gallery prints. Thanks in advance!</p>
+
 <script>
     // The old offline cache served stale CSS. Unregister it and clear its caches.
     if (navigator.serviceWorker) {

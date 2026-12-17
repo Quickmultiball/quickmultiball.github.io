@@ -15,13 +15,7 @@ Contact: nice@character.vision. High-resolution prints from 64×64 to 256×256 c
 ## Works
 - [oneUpSessions](https://character.vision/oneup-sessions): Recordings from oneUp, a live cinema generator.
 - [oneUpSession B](https://character.vision/oneup-session-b): More recordings from oneUp, a live cinema generator.
-- [oneUpLoops Flesh](https://character.vision/oneup-loops-flesh): Painted bodies and faces in red, black and white. Loops oneUp plays with.
-- [oneUpLoops Smudge](https://character.vision/oneup-loops-smudge): Smeared paint, spirals and lovers. Loops oneUp plays with.
-- [oneUpLoops Light](https://character.vision/oneup-loops-light): Bodies in beams of light and dripping paint. Loops oneUp plays with.
-- [oneUpLoops Space](https://character.vision/oneup-loops-space): Bodies, heads and spirals in a dark room. Loops oneUp plays with.
-- [oneUpLoops Dot Rooms](https://character.vision/oneup-loops-dot-rooms): Mirror rooms full of dots and floating balls. Loops oneUp plays with.
-- [oneUpLoops Nets](https://character.vision/oneup-loops-nets): Grey nets, threads and beads. Loops oneUp plays with.
-- [oneUpLoops Horizon](https://character.vision/oneup-loops-horizon): Sea and sky at dusk, and one factory. Loops oneUp plays with.
+- [oneUpLoops](https://character.vision/oneup-loops): The material oneUp plays with.
 - [Sugarworks](https://character.vision/sugarworks): A cookie factory between meat and sugar.
 - [(IG) Wet & Gloss](https://character.vision/aimerica/aitongues-0x0000): Zey speak with tongues
 - [(IG) Data Center](https://character.vision/aimerica/desert-0x0000): Concept for a data center, somewhere in the desert

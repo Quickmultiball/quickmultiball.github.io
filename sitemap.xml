@@ -3,6 +3,14 @@
   <url><loc>https://character.vision/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
   <url><loc>https://character.vision/showroom/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://character.vision/about/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://character.vision/oneup-cinema</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://character.vision/oneup-loops-flesh</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://character.vision/oneup-loops-smudge</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://character.vision/oneup-loops-light</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://character.vision/oneup-loops-space</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://character.vision/oneup-loops-dot-rooms</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://character.vision/oneup-loops-nets</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://character.vision/oneup-loops-horizon</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url>
     <loc>https://character.vision/dsp/na-80brrrrr</loc>
     <lastmod>2013-11-30T06:11:11-05:00</lastmod>
@@ -44,39 +52,9 @@
     <image:image><image:loc>https://character.vision/assets/keynotes/sugarworks/sugarworks-18-still-01-desktop.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://character.vision/oneup-loops-horizon</loc>
-    <lastmod>2026-08-08T08:00:00-04:00</lastmod>
-    <image:image><image:loc>https://character.vision/assets/keynotes/oneup-loops-horizon/oneup-loops-horizon-05-still-01-desktop.jpg</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://character.vision/oneup-loops-nets</loc>
-    <lastmod>2026-08-08T09:00:00-04:00</lastmod>
-    <image:image><image:loc>https://character.vision/assets/keynotes/oneup-loops-nets/oneup-loops-nets-06-still-01-desktop.jpg</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://character.vision/oneup-loops-dot-rooms</loc>
-    <lastmod>2026-08-08T10:00:00-04:00</lastmod>
-    <image:image><image:loc>https://character.vision/assets/keynotes/oneup-loops-dot-rooms/oneup-loops-dot-rooms-04-still-01-desktop.jpg</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://character.vision/oneup-loops-space</loc>
-    <lastmod>2026-08-08T11:00:00-04:00</lastmod>
-    <image:image><image:loc>https://character.vision/assets/keynotes/oneup-loops-space/oneup-loops-space-07-still-01-desktop.jpg</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://character.vision/oneup-loops-light</loc>
-    <lastmod>2026-08-08T12:00:00-04:00</lastmod>
-    <image:image><image:loc>https://character.vision/assets/keynotes/oneup-loops-light/oneup-loops-light-09-still-01-desktop.jpg</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://character.vision/oneup-loops-smudge</loc>
-    <lastmod>2026-08-08T13:00:00-04:00</lastmod>
-    <image:image><image:loc>https://character.vision/assets/keynotes/oneup-loops-smudge/oneup-loops-smudge-03-still-01-desktop.jpg</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://character.vision/oneup-loops-flesh</loc>
+    <loc>https://character.vision/oneup-loops</loc>
     <lastmod>2026-08-08T14:00:00-04:00</lastmod>
-    <image:image><image:loc>https://character.vision/assets/keynotes/oneup-loops-flesh/oneup-loops-flesh-13-still-01-desktop.jpg</image:loc></image:image>
+    <image:image><image:loc>https://character.vision/assets/keynotes/oneup-loops/oneup-loops-flesh-13-desktop.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://character.vision/oneup-session-b</loc>
