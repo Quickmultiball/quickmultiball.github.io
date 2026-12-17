@@ -12,7 +12,7 @@
     <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/assets/css/main.css?v=1797512917" type="text/css">
+    <link rel="stylesheet" href="/assets/css/main.css?v=1797513694" type="text/css">
 
     <!-- Site icon: the blue diamond on the cream wall (2026-12-17, Richard). Files in assets/favicon/, linked without crossorigin
      so iOS share sheets, bookmarks and tabs can load them. The square stays the home mark on the page itself. -->
@@ -294,7 +294,7 @@
 </div>
 
 <div class="project container maxwidth">
-    <p>Thirty-one square loops of fifteen seconds from a factory where cookies, meat and sugar run into each other. Each loop is shown whole, with two stills.</p>
+    <p>Thirty-one square loops of fifteen seconds from a factory that cannot keep sugar and meat apart: biscuits run down the line next to cuts of meat, women eat until their faces are smeared red. Under the stills, an image classifier names what it sees. It finds the butcher’s more often than the bakery: butcher shop, cleaver, rotisserie, and for the faces, mask. Not part of oneUp; it runs on its own. Each loop is shown whole, with two stills.</p>
 
     
 </div>
@@ -545,7 +545,8 @@
 
 
 
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder.
+     Under each still what an image classifier names in it (_data/machine_readings.json, _tools/build_machine_readings.py) -->
 <section class="session" id="session-01">
     <div class="container session-label">
         <h2>Loop 01</h2>
@@ -574,6 +575,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 01, still 1 of 2: Rows of dark cookies steaming on a baking tray">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> bakery 21%, tray 12%</p></div>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/sugarworks/mobile/sugarworks-01-still-02-mobile.jpg">
@@ -581,6 +583,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 01, still 2 of 2: Dark cookies cooling in steam">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> bakery 20%, pretzel 14%</p></div>
         
     </div>
 </section>
@@ -588,7 +591,8 @@
 
 
 
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder.
+     Under each still what an image classifier names in it (_data/machine_readings.json, _tools/build_machine_readings.py) -->
 <section class="session" id="session-02">
     <div class="container session-label">
         <h2>Loop 02</h2>
@@ -617,6 +621,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 02, still 1 of 2: Woman eating a cookie, her face smeared red">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> corn 25%, cleaver 17%</p></div>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/sugarworks/mobile/sugarworks-02-still-02-mobile.jpg">
@@ -624,6 +629,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 02, still 2 of 2: Woman biting a cookie, red sauce running down her neck">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> mask 52%, cleaver 12%</p></div>
         
     </div>
 </section>
@@ -631,7 +637,8 @@
 
 
 
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder.
+     Under each still what an image classifier names in it (_data/machine_readings.json, _tools/build_machine_readings.py) -->
 <section class="session" id="session-03">
     <div class="container session-label">
         <h2>Loop 03</h2>
@@ -660,6 +667,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 03, still 1 of 2: Woman holding a crumbling cookie in a meat store">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> pretzel 35%, corn 7%</p></div>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/sugarworks/mobile/sugarworks-03-still-02-mobile.jpg">
@@ -667,6 +675,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 03, still 2 of 2: Woman chewing in front of hanging meat">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> corn 23%, butcher shop 17%</p></div>
         
     </div>
 </section>
@@ -674,7 +683,8 @@
 
 
 
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder.
+     Under each still what an image classifier names in it (_data/machine_readings.json, _tools/build_machine_readings.py) -->
 <section class="session" id="session-04">
     <div class="container session-label">
         <h2>Loop 04</h2>
@@ -703,6 +713,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 04, still 1 of 2: Purple cookies baking in a steaming oven">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> butcher shop 53%, bakery 12%</p></div>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/sugarworks/mobile/sugarworks-04-still-02-mobile.jpg">
@@ -710,6 +721,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 04, still 2 of 2: Steam rising from purple cookies in the oven">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> bakery 45%, butcher shop 32%</p></div>
         
     </div>
 </section>
@@ -717,7 +729,8 @@
 
 
 
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder.
+     Under each still what an image classifier names in it (_data/machine_readings.json, _tools/build_machine_readings.py) -->
 <section class="session" id="session-05">
     <div class="container session-label">
         <h2>Loop 05</h2>
@@ -746,6 +759,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 05, still 1 of 2: Woman biting a dripping cookie">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> sax 56%, stage 2%</p></div>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/sugarworks/mobile/sugarworks-05-still-02-mobile.jpg">
@@ -753,6 +767,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 05, still 2 of 2: Woman chewing with sauce on her lips">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> Indian cobra 7%, cleaver 7%</p></div>
         
     </div>
 </section>
@@ -760,7 +775,8 @@
 
 
 
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder.
+     Under each still what an image classifier names in it (_data/machine_readings.json, _tools/build_machine_readings.py) -->
 <section class="session" id="session-06">
     <div class="container session-label">
         <h2>Loop 06</h2>
@@ -789,6 +805,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 06, still 1 of 2: Woman with a smeared face eating a dark cookie">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> cleaver 19%, stage 18%</p></div>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/sugarworks/mobile/sugarworks-06-still-02-mobile.jpg">
@@ -796,6 +813,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 06, still 2 of 2: Woman biting a dark cookie under hanging meat">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> cleaver 46%, butcher shop 9%</p></div>
         
     </div>
 </section>
@@ -803,7 +821,8 @@
 
 
 
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder.
+     Under each still what an image classifier names in it (_data/machine_readings.json, _tools/build_machine_readings.py) -->
 <section class="session" id="session-07">
     <div class="container session-label">
         <h2>Loop 07</h2>
@@ -832,6 +851,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 07, still 1 of 2: Red and yellow cookies steaming on a rack">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> rotisserie 56%, butcher shop 11%</p></div>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/sugarworks/mobile/sugarworks-07-still-02-mobile.jpg">
@@ -839,6 +859,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 07, still 2 of 2: Smoking cookies on a rack in a dark room">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> rotisserie 47%, butcher shop 9%</p></div>
         
     </div>
 </section>
@@ -846,7 +867,8 @@
 
 
 
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder.
+     Under each still what an image classifier names in it (_data/machine_readings.json, _tools/build_machine_readings.py) -->
 <section class="session" id="session-08">
     <div class="container session-label">
         <h2>Loop 08</h2>
@@ -875,6 +897,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 08, still 1 of 2: Cream dough turning in a bowl">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> mixing bowl 55%, dough 18%</p></div>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/sugarworks/mobile/sugarworks-08-still-02-mobile.jpg">
@@ -882,6 +905,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 08, still 2 of 2: Swirls of cream and caramel in a mixing bowl">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> mixing bowl 48%, dough 6%</p></div>
         
     </div>
 </section>
@@ -889,7 +913,8 @@
 
 
 
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder.
+     Under each still what an image classifier names in it (_data/machine_readings.json, _tools/build_machine_readings.py) -->
 <section class="session" id="session-09">
     <div class="container session-label">
         <h2>Loop 09</h2>
@@ -918,6 +943,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 09, still 1 of 2: Worker in a hood beside a conveyor of dough">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> butcher shop 42%, rotisserie 33%</p></div>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/sugarworks/mobile/sugarworks-09-still-02-mobile.jpg">
@@ -925,6 +951,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 09, still 2 of 2: Steam over dough on a conveyor belt">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> butcher shop 54%, rotisserie 27%</p></div>
         
     </div>
 </section>
@@ -932,7 +959,8 @@
 
 
 
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder.
+     Under each still what an image classifier names in it (_data/machine_readings.json, _tools/build_machine_readings.py) -->
 <section class="session" id="session-10">
     <div class="container session-label">
         <h2>Loop 10</h2>
@@ -961,6 +989,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 10, still 1 of 2: Dough pulled up in long strands">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> dough 67%, mixing bowl 4%</p></div>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/sugarworks/mobile/sugarworks-10-still-02-mobile.jpg">
@@ -968,6 +997,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 10, still 2 of 2: Thick strands of dough dripping into a bowl">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> dough 24%, mixing bowl 21%</p></div>
         
     </div>
 </section>
@@ -975,7 +1005,8 @@
 
 
 
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder.
+     Under each still what an image classifier names in it (_data/machine_readings.json, _tools/build_machine_readings.py) -->
 <section class="session" id="session-11">
     <div class="container session-label">
         <h2>Loop 11</h2>
@@ -1004,6 +1035,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 11, still 1 of 2: Glazed buns baking in a red-hot oven">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> rotisserie 30%, meat loaf 24%</p></div>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/sugarworks/mobile/sugarworks-11-still-02-mobile.jpg">
@@ -1011,6 +1043,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 11, still 2 of 2: Red glazed pastries glowing in the oven">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> meat loaf 32%, rotisserie 21%</p></div>
         
     </div>
 </section>
@@ -1018,7 +1051,8 @@
 
 
 
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder.
+     Under each still what an image classifier names in it (_data/machine_readings.json, _tools/build_machine_readings.py) -->
 <section class="session" id="session-12">
     <div class="container session-label">
         <h2>Loop 12</h2>
@@ -1047,6 +1081,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 12, still 1 of 2: Woman biting into a pastry">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> hotdog 32%, abaya 6%</p></div>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/sugarworks/mobile/sugarworks-12-still-02-mobile.jpg">
@@ -1054,6 +1089,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 12, still 2 of 2: Woman smiling with a cookie at her mouth">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> bagel 27%, pretzel 22%</p></div>
         
     </div>
 </section>
@@ -1061,7 +1097,8 @@
 
 
 
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder.
+     Under each still what an image classifier names in it (_data/machine_readings.json, _tools/build_machine_readings.py) -->
 <section class="session" id="session-13">
     <div class="container session-label">
         <h2>Loop 13</h2>
@@ -1090,6 +1127,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 13, still 1 of 2: Woman with a smeared face and a cookie in her mouth">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> mask 29%, butcher shop 15%</p></div>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/sugarworks/mobile/sugarworks-13-still-02-mobile.jpg">
@@ -1097,6 +1135,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 13, still 2 of 2: Woman with crumbs and sauce on her chin">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> mask 37%, sunscreen 7%</p></div>
         
     </div>
 </section>
@@ -1104,7 +1143,8 @@
 
 
 
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder.
+     Under each still what an image classifier names in it (_data/machine_readings.json, _tools/build_machine_readings.py) -->
 <section class="session" id="session-14">
     <div class="container session-label">
         <h2>Loop 14</h2>
@@ -1133,6 +1173,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 14, still 1 of 2: Woman with eyes closed holding a cookie in her teeth">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> cleaver 18%, corn 8%</p></div>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/sugarworks/mobile/sugarworks-14-still-02-mobile.jpg">
@@ -1140,6 +1181,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 14, still 2 of 2: Woman with red smears and a cookie between her lips">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> cleaver 53%, spatula 12%</p></div>
         
     </div>
 </section>
@@ -1147,7 +1189,8 @@
 
 
 
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder.
+     Under each still what an image classifier names in it (_data/machine_readings.json, _tools/build_machine_readings.py) -->
 <section class="session" id="session-15">
     <div class="container session-label">
         <h2>Loop 15</h2>
@@ -1176,6 +1219,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 15, still 1 of 2: Tower of dark cookies in a cellar">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> rotisserie 63%, stove 8%</p></div>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/sugarworks/mobile/sugarworks-15-still-02-mobile.jpg">
@@ -1183,6 +1227,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 15, still 2 of 2: Tower of dark cookies falling over">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> coil 25%, knot 18%</p></div>
         
     </div>
 </section>
@@ -1190,7 +1235,8 @@
 
 
 
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder.
+     Under each still what an image classifier names in it (_data/machine_readings.json, _tools/build_machine_readings.py) -->
 <section class="session" id="session-16">
     <div class="container session-label">
         <h2>Loop 16</h2>
@@ -1219,6 +1265,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 16, still 1 of 2: Close face smeared red with a cookie in the mouth">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> mask 58%, red wine 13%</p></div>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/sugarworks/mobile/sugarworks-16-still-02-mobile.jpg">
@@ -1226,6 +1273,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 16, still 2 of 2: Cookie crumbs falling from smeared lips">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> mask 79%, syringe 1%</p></div>
         
     </div>
 </section>
@@ -1233,7 +1281,8 @@
 
 
 
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder.
+     Under each still what an image classifier names in it (_data/machine_readings.json, _tools/build_machine_readings.py) -->
 <section class="session" id="session-17">
     <div class="container session-label">
         <h2>Loop 17</h2>
@@ -1262,6 +1311,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 17, still 1 of 2: Woman holding a cookie in her teeth under hanging meat">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> mask 14%, stage 9%</p></div>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/sugarworks/mobile/sugarworks-17-still-02-mobile.jpg">
@@ -1269,6 +1319,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 17, still 2 of 2: Woman with eyes closed holding a cookie">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> pretzel 38%, hotdog 7%</p></div>
         
     </div>
 </section>
@@ -1276,7 +1327,8 @@
 
 
 
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder.
+     Under each still what an image classifier names in it (_data/machine_readings.json, _tools/build_machine_readings.py) -->
 <section class="session" id="session-18">
     <div class="container session-label">
         <h2>Loop 18</h2>
@@ -1305,6 +1357,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 18, still 1 of 2: Tower of cookies on glossy pink and yellow">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> butcher shop 23%, screw 17%</p></div>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/sugarworks/mobile/sugarworks-18-still-02-mobile.jpg">
@@ -1312,6 +1365,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 18, still 2 of 2: Tower of cookies leaning over dripping glaze">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> butcher shop 42%, carousel 7%</p></div>
         
     </div>
 </section>
@@ -1319,7 +1373,8 @@
 
 
 
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder.
+     Under each still what an image classifier names in it (_data/machine_readings.json, _tools/build_machine_readings.py) -->
 <section class="session" id="session-19">
     <div class="container session-label">
         <h2>Loop 19</h2>
@@ -1348,6 +1403,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 19, still 1 of 2: Mouth biting a cookie, crumbs falling">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> spatula 15%, cleaver 12%</p></div>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/sugarworks/mobile/sugarworks-19-still-02-mobile.jpg">
@@ -1355,6 +1411,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 19, still 2 of 2: Close view of lips around a cookie">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> wig 11%, hotdog 8%</p></div>
         
     </div>
 </section>
@@ -1362,7 +1419,8 @@
 
 
 
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder.
+     Under each still what an image classifier names in it (_data/machine_readings.json, _tools/build_machine_readings.py) -->
 <section class="session" id="session-20">
     <div class="container session-label">
         <h2>Loop 20</h2>
@@ -1391,6 +1449,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 20, still 1 of 2: Man with a smeared mouth looking down">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> mask 56%, spatula 5%</p></div>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/sugarworks/mobile/sugarworks-20-still-02-mobile.jpg">
@@ -1398,6 +1457,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 20, still 2 of 2: Man with a wafer in his smeared mouth">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> ear 24%, spatula 15%</p></div>
         
     </div>
 </section>
@@ -1405,7 +1465,8 @@
 
 
 
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder.
+     Under each still what an image classifier names in it (_data/machine_readings.json, _tools/build_machine_readings.py) -->
 <section class="session" id="session-21">
     <div class="container session-label">
         <h2>Loop 21</h2>
@@ -1434,6 +1495,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 21, still 1 of 2: Man chewing with crumbs on his lips">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> centipede 20%, bubble 12%</p></div>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/sugarworks/mobile/sugarworks-21-still-02-mobile.jpg">
@@ -1441,6 +1503,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 21, still 2 of 2: Man with an open mouth full of crumbs">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> pretzel 55%, centipede 20%</p></div>
         
     </div>
 </section>
@@ -1448,7 +1511,8 @@
 
 
 
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder.
+     Under each still what an image classifier names in it (_data/machine_readings.json, _tools/build_machine_readings.py) -->
 <section class="session" id="session-22">
     <div class="container session-label">
         <h2>Loop 22</h2>
@@ -1477,6 +1541,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 22, still 1 of 2: Close mouth with green crumbs on the lips">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> broccoli 24%, mask 19%</p></div>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/sugarworks/mobile/sugarworks-22-still-02-mobile.jpg">
@@ -1484,6 +1549,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 22, still 2 of 2: Close face with crumbs on the lips">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> mask 54%, shower cap 3%</p></div>
         
     </div>
 </section>
@@ -1491,7 +1557,8 @@
 
 
 
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder.
+     Under each still what an image classifier names in it (_data/machine_readings.json, _tools/build_machine_readings.py) -->
 <section class="session" id="session-23">
     <div class="container session-label">
         <h2>Loop 23</h2>
@@ -1520,6 +1587,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 23, still 1 of 2: Woman with green glaze on her face and tongue">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> ice lolly 12%, bubble 8%</p></div>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/sugarworks/mobile/sugarworks-23-still-02-mobile.jpg">
@@ -1527,6 +1595,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 23, still 2 of 2: Woman with closed eyes, green glaze dripping">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> mask 73%, sunscreen 4%</p></div>
         
     </div>
 </section>
@@ -1534,7 +1603,8 @@
 
 
 
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder.
+     Under each still what an image classifier names in it (_data/machine_readings.json, _tools/build_machine_readings.py) -->
 <section class="session" id="session-24">
     <div class="container session-label">
         <h2>Loop 24</h2>
@@ -1563,6 +1633,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 24, still 1 of 2: Hands tearing a cookie apart, red sauce dripping">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> rotisserie 33%, butcher shop 21%</p></div>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/sugarworks/mobile/sugarworks-24-still-02-mobile.jpg">
@@ -1570,6 +1641,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 24, still 2 of 2: Hands pulling a cookie apart beside hanging meat">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> cleaver 56%, butcher shop 3%</p></div>
         
     </div>
 </section>
@@ -1577,7 +1649,8 @@
 
 
 
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder.
+     Under each still what an image classifier names in it (_data/machine_readings.json, _tools/build_machine_readings.py) -->
 <section class="session" id="session-25">
     <div class="container session-label">
         <h2>Loop 25</h2>
@@ -1606,6 +1679,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 25, still 1 of 2: Dough on a smoking conveyor belt">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> bagel 54%, pretzel 16%</p></div>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/sugarworks/mobile/sugarworks-25-still-02-mobile.jpg">
@@ -1613,6 +1687,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 25, still 2 of 2: Cookies glowing orange on a conveyor belt">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> pretzel 40%, rotisserie 32%</p></div>
         
     </div>
 </section>
@@ -1620,7 +1695,8 @@
 
 
 
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder.
+     Under each still what an image classifier names in it (_data/machine_readings.json, _tools/build_machine_readings.py) -->
 <section class="session" id="session-26">
     <div class="container session-label">
         <h2>Loop 26</h2>
@@ -1649,6 +1725,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 26, still 1 of 2: Gloved hands pressing cutters into dough">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> dough 42%, jack-o&#39;-lantern 19%</p></div>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/sugarworks/mobile/sugarworks-26-still-02-mobile.jpg">
@@ -1656,6 +1733,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 26, still 2 of 2: Glowing cookie cutters set in a slab of dough">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> dough 44%, jack-o&#39;-lantern 7%</p></div>
         
     </div>
 </section>
@@ -1663,7 +1741,8 @@
 
 
 
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder.
+     Under each still what an image classifier names in it (_data/machine_readings.json, _tools/build_machine_readings.py) -->
 <section class="session" id="session-27">
     <div class="container session-label">
         <h2>Loop 27</h2>
@@ -1692,6 +1771,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 27, still 1 of 2: Purple hands breaking a cookie apart">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> rotisserie 62%, butcher shop 5%</p></div>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/sugarworks/mobile/sugarworks-27-still-02-mobile.jpg">
@@ -1699,6 +1779,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 27, still 2 of 2: Hands pulling a cookie apart in warm light">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> rotisserie 18%, conch 6%</p></div>
         
     </div>
 </section>
@@ -1706,7 +1787,8 @@
 
 
 
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder.
+     Under each still what an image classifier names in it (_data/machine_readings.json, _tools/build_machine_readings.py) -->
 <section class="session" id="session-28">
     <div class="container session-label">
         <h2>Loop 28</h2>
@@ -1735,6 +1817,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 28, still 1 of 2: Mixer beaters lifted out of thick dough">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> dough 49%, mixing bowl 6%</p></div>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/sugarworks/mobile/sugarworks-28-still-02-mobile.jpg">
@@ -1742,6 +1825,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 28, still 2 of 2: Strands of dough hanging from mixer beaters">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> mixing bowl 18%, swab 12%</p></div>
         
     </div>
 </section>
@@ -1749,7 +1833,8 @@
 
 
 
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder.
+     Under each still what an image classifier names in it (_data/machine_readings.json, _tools/build_machine_readings.py) -->
 <section class="session" id="session-29">
     <div class="container session-label">
         <h2>Loop 29</h2>
@@ -1778,6 +1863,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 29, still 1 of 2: Painted horse and a beekeeper beside dark spiral cookies">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> butcher shop 83%, rotisserie 1%</p></div>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/sugarworks/mobile/sugarworks-29-still-02-mobile.jpg">
@@ -1785,6 +1871,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 29, still 2 of 2: Machine piping chocolate onto spiral cookies">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> butcher shop 59%, candle 13%</p></div>
         
     </div>
 </section>
@@ -1792,7 +1879,8 @@
 
 
 
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder.
+     Under each still what an image classifier names in it (_data/machine_readings.json, _tools/build_machine_readings.py) -->
 <section class="session" id="session-30">
     <div class="container session-label">
         <h2>Loop 30</h2>
@@ -1821,6 +1909,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 30, still 1 of 2: Gloved hands cutting shapes into pink dough">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> butcher shop 44%, cleaver 22%</p></div>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/sugarworks/mobile/sugarworks-30-still-02-mobile.jpg">
@@ -1828,6 +1917,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 30, still 2 of 2: Cookie cutter shapes pressed into pink and yellow dough">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> cleaver 54%, butcher shop 8%</p></div>
         
     </div>
 </section>
@@ -1835,7 +1925,8 @@
 
 
 
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder.
+     Under each still what an image classifier names in it (_data/machine_readings.json, _tools/build_machine_readings.py) -->
 <section class="session" id="session-31">
     <div class="container session-label">
         <h2>Loop 31</h2>
@@ -1864,6 +1955,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 31, still 1 of 2: Pale face with a cookie in the mouth">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> mask 95%</p></div>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/sugarworks/mobile/sugarworks-31-still-02-mobile.jpg">
@@ -1871,6 +1963,7 @@
                  width="560" height="560"
                  loading="lazy" decoding="async" draggable="false" alt="Sugarworks 31, still 2 of 2: Close face dripping with glaze around a cookie">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> mask 42%, corn 9%</p></div>
         
     </div>
 </section>

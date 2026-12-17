@@ -53,7 +53,9 @@ oneUp is a live cinema generator, a goodie for machines. The sessions are what i
 - On the html element: `data-one-up-ready`, `data-one-up-error` (unknown, same, flashes, load), `data-cinema-now`, `data-cinema-order`
 - Films with flashing images (`flashes: true`) (03, 10, 11, 15, 19, 21, 23, b01, b05, b10) only join when the box about flashing images is ticked.
 - Hear: the pictures play the sound (off until switched on). Each film has a score made from its pictures: hard cuts -> clicks & cuts, fast motion -> scratches (direction from the sideways motion), motion -> 808 kick, clap and hats, colour -> 303 (root note from the hue, filter from the saturation). The tempo fits whole bars into the loop. A Mix plays the beat of the first film with the 303 of the second. Scores: https://character.vision/assets/sound/<series-slug>.json (e.g. /assets/sound/oneup-sessions.json; one step is a sixteenth note). Script: `await oneUp.sound.score('12')`, `await oneUp.sound.render('12', 'dr04')` (a WAV Blob, nothing is sent), `oneUp.sound.on()`, `oneUp.sound.now()`.
-- Catalogue: https://character.vision/oneup.json (every film: code, title, series, date, length, flashes, page, share link, video, stills with descriptions)
+- Catalogue: https://character.vision/oneup.json (every film: code, title, series, date, length, flashes, page, share link, video, stills with descriptions and machine readings)
+- Machine reads: under every still the page shows what an image classifier names in it (ConvNeXt-Tiny, ImageNet, 1,000 object classes, no class for a person), with its confidence. Not corrected by hand: the misreadings are the point. In oneup.json as `machine_reading`: [label, percent], best three. The sound misreads the same way: it hears only cuts, motion and colour, not what is shown.
+- Afterimages show the two moments they were made from beside them, so you can see what the dissolve kept and what it destroyed.
 - There is no server API: this is a static site, so mixing and afterimages run in your browser (open an address above, or call `window.oneUp` in the page).
 - Credit: Decosa & Goodlife
 

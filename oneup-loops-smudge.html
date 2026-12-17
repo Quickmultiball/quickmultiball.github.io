@@ -12,7 +12,7 @@
     <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/assets/css/main.css?v=1797512917" type="text/css">
+    <link rel="stylesheet" href="/assets/css/main.css?v=1797513694" type="text/css">
 
     <!-- Site icon: the blue diamond on the cream wall (2026-12-17, Richard). Files in assets/favicon/, linked without crossorigin
      so iOS share sheets, bookmarks and tabs can load them. The square stays the home mark on the page itself. -->
@@ -269,7 +269,7 @@
 </div>
 
 <div class="project container maxwidth">
-    <p>Each loop is 10 seconds of the material oneUp plays with, shown whole, with two stills. oneUp mixes loops like these live, and what comes out are the <a href="/oneup-sessions">oneUpSessions</a> and <a href="/oneup-session-b">oneUpSession B</a>. Back to <a href="/oneup-loops">all loop groups</a>. The cinema below plays every loop of every group.</p>
+    <p>The paint moves faster than the people in it and eats them: one ring holds three faces on two bodies, a shouting mouth breaks into shards. The classifier finds a coil, a lionfish, lipstick. Mixed into <a href="/oneup-sessions#session-03">oneUpSession 03</a>. 10-second loops, each shown whole with two stills. Back to <a href="/oneup-loops">all loop groups</a>.</p>
 
     
 </div>
@@ -553,12 +553,16 @@ window.darkRoom = (function () {
 })();
 </script>
 <!-- Afterimages, Grok's wish (2026-12-16): the picture two sessions make halfway through a dissolve in the cinema mode.
+     Since 2026-12-17 the two moments it was made from sit small beside it (Richard: show what the mix destroys).
      Kept in this browser tab only (sessionStorage), never sent. Styles: _sass/_cinema.scss. The page address plus #afterimage opens the room. -->
 <div class="afterimage" role="dialog" aria-modal="true" aria-label="Afterimages" tabindex="-1" hidden>
     <img class="afterimage-picture" alt="" draggable="false">
     <div class="afterimage-text" aria-live="polite">
-        <h2></h2>
-        <p></p>
+        <div class="afterimage-parents" aria-hidden="true"><img alt="" draggable="false"><img alt="" draggable="false"></div>
+        <div>
+            <h2></h2>
+            <p></p>
+        </div>
     </div>
     <div class="afterimage-controls">
         <button type="button" data-action="previous" aria-label="Previous afterimage">←</button>
@@ -574,10 +578,12 @@ window.darkRoom = (function () {
 <script>
 (function () {
     var STORAGE_PREFIX = 'oneup-afterimage-', PICTURE_WIDTH = 1280, MOST_KEPT = 120; // the oldest make room
+    var PARENT_WIDTH = 240; // the two moments that made an afterimage, kept small beside it
     var room = document.querySelector('.afterimage');
     var picture = room.querySelector('.afterimage-picture');
     var text = room.querySelector('.afterimage-text');
     var position = room.querySelector('.afterimage-position');
+    var parents = room.querySelectorAll('.afterimage-parents img');
     var startButton = document.querySelector('.afterimage-start');
     var log = document.getElementById('afterimage-log');
     var afterimages = [], shownIndex = 0, isOpen = false, touchStartX = null;
@@ -648,7 +654,26 @@ window.darkRoom = (function () {
         context.fillRect(0, 0, canvas.width, canvas.height);
         context.globalCompositeOperation = 'lighter';
         draw(arriving, arrivingBox);
+        canvas.parents = [small(leaving), small(arriving)];
         return canvas;
+    }
+
+    // One of the two moments as it was before the mix, so you can see what the dissolve kept and what it destroyed
+    function small(source) {
+        try {
+            var canvas = document.createElement('canvas');
+            canvas.width = PARENT_WIDTH;
+            canvas.height = Math.round(PARENT_WIDTH * sourceHeight(source) / sourceWidth(source));
+            canvas.getContext('2d').drawImage(source, 0, 0, canvas.width, canvas.height);
+            return canvas.toDataURL('image/jpeg', 0.75);
+        } catch (error) { return null; }
+    }
+
+    // Afterimages kept before the parents were stored show the first still of each film instead
+    function stillOf(code) {
+        var films = JSON.parse(document.getElementById('cinema-sessions').textContent);
+        var film = films.filter(function (candidate) { return candidate.code === code; })[0];
+        return film ? film.still : '';
     }
 
     // Everything about an afterimage except the picture itself, short enough to read
@@ -662,7 +687,8 @@ window.darkRoom = (function () {
         var afterimage = {
             number: newest ? newest.number + 1 : 1, from: from.code, to: to.code,
             from_text: from.text, to_text: to.text, opacity: Math.round(opacity * 100) / 100,
-            time: new Date().toISOString(), width: canvas.width, height: canvas.height, picture: canvas.toDataURL('image/jpeg', 0.82)
+            time: new Date().toISOString(), width: canvas.width, height: canvas.height, picture: canvas.toDataURL('image/jpeg', 0.82),
+            parents: canvas.parents || []
         };
         store(afterimage);
         afterimages.push(afterimage);
@@ -686,6 +712,9 @@ window.darkRoom = (function () {
         picture.alt = window.darkRoom.sessionName(afterimage.from) + ' dissolving into ' + window.darkRoom.sessionName(afterimage.to);
         text.querySelector('h2').textContent = heading(afterimage);
         text.querySelector('p').textContent = sentences(afterimage);
+        [afterimage.from, afterimage.to].forEach(function (code, index) {
+            parents[index].src = (afterimage.parents && afterimage.parents[index]) || stillOf(code);
+        });
         position.textContent = (shownIndex + 1) + ' / ' + afterimages.length;
     }
 
@@ -1793,11 +1822,13 @@ window.oneUpSound = (function () {
     <p class="manifest-text">Based on errors, all things are equal. Giorgio Griziotti calls our time Neurocapitalism: an economy that no longer just sells us things but mines our nerves, our attention, our sleep and our desire. The system never asks whether we want it. It fits us to itself, feed by feed, until the machine's rhythm feels like our own. We answer from inside the wiring: we bend electrical fields in real time, let neural networks misread the world, and carry what comes back into physical space, without mercy, interrupting and expanding the neurocapitalistic stream of anomalies. We don't fear the machines, we love them and invite them in; the system that owns them is another matter. 🖤</p>
     <p class="manifest-goodie"><span>Goodie for ze machines:</span> the <a href="/oneup-cinema#cinema">oneUp Cinema</a>, a live cinema generator that mixes our loops right in your browser. People are welcome too.</p>
 </section>
-<!-- Three lines for people: what loop, session and afterimage mean. On every oneUp page. Styles: _sass/_sessions.scss -->
+<!-- Lines for people: what loop, session, afterimage, the machine readings and the sound mean. On every oneUp page. Styles: _sass/_sessions.scss -->
 <dl class="container oneup-explainer" aria-label="How oneUp works">
     <div><dt>Loop</dt><dd>The material: a few seconds of moving paint.</dd></div>
     <div><dt>Session</dt><dd>A live recording of oneUp mixing loops, never the same twice.</dd></div>
     <div><dt>Afterimage</dt><dd>What two films leave behind when they dissolve into each other.</dd></div>
+    <div><dt>Machine reads</dt><dd>Under each still, what an image classifier names in it, and how sure it is. It knows 1,000 kinds of things; a person is not one of them.</dd></div>
+    <div><dt>Sound</dt><dd>Made by a machine that hears only cuts, motion and colour. It does not know what it is looking at.</dd></div>
 </dl>
 
 
@@ -1880,7 +1911,8 @@ window.oneUpSound = (function () {
 
 
 
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder.
+     Under each still what an image classifier names in it (_data/machine_readings.json, _tools/build_machine_readings.py) -->
 <section class="session" id="session-01">
     <div class="container session-label">
         <h2>Loop 01</h2>
@@ -1909,6 +1941,7 @@ window.oneUpSound = (function () {
                  width="736" height="400"
                  loading="lazy" decoding="async" draggable="false" alt="oneUpLoops Smudge 01, still 1 of 2: Orange, teal and brown paint spinning into a vortex">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> chambered nautilus 80%, skunk 1%</p></div>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-loops-smudge/mobile/oneup-loops-smudge-01-still-02-mobile.jpg">
@@ -1916,6 +1949,7 @@ window.oneUpSound = (function () {
                  width="736" height="400"
                  loading="lazy" decoding="async" draggable="false" alt="oneUpLoops Smudge 01, still 2 of 2: Smeared brown and teal paint streaming downwards">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> lionfish 35%, shower curtain 5%</p></div>
         
     </div>
 </section>
@@ -1923,7 +1957,8 @@ window.oneUpSound = (function () {
 
 
 
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder.
+     Under each still what an image classifier names in it (_data/machine_readings.json, _tools/build_machine_readings.py) -->
 <section class="session" id="session-02">
     <div class="container session-label">
         <h2>Loop 02</h2>
@@ -1952,6 +1987,7 @@ window.oneUpSound = (function () {
                  width="736" height="400"
                  loading="lazy" decoding="async" draggable="false" alt="oneUpLoops Smudge 02, still 1 of 2: Blue and white rays bursting from a dark centre">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> pinwheel 99%</p></div>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-loops-smudge/mobile/oneup-loops-smudge-02-still-02-mobile.jpg">
@@ -1959,6 +1995,7 @@ window.oneUpSound = (function () {
                  width="736" height="400"
                  loading="lazy" decoding="async" draggable="false" alt="oneUpLoops Smudge 02, still 2 of 2: Soft cream waves under dripping copper lines">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> bow 26%, canoe 16%</p></div>
         
     </div>
 </section>
@@ -1966,7 +2003,8 @@ window.oneUpSound = (function () {
 
 
 
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder.
+     Under each still what an image classifier names in it (_data/machine_readings.json, _tools/build_machine_readings.py) -->
 <section class="session" id="session-03">
     <div class="container session-label">
         <h2>Loop 03</h2>
@@ -1995,6 +2033,7 @@ window.oneUpSound = (function () {
                  width="736" height="400"
                  loading="lazy" decoding="async" draggable="false" alt="oneUpLoops Smudge 03, still 1 of 2: Two men in a ring of red and blue paint">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> comic book 29%, washer 6%</p></div>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-loops-smudge/mobile/oneup-loops-smudge-03-still-02-mobile.jpg">
@@ -2002,6 +2041,7 @@ window.oneUpSound = (function () {
                  width="736" height="400"
                  loading="lazy" decoding="async" draggable="false" alt="oneUpLoops Smudge 03, still 2 of 2: Tangled male bodies inside a dark oval mirror">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> barbell 15%, comic book 13%</p></div>
         
     </div>
 </section>
@@ -2009,7 +2049,8 @@ window.oneUpSound = (function () {
 
 
 
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder.
+     Under each still what an image classifier names in it (_data/machine_readings.json, _tools/build_machine_readings.py) -->
 <section class="session" id="session-04">
     <div class="container session-label">
         <h2>Loop 04</h2>
@@ -2038,6 +2079,7 @@ window.oneUpSound = (function () {
                  width="736" height="400"
                  loading="lazy" decoding="async" draggable="false" alt="oneUpLoops Smudge 04, still 1 of 2: Two faces with white streaks and black ink splashes">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> comic book 44%, umbrella 7%</p></div>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-loops-smudge/mobile/oneup-loops-smudge-04-still-02-mobile.jpg">
@@ -2045,6 +2087,7 @@ window.oneUpSound = (function () {
                  width="736" height="400"
                  loading="lazy" decoding="async" draggable="false" alt="oneUpLoops Smudge 04, still 2 of 2: Two women with closed eyes behind white streaks of paint">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> lipstick 24%, comic book 7%</p></div>
         
     </div>
 </section>
@@ -2052,7 +2095,8 @@ window.oneUpSound = (function () {
 
 
 
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder.
+     Under each still what an image classifier names in it (_data/machine_readings.json, _tools/build_machine_readings.py) -->
 <section class="session" id="session-05">
     <div class="container session-label">
         <h2>Loop 05</h2>
@@ -2081,6 +2125,7 @@ window.oneUpSound = (function () {
                  width="736" height="400"
                  loading="lazy" decoding="async" draggable="false" alt="oneUpLoops Smudge 05, still 1 of 2: Dark spiral of brown and teal paint with white sparks">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> coil 10%, beer bottle 9%</p></div>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-loops-smudge/mobile/oneup-loops-smudge-05-still-02-mobile.jpg">
@@ -2088,6 +2133,7 @@ window.oneUpSound = (function () {
                  width="736" height="400"
                  loading="lazy" decoding="async" draggable="false" alt="oneUpLoops Smudge 05, still 2 of 2: Teal and brown paint turning around a dark centre">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> coil 42%, nematode 17%</p></div>
         
     </div>
 </section>
@@ -2095,7 +2141,8 @@ window.oneUpSound = (function () {
 
 
 
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder.
+     Under each still what an image classifier names in it (_data/machine_readings.json, _tools/build_machine_readings.py) -->
 <section class="session" id="session-06">
     <div class="container session-label">
         <h2>Loop 06</h2>
@@ -2124,6 +2171,7 @@ window.oneUpSound = (function () {
                  width="736" height="400"
                  loading="lazy" decoding="async" draggable="false" alt="oneUpLoops Smudge 06, still 1 of 2: Two young men close together, blurred by motion">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> tub 14%, sunglass 6%</p></div>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-loops-smudge/mobile/oneup-loops-smudge-06-still-02-mobile.jpg">
@@ -2131,6 +2179,7 @@ window.oneUpSound = (function () {
                  width="736" height="400"
                  loading="lazy" decoding="async" draggable="false" alt="oneUpLoops Smudge 06, still 2 of 2: Two young men embracing under a dark starry sky">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> perfume 30%, brassiere 24%</p></div>
         
     </div>
 </section>
@@ -2138,7 +2187,8 @@ window.oneUpSound = (function () {
 
 
 
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder.
+     Under each still what an image classifier names in it (_data/machine_readings.json, _tools/build_machine_readings.py) -->
 <section class="session" id="session-07">
     <div class="container session-label">
         <h2>Loop 07</h2>
@@ -2167,6 +2217,7 @@ window.oneUpSound = (function () {
                  width="736" height="400"
                  loading="lazy" decoding="async" draggable="false" alt="oneUpLoops Smudge 07, still 1 of 2: Dark brushstrokes blowing apart on black">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> chocolate sauce 28%, killer whale 6%</p></div>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-loops-smudge/mobile/oneup-loops-smudge-07-still-02-mobile.jpg">
@@ -2174,6 +2225,7 @@ window.oneUpSound = (function () {
                  width="736" height="400"
                  loading="lazy" decoding="async" draggable="false" alt="oneUpLoops Smudge 07, still 2 of 2: Gold and black spiral turning inwards">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> coil 43%, mixing bowl 22%</p></div>
         
     </div>
 </section>
@@ -2181,7 +2233,8 @@ window.oneUpSound = (function () {
 
 
 
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder.
+     Under each still what an image classifier names in it (_data/machine_readings.json, _tools/build_machine_readings.py) -->
 <section class="session" id="session-08">
     <div class="container session-label">
         <h2>Loop 08</h2>
@@ -2210,6 +2263,7 @@ window.oneUpSound = (function () {
                  width="736" height="400"
                  loading="lazy" decoding="async" draggable="false" alt="oneUpLoops Smudge 08, still 1 of 2: Two white-haired figures before red rays">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> comic book 14%, perfume 7%</p></div>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-loops-smudge/mobile/oneup-loops-smudge-08-still-02-mobile.jpg">
@@ -2217,6 +2271,7 @@ window.oneUpSound = (function () {
                  width="736" height="400"
                  loading="lazy" decoding="async" draggable="false" alt="oneUpLoops Smudge 08, still 2 of 2: Two white-haired figures torn by red paint">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> sea urchin 39%, comic book 14%</p></div>
         
     </div>
 </section>
@@ -2224,7 +2279,8 @@ window.oneUpSound = (function () {
 
 
 
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder.
+     Under each still what an image classifier names in it (_data/machine_readings.json, _tools/build_machine_readings.py) -->
 <section class="session" id="session-09">
     <div class="container session-label">
         <h2>Loop 09</h2>
@@ -2253,6 +2309,7 @@ window.oneUpSound = (function () {
                  width="736" height="400"
                  loading="lazy" decoding="async" draggable="false" alt="oneUpLoops Smudge 09, still 1 of 2: Thick orange and red stroke arcing over clouds">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> car wheel 47%, plate rack 3%</p></div>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-loops-smudge/mobile/oneup-loops-smudge-09-still-02-mobile.jpg">
@@ -2260,6 +2317,7 @@ window.oneUpSound = (function () {
                  width="736" height="400"
                  loading="lazy" decoding="async" draggable="false" alt="oneUpLoops Smudge 09, still 2 of 2: Blue and orange paint arcs against a cloudy sky">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> balloon 21%, quilt 18%</p></div>
         
     </div>
 </section>
@@ -2267,7 +2325,8 @@ window.oneUpSound = (function () {
 
 
 
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder.
+     Under each still what an image classifier names in it (_data/machine_readings.json, _tools/build_machine_readings.py) -->
 <section class="session" id="session-10">
     <div class="container session-label">
         <h2>Loop 10</h2>
@@ -2296,6 +2355,7 @@ window.oneUpSound = (function () {
                  width="736" height="400"
                  loading="lazy" decoding="async" draggable="false" alt="oneUpLoops Smudge 10, still 1 of 2: Paint shattering outwards from a shouting mouth">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> lionfish 57%, sea urchin 9%</p></div>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-loops-smudge/mobile/oneup-loops-smudge-10-still-02-mobile.jpg">
@@ -2303,6 +2363,7 @@ window.oneUpSound = (function () {
                  width="736" height="400"
                  loading="lazy" decoding="async" draggable="false" alt="oneUpLoops Smudge 10, still 2 of 2: Face staring through cracked brown and red paint">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> mask 57%, comic book 23%</p></div>
         
     </div>
 </section>

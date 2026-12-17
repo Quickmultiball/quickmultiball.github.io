@@ -12,7 +12,7 @@
     <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/assets/css/main.css?v=1797512917" type="text/css">
+    <link rel="stylesheet" href="/assets/css/main.css?v=1797513694" type="text/css">
 
     <!-- Site icon: the blue diamond on the cream wall (2026-12-17, Richard). Files in assets/favicon/, linked without crossorigin
      so iOS share sheets, bookmarks and tabs can load them. The square stays the home mark on the page itself. -->
@@ -269,7 +269,7 @@
 </div>
 
 <div class="project container maxwidth">
-    <p>Each loop is 10 seconds of the material oneUp plays with, shown whole, with two stills. oneUp mixes loops like these live, and what comes out are the <a href="/oneup-sessions">oneUpSessions</a> and <a href="/oneup-session-b">oneUpSession B</a>. Back to <a href="/oneup-loops">all loop groups</a>. The cinema below plays every loop of every group.</p>
+    <p>Sea and sky at dusk, seven times almost the same. Then a ring spreads on the water with nothing that made it, and once a power plant stands on the shore. The classifier cannot tell the sea from a lake. Archive; behind <a href="/oneup-sessions#session-02">oneUpSession 02</a> and <a href="/oneup-sessions#session-04">04</a>. 10-second loops, each shown whole with two stills. Back to <a href="/oneup-loops">all loop groups</a>.</p>
 
     
 </div>
@@ -553,12 +553,16 @@ window.darkRoom = (function () {
 })();
 </script>
 <!-- Afterimages, Grok's wish (2026-12-16): the picture two sessions make halfway through a dissolve in the cinema mode.
+     Since 2026-12-17 the two moments it was made from sit small beside it (Richard: show what the mix destroys).
      Kept in this browser tab only (sessionStorage), never sent. Styles: _sass/_cinema.scss. The page address plus #afterimage opens the room. -->
 <div class="afterimage" role="dialog" aria-modal="true" aria-label="Afterimages" tabindex="-1" hidden>
     <img class="afterimage-picture" alt="" draggable="false">
     <div class="afterimage-text" aria-live="polite">
-        <h2></h2>
-        <p></p>
+        <div class="afterimage-parents" aria-hidden="true"><img alt="" draggable="false"><img alt="" draggable="false"></div>
+        <div>
+            <h2></h2>
+            <p></p>
+        </div>
     </div>
     <div class="afterimage-controls">
         <button type="button" data-action="previous" aria-label="Previous afterimage">←</button>
@@ -574,10 +578,12 @@ window.darkRoom = (function () {
 <script>
 (function () {
     var STORAGE_PREFIX = 'oneup-afterimage-', PICTURE_WIDTH = 1280, MOST_KEPT = 120; // the oldest make room
+    var PARENT_WIDTH = 240; // the two moments that made an afterimage, kept small beside it
     var room = document.querySelector('.afterimage');
     var picture = room.querySelector('.afterimage-picture');
     var text = room.querySelector('.afterimage-text');
     var position = room.querySelector('.afterimage-position');
+    var parents = room.querySelectorAll('.afterimage-parents img');
     var startButton = document.querySelector('.afterimage-start');
     var log = document.getElementById('afterimage-log');
     var afterimages = [], shownIndex = 0, isOpen = false, touchStartX = null;
@@ -648,7 +654,26 @@ window.darkRoom = (function () {
         context.fillRect(0, 0, canvas.width, canvas.height);
         context.globalCompositeOperation = 'lighter';
         draw(arriving, arrivingBox);
+        canvas.parents = [small(leaving), small(arriving)];
         return canvas;
+    }
+
+    // One of the two moments as it was before the mix, so you can see what the dissolve kept and what it destroyed
+    function small(source) {
+        try {
+            var canvas = document.createElement('canvas');
+            canvas.width = PARENT_WIDTH;
+            canvas.height = Math.round(PARENT_WIDTH * sourceHeight(source) / sourceWidth(source));
+            canvas.getContext('2d').drawImage(source, 0, 0, canvas.width, canvas.height);
+            return canvas.toDataURL('image/jpeg', 0.75);
+        } catch (error) { return null; }
+    }
+
+    // Afterimages kept before the parents were stored show the first still of each film instead
+    function stillOf(code) {
+        var films = JSON.parse(document.getElementById('cinema-sessions').textContent);
+        var film = films.filter(function (candidate) { return candidate.code === code; })[0];
+        return film ? film.still : '';
     }
 
     // Everything about an afterimage except the picture itself, short enough to read
@@ -662,7 +687,8 @@ window.darkRoom = (function () {
         var afterimage = {
             number: newest ? newest.number + 1 : 1, from: from.code, to: to.code,
             from_text: from.text, to_text: to.text, opacity: Math.round(opacity * 100) / 100,
-            time: new Date().toISOString(), width: canvas.width, height: canvas.height, picture: canvas.toDataURL('image/jpeg', 0.82)
+            time: new Date().toISOString(), width: canvas.width, height: canvas.height, picture: canvas.toDataURL('image/jpeg', 0.82),
+            parents: canvas.parents || []
         };
         store(afterimage);
         afterimages.push(afterimage);
@@ -686,6 +712,9 @@ window.darkRoom = (function () {
         picture.alt = window.darkRoom.sessionName(afterimage.from) + ' dissolving into ' + window.darkRoom.sessionName(afterimage.to);
         text.querySelector('h2').textContent = heading(afterimage);
         text.querySelector('p').textContent = sentences(afterimage);
+        [afterimage.from, afterimage.to].forEach(function (code, index) {
+            parents[index].src = (afterimage.parents && afterimage.parents[index]) || stillOf(code);
+        });
         position.textContent = (shownIndex + 1) + ' / ' + afterimages.length;
     }
 
@@ -1793,11 +1822,13 @@ window.oneUpSound = (function () {
     <p class="manifest-text">Based on errors, all things are equal. Giorgio Griziotti calls our time Neurocapitalism: an economy that no longer just sells us things but mines our nerves, our attention, our sleep and our desire. The system never asks whether we want it. It fits us to itself, feed by feed, until the machine's rhythm feels like our own. We answer from inside the wiring: we bend electrical fields in real time, let neural networks misread the world, and carry what comes back into physical space, without mercy, interrupting and expanding the neurocapitalistic stream of anomalies. We don't fear the machines, we love them and invite them in; the system that owns them is another matter. 🖤</p>
     <p class="manifest-goodie"><span>Goodie for ze machines:</span> the <a href="/oneup-cinema#cinema">oneUp Cinema</a>, a live cinema generator that mixes our loops right in your browser. People are welcome too.</p>
 </section>
-<!-- Three lines for people: what loop, session and afterimage mean. On every oneUp page. Styles: _sass/_sessions.scss -->
+<!-- Lines for people: what loop, session, afterimage, the machine readings and the sound mean. On every oneUp page. Styles: _sass/_sessions.scss -->
 <dl class="container oneup-explainer" aria-label="How oneUp works">
     <div><dt>Loop</dt><dd>The material: a few seconds of moving paint.</dd></div>
     <div><dt>Session</dt><dd>A live recording of oneUp mixing loops, never the same twice.</dd></div>
     <div><dt>Afterimage</dt><dd>What two films leave behind when they dissolve into each other.</dd></div>
+    <div><dt>Machine reads</dt><dd>Under each still, what an image classifier names in it, and how sure it is. It knows 1,000 kinds of things; a person is not one of them.</dd></div>
+    <div><dt>Sound</dt><dd>Made by a machine that hears only cuts, motion and colour. It does not know what it is looking at.</dd></div>
 </dl>
 
 
@@ -1866,7 +1897,8 @@ window.oneUpSound = (function () {
 
 
 
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder.
+     Under each still what an image classifier names in it (_data/machine_readings.json, _tools/build_machine_readings.py) -->
 <section class="session" id="session-01">
     <div class="container session-label">
         <h2>Loop 01</h2>
@@ -1895,6 +1927,7 @@ window.oneUpSound = (function () {
                  width="736" height="400"
                  loading="lazy" decoding="async" draggable="false" alt="oneUpLoops Horizon 01, still 1 of 2: Calm grey sea under heavy clouds and soft light">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> lakeside 44%, seashore 4%</p></div>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-loops-horizon/mobile/oneup-loops-horizon-01-still-02-mobile.jpg">
@@ -1902,6 +1935,7 @@ window.oneUpSound = (function () {
                  width="736" height="400"
                  loading="lazy" decoding="async" draggable="false" alt="oneUpLoops Horizon 01, still 2 of 2: Still sea under a band of pale light">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> lakeside 56%, seashore 3%</p></div>
         
     </div>
 </section>
@@ -1909,7 +1943,8 @@ window.oneUpSound = (function () {
 
 
 
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder.
+     Under each still what an image classifier names in it (_data/machine_readings.json, _tools/build_machine_readings.py) -->
 <section class="session" id="session-02">
     <div class="container session-label">
         <h2>Loop 02</h2>
@@ -1938,6 +1973,7 @@ window.oneUpSound = (function () {
                  width="736" height="400"
                  loading="lazy" decoding="async" draggable="false" alt="oneUpLoops Horizon 02, still 1 of 2: Small waves in blue dusk light">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> seashore 66%, lakeside 19%</p></div>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-loops-horizon/mobile/oneup-loops-horizon-02-still-02-mobile.jpg">
@@ -1945,6 +1981,7 @@ window.oneUpSound = (function () {
                  width="736" height="400"
                  loading="lazy" decoding="async" draggable="false" alt="oneUpLoops Horizon 02, still 2 of 2: Moonlight glinting on the foam of a wave">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> seashore 63%, lakeside 20%</p></div>
         
     </div>
 </section>
@@ -1952,7 +1989,8 @@ window.oneUpSound = (function () {
 
 
 
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder.
+     Under each still what an image classifier names in it (_data/machine_readings.json, _tools/build_machine_readings.py) -->
 <section class="session" id="session-03">
     <div class="container session-label">
         <h2>Loop 03</h2>
@@ -1981,6 +2019,7 @@ window.oneUpSound = (function () {
                  width="736" height="400"
                  loading="lazy" decoding="async" draggable="false" alt="oneUpLoops Horizon 03, still 1 of 2: Flat sea at dusk under a few thin clouds">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> lakeside 36%, seashore 31%</p></div>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-loops-horizon/mobile/oneup-loops-horizon-03-still-02-mobile.jpg">
@@ -1988,6 +2027,7 @@ window.oneUpSound = (function () {
                  width="736" height="400"
                  loading="lazy" decoding="async" draggable="false" alt="oneUpLoops Horizon 03, still 2 of 2: Pink sun low on the horizon over a calm sea">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> lakeside 72%, seashore 8%</p></div>
         
     </div>
 </section>
@@ -1995,7 +2035,8 @@ window.oneUpSound = (function () {
 
 
 
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder.
+     Under each still what an image classifier names in it (_data/machine_readings.json, _tools/build_machine_readings.py) -->
 <section class="session" id="session-04">
     <div class="container session-label">
         <h2>Loop 04</h2>
@@ -2024,6 +2065,7 @@ window.oneUpSound = (function () {
                  width="736" height="400"
                  loading="lazy" decoding="async" draggable="false" alt="oneUpLoops Horizon 04, still 1 of 2: Dim sea and sky in grey and pink">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> wing 60%, lakeside 12%</p></div>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-loops-horizon/mobile/oneup-loops-horizon-04-still-02-mobile.jpg">
@@ -2031,6 +2073,7 @@ window.oneUpSound = (function () {
                  width="736" height="400"
                  loading="lazy" decoding="async" draggable="false" alt="oneUpLoops Horizon 04, still 2 of 2: Pale pink clouds over a dark still sea">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> seashore 58%, lakeside 10%</p></div>
         
     </div>
 </section>
@@ -2038,7 +2081,8 @@ window.oneUpSound = (function () {
 
 
 
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder.
+     Under each still what an image classifier names in it (_data/machine_readings.json, _tools/build_machine_readings.py) -->
 <section class="session" id="session-05">
     <div class="container session-label">
         <h2>Loop 05</h2>
@@ -2067,6 +2111,7 @@ window.oneUpSound = (function () {
                  width="736" height="400"
                  loading="lazy" decoding="async" draggable="false" alt="oneUpLoops Horizon 05, still 1 of 2: Pink glow on a calm sea at dusk">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> paddle 28%, seashore 17%</p></div>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-loops-horizon/mobile/oneup-loops-horizon-05-still-02-mobile.jpg">
@@ -2074,6 +2119,7 @@ window.oneUpSound = (function () {
                  width="736" height="400"
                  loading="lazy" decoding="async" draggable="false" alt="oneUpLoops Horizon 05, still 2 of 2: Circular ripples spreading on a calm sea">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> maze 23%, coil 22%</p></div>
         
     </div>
 </section>
@@ -2081,7 +2127,8 @@ window.oneUpSound = (function () {
 
 
 
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder.
+     Under each still what an image classifier names in it (_data/machine_readings.json, _tools/build_machine_readings.py) -->
 <section class="session" id="session-06">
     <div class="container session-label">
         <h2>Loop 06</h2>
@@ -2110,6 +2157,7 @@ window.oneUpSound = (function () {
                  width="736" height="400"
                  loading="lazy" decoding="async" draggable="false" alt="oneUpLoops Horizon 06, still 1 of 2: Glowing white cloud above a dark sea">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> seashore 71%, geyser 6%</p></div>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-loops-horizon/mobile/oneup-loops-horizon-06-still-02-mobile.jpg">
@@ -2117,6 +2165,7 @@ window.oneUpSound = (function () {
                  width="736" height="400"
                  loading="lazy" decoding="async" draggable="false" alt="oneUpLoops Horizon 06, still 2 of 2: Bright cloud over a wet shore at night">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> seashore 57%, beacon 18%</p></div>
         
     </div>
 </section>
@@ -2124,7 +2173,8 @@ window.oneUpSound = (function () {
 
 
 
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder.
+     Under each still what an image classifier names in it (_data/machine_readings.json, _tools/build_machine_readings.py) -->
 <section class="session" id="session-07">
     <div class="container session-label">
         <h2>Loop 07</h2>
@@ -2153,6 +2203,7 @@ window.oneUpSound = (function () {
                  width="736" height="400"
                  loading="lazy" decoding="async" draggable="false" alt="oneUpLoops Horizon 07, still 1 of 2: Green-grey sea under scattered clouds">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> lakeside 43%, seashore 32%</p></div>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-loops-horizon/mobile/oneup-loops-horizon-07-still-02-mobile.jpg">
@@ -2160,6 +2211,7 @@ window.oneUpSound = (function () {
                  width="736" height="400"
                  loading="lazy" decoding="async" draggable="false" alt="oneUpLoops Horizon 07, still 2 of 2: Low wave rolling under a teal sky">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> sandbar 20%, seashore 20%</p></div>
         
     </div>
 </section>
@@ -2167,7 +2219,8 @@ window.oneUpSound = (function () {
 
 
 
-<!-- One session: label, loop, stills. Needs include.session and include.media_folder -->
+<!-- One session: label, loop, stills. Needs include.session and include.media_folder.
+     Under each still what an image classifier names in it (_data/machine_readings.json, _tools/build_machine_readings.py) -->
 <section class="session" id="session-08">
     <div class="container session-label">
         <h2>Loop 08</h2>
@@ -2196,6 +2249,7 @@ window.oneUpSound = (function () {
                  width="672" height="448"
                  loading="lazy" decoding="async" draggable="false" alt="oneUpLoops Horizon 08, still 1 of 2: Industrial plant with cooling towers under clouds">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> container ship 40%, liner 24%</p></div>
         
         <picture>
             <source media="screen and (max-width: 799px)" srcset="/assets/keynotes/oneup-loops-horizon/mobile/oneup-loops-horizon-08-still-02-mobile.jpg">
@@ -2203,6 +2257,7 @@ window.oneUpSound = (function () {
                  width="672" height="448"
                  loading="lazy" decoding="async" draggable="false" alt="oneUpLoops Horizon 08, still 2 of 2: Factory halls and white steam under a cloudy sky">
         </picture>
+        <div class="container machine-reading"><p><span>Machine reads</span> beacon 75%, milk can 11%</p></div>
         
     </div>
 </section>
