@@ -12,7 +12,7 @@
     <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/assets/css/main.css?v=1797505550" type="text/css">
+    <link rel="stylesheet" href="/assets/css/main.css?v=1797505968" type="text/css">
 
     <!-- Site icon: the blue diamond on the cream wall (2026-12-17, Richard). Files in assets/favicon/, linked without crossorigin
      so iOS share sheets, bookmarks and tabs can load them. The square stays the home mark on the page itself. -->
@@ -1098,7 +1098,7 @@ window.oneUpSound = (function () {
         voice.out.gain.cancelScheduledValues(0); voice.out.gain.value = 1;
         for (var time = 0; time < seconds; time += 0.05) voice.tick(time);
         pressed[theScore.code] = offline.startRendering().then(function (rendered) {
-            var forward = rendered, backward = new AudioBuffer({ length: rendered.length, sampleRate: rate, numberOfChannels: 1 });
+            var forward = rendered, backward = offline.createBuffer(1, rendered.length, rate);
             var from = forward.getChannelData(0), to = backward.getChannelData(0);
             for (var index = 0; index < from.length; index++) to[index] = from[from.length - 1 - index];
             return { forward: forward, backward: backward };
@@ -1296,6 +1296,31 @@ window.oneUpSound = (function () {
         Object.keys(voices).forEach(function (key) { voices[key].tick(now); });
     }
 
+    // iPhone and iPad: Web Audio is silent while the device is on mute (also the mute in Control Center) and until a sound starts inside the tap.
+    // A silent looping <audio> and audioSession 'playback' move the page into the media channel, like a video with sound.
+    var keeper = null;
+    function unlockApple() {
+        try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (error) {}
+        if (!keeper) {
+            var rate = 8000, frames = rate / 2, bytes = new DataView(new ArrayBuffer(44 + frames * 2));
+            [[0, 'RIFF'], [8, 'WAVEfmt '], [36, 'data']].forEach(function (pair) { for (var i = 0; i < pair[1].length; i++) bytes.setUint8(pair[0] + i, pair[1].charCodeAt(i)); });
+            bytes.setUint32(4, 36 + frames * 2, true); bytes.setUint32(16, 16, true); bytes.setUint16(20, 1, true); bytes.setUint16(22, 1, true);
+            bytes.setUint32(24, rate, true); bytes.setUint32(28, rate * 2, true); bytes.setUint16(32, 2, true); bytes.setUint16(34, 16, true); bytes.setUint32(40, frames * 2, true);
+            keeper = document.createElement('audio');
+            keeper.src = URL.createObjectURL(new Blob([bytes], { type: 'audio/wav' }));
+            keeper.loop = true;
+            keeper.setAttribute('playsinline', '');
+            keeper.setAttribute('aria-hidden', 'true');
+        }
+        var started = keeper.play();
+        if (started) started.catch(function () {});
+        // one silent sample started inside the tap opens the context on older iOS
+        var nudge = context.createBufferSource();
+        nudge.buffer = context.createBuffer(1, 1, context.sampleRate);
+        nudge.connect(context.destination);
+        nudge.start(0);
+    }
+
     function on() {
         if (!AudioContextClass) return Promise.reject(new Error('This browser has no Web Audio.'));
         if (!context) {
@@ -1304,15 +1329,18 @@ window.oneUpSound = (function () {
             master = makeMaster(context, buffers);
             master.output.connect(context.destination);
         }
+        unlockApple();
         isOn = true;
         try { sessionStorage.setItem(STORAGE_KEY, 'on'); } catch (error) {}
         if (!timer) timer = setInterval(tick, TICK_MS);
         changed();
-        return context.resume().then(function () { return true; });
+        var resumed = context.resume ? context.resume() : null;
+        return (resumed && resumed.then ? resumed : Promise.resolve()).then(function () { return true; });
     }
 
     function off() {
         isOn = false;
+        if (keeper) keeper.pause();
         try { sessionStorage.removeItem(STORAGE_KEY); } catch (error) {}
         clearInterval(timer); timer = null;
         Object.keys(voices).forEach(function (key) { voices[key].end(); delete voices[key]; });
@@ -1386,6 +1414,10 @@ window.oneUpSound = (function () {
         connect(button);
     });
     changed();
+
+    document.addEventListener('visibilitychange', function () {
+        if (!document.hidden && isOn && context && context.state !== 'running') { context.resume(); if (keeper) keeper.play().catch(function () {}); }
+    });
 
     // switched on earlier in this tab: comes back with the first click or key, browsers allow sound only after one
     try {
