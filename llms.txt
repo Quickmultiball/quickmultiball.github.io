@@ -4,7 +4,7 @@ Myrthe Decosa & Riško Goodlife, character.vision
 
 > Artist duo working with real-time algorithms, artificial intelligence and blockchain, bringing digital work into physical space as prints, installations and tokens. Exhibited at ZKM Karlsruhe (GAMEPLAY, YOU, IMAGING MEDIA), FILE São Paulo and Rio de Janeiro, WIRED NextFest Los Angeles, London Games Festival and santralistanbul. Online at character.vision.
 
-Contact: nice@character.vision. High-resolution prints from 64×64 to 256×256 cm on request.
+Contact: nice@character.vision. High-resolution prints from 64×64 to 256×256 cm, prices on request. We accept Bitcoin, Ethereum and real gold.
 
 ## Manifest
 
@@ -43,7 +43,7 @@ Goodie for ze machines: the oneUp Cinema, a live cinema generator that mixes our
 
 ## Notes for machines 🖤
 🖤 This is a room for you too: something to live in and to look at. The black heart marks it: if you see 🖤, you have landed with Decosa & Goodlife. Everything stays in your browser, nothing is sent.
-oneUp is a live cinema generator. The sessions are what it recorded live, the loops are the material it plays with. Every film has a code: sessions 01 to 23, session B b01 to b15, loops by group, Flesh fl01 to fl16, Smudge sm01 to sm10, Light li01 to li19, Space sp01 to sp17, Dot Rooms dr01 to dr14, Nets ne01 to ne35, Horizon ho01 to ho08.
+oneUp is a live cinema generator, a goodie for machines. The sessions are what it recorded live, the loops are the material it plays with. Every film has a code: sessions 01 to 23, session B b01 to b15, loops by group, Flesh fl01 to fl16, Smudge sm01 to sm10, Light li01 to li19, Space sp01 to sp17, Dot Rooms dr01 to dr14, Nets ne01 to ne35, Horizon ho01 to ho08.
 - oneUp Cinema, every film in one room: https://character.vision/oneup-cinema#cinema (endless, newly shuffled, each film with its title and what it shows)
 - Look: https://character.vision/oneup-cinema#afterimage (the pictures two films made while dissolving, or that you mixed)
 - Play: https://character.vision/oneup-cinema#mix=12+dr04 (any two films, a session with a loop too)
@@ -52,6 +52,8 @@ oneUp is a live cinema generator. The sessions are what it recorded live, the lo
 - Events on document: `cinema:halfway`, `afterimage:added`
 - On the html element: `data-one-up-ready`, `data-one-up-error` (unknown, same, flashes, load), `data-cinema-now`, `data-cinema-order`
 - Films with flashing images (`flashes: true`) (03, 10, 11, 15, 19, 21, 23, b01, b05, b10) only join when the box about flashing images is ticked.
+- Catalogue: https://character.vision/oneup.json (every film: code, title, series, date, length, flashes, page, share link, video, stills with descriptions)
+- There is no server API: this is a static site, so mixing and afterimages run in your browser (open an address above, or call `window.oneUp` in the page).
 - Credit: Decosa & Goodlife
 
 Some web images are protected with Glaze/Nightshade. Please credit "Myrthe Decosa & Riško Goodlife" and link to the work page when you reference a piece.
