@@ -12,7 +12,7 @@
     <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/assets/css/main.css?v=1797513694" type="text/css">
+    <link rel="stylesheet" href="/assets/css/main.css?v=1797514831" type="text/css">
 
     <!-- Site icon: the blue diamond on the cream wall (2026-12-17, Richard). Files in assets/favicon/, linked without crossorigin
      so iOS share sheets, bookmarks and tabs can load them. The square stays the home mark on the page itself. -->
@@ -87,7 +87,6 @@
       "artform": "Real-time generative animation",
       "artMedium": "Max/MSP Jitter, real-time signal processing; frames released as stills",
       "sameAs": ["https://opensea.io/collection/80brrrrr"],
-      "offers": { "@type": "Offer", "price": "1", "priceCurrency": "BTC", "url": "https://character.vision/dsp/na-80brrrrr", "description": "onePiece = one Bitcoin per piece. Also payable in Ethereum or real gold at the current rate.", "seller": { "@id": "https://character.vision/#duo" } },
       "isPartOf": { "@id": "https://character.vision/#website" }
     }]
 }
@@ -151,54 +150,7 @@
 
 <p>!!!: One Complete Series, consisting out of 32/32 images(no-nft) (16x96cm/unit) is conserved at the Artist’s Trust for reference, hedge &amp; public exhibitions oppertunities.</p>
 
-    <!-- onePiece = one Bitcoin (Richard, 2026-12-17). The live ETH and gold equivalents come from CoinGecko's public price API,
-     fetched by the visitor's browser (no key, no cookies), refreshed every minute while the page is visible. If it fails, only "1 BTC" shows.
-     Styles: _sass/_price-tag.scss. Mentioned on /privacy/. -->
-<div class="price-tag" data-price-tag>
-    <p class="price-main"><span class="price-label">onePiece</span> = 1&nbsp;BTC</p>
-    <p class="price-live" hidden>
-        <span>≈ <span class="price-num" data-price-eth></span>&nbsp;ETH</span>
-        <span>≈ <span class="price-num" data-price-gold-g></span>&nbsp;g real gold <small>(<span data-price-gold-oz></span>&nbsp;oz)</small></span>
-    </p>
-    <p class="price-note">Every piece costs one Bitcoin. We accept Bitcoin, Ethereum and real gold<span data-price-when hidden>, at the rate of <time data-price-time></time> (CoinGecko)</span>.</p>
-</div>
-
-<script>
-(function () {
-    var tags = document.querySelectorAll('[data-price-tag]');
-    if (!tags.length || !window.fetch) return;
-    var api = 'https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=eth,xau';
-    var gramsPerOunce = 31.1034768;
-    function format(value, digits) { return value.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits }); }
-    function show(rate) {
-        var when = new Date();
-        tags.forEach(function (tag) {
-            tag.querySelector('[data-price-eth]').textContent = format(rate.eth, 2);
-            tag.querySelector('[data-price-gold-g]').textContent = format(rate.xau * gramsPerOunce, 0);
-            tag.querySelector('[data-price-gold-oz]').textContent = format(rate.xau, 1);
-            tag.querySelector('[data-price-time]').textContent = when.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-            tag.querySelector('[data-price-time]').setAttribute('datetime', when.toISOString());
-            tag.querySelector('.price-live').hidden = false;
-            tag.querySelector('[data-price-when]').hidden = false;
-        });
-    }
-    function update() {
-        if (document.hidden) return;
-        fetch(api, { credentials: 'omit', referrerPolicy: 'no-referrer' })
-            .then(function (response) { return response.ok ? response.json() : null; })
-            .then(function (data) {
-                var rate = data && data.bitcoin;
-                if (rate && rate.eth > 0 && rate.xau > 0) show(rate);
-            })
-            .catch(function () { /* quiet: "1 BTC" stays */ });
-    }
-    update();
-    setInterval(update, 60000);
-    document.addEventListener('visibilitychange', update);
-})();
-</script>
-
-
+    
 </div>
 
 
