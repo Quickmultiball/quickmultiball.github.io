@@ -11,6 +11,11 @@
     "afterimage": "https://character.vision/oneup-cinema#afterimage",
     "script": "await oneUp.mix('12', 'dr04')"
   },
+  "sound": {
+    "note": "The pictures play the sound, off until switched on: hard cuts -> clicks & cuts, fast motion -> scratches, motion -> 808, colour -> 303. One score per film, one step is a sixteenth note; a Mix plays the beat of the first film with the 303 of the second.",
+    "scores": ["https://character.vision/assets/sound/oneup-sessions.json", "https://character.vision/assets/sound/oneup-session-b.json", "https://character.vision/assets/sound/oneup-loops-flesh.json", "https://character.vision/assets/sound/oneup-loops-smudge.json", "https://character.vision/assets/sound/oneup-loops-light.json", "https://character.vision/assets/sound/oneup-loops-space.json", "https://character.vision/assets/sound/oneup-loops-dot-rooms.json", "https://character.vision/assets/sound/oneup-loops-nets.json", "https://character.vision/assets/sound/oneup-loops-horizon.json"],
+    "script": "await oneUp.sound.render('12', 'dr04')"
+  },
   "series": [
     {"title": "oneUpSessions", "kind": "session", "tier": "work", "prefix": "", "page": "https://character.vision/oneup-sessions", "films": 23},
     {"title": "oneUpSession B", "kind": "session", "tier": "work", "prefix": "b", "page": "https://character.vision/oneup-session-b", "films": 15},
