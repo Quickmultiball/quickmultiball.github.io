@@ -12,7 +12,7 @@
     <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/assets/css/main.css?v=1797505550" type="text/css">
+    <link rel="stylesheet" href="/assets/css/main.css?v=1797511488" type="text/css">
 
     <!-- Site icon: the blue diamond on the cream wall (2026-12-17, Richard). Files in assets/favicon/, linked without crossorigin
      so iOS share sheets, bookmarks and tabs can load them. The square stays the home mark on the page itself. -->
@@ -35,15 +35,13 @@
 <meta property="og:description" content="NHIT+1">
 <meta property="og:url" content="https://character.vision/dsp/na-nhit">
 <meta property="og:site_name" content="character.vision">
-<meta property="og:image" content="https://character.vision/assets/keynotes/na-nhit/na-nhit_share.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="https://character.vision/assets/keynotes/na-nhit/na-dsp-nhit-00000-desktop.png">
 <meta property="og:image:alt" content="(DSP) Series 2">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@rischko">
 <meta name="twitter:title" content="(DSP) Series 2 · Decosa &amp; Goodlife - Neurocapitalism">
 <meta name="twitter:description" content="NHIT+1">
-<meta name="twitter:image" content="https://character.vision/assets/keynotes/na-nhit/na-nhit_share.jpg">
+<meta name="twitter:image" content="https://character.vision/assets/keynotes/na-nhit/na-dsp-nhit-00000-desktop.png">
 
 
     <script type="application/ld+json">
@@ -501,8 +499,8 @@
         
         <li>
             <div>
-                <a href="/aimerica/cheesecaike-0x0000">(IG) Cheesecaike</a>
-                <!--       <p class="">Concept shoots for toxic neural cheescakes.</p>
+                <a href="/aimerica/desert-0x0000">(IG) Data Center</a>
+                <!--       <p class="">Concept for a data center, somewhere in the desert</p>
                  -->
             </div>
         </li>
@@ -511,8 +509,8 @@
         
         <li>
             <div>
-                <a href="/aimerica/desert-0x0000">(IG) Data Center</a>
-                <!--       <p class="">Concept for a data center, somewhere in the desert</p>
+                <a href="/aimerica/cheesecaike-0x0000">(IG) Cheesecaike</a>
+                <!--       <p class="">Concept shoots for toxic neural cheescakes.</p>
                  -->
             </div>
         </li>
@@ -539,6 +537,8 @@
         
         
         
+        
+        
         <li>
             <div>
                 <a href="/dsp/na-80brrrrr">(NA) Series 1</a>
@@ -546,8 +546,6 @@
                  -->
             </div>
         </li>
-        
-        
         
         
     </ul>
@@ -699,8 +697,12 @@
     if (pool.length < 2) continue;
     var pick = pool[Math.floor(Math.random() * pool.length)], orig = img.getAttribute('src');
     if (!pick || pick === orig) continue;
-    img.onerror = (function (el, src) { return function () { el.onerror = null; el.src = src; }; })(img, orig);
-    img.src = pick;
+    // load the pick first and swap only when it is there: a missing or slow still never leaves a blank tile (WebKit + lazy)
+    (function (el, src) {
+      var probe = new Image();
+      probe.onload = function () { el.src = src; };
+      probe.src = src;
+    })(img, pick);
   }
 })();
 </script>

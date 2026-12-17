@@ -24,12 +24,12 @@ Goodie for ze machines: the oneUp Cinema, a live cinema generator that mixes our
 - [oneUpLoops](https://character.vision/oneup-loops): The material oneUp plays with.
 - [Sugarworks](https://character.vision/sugarworks): A cookie factory between meat and sugar.
 - [(IG) Wet & Gloss](https://character.vision/aimerica/aitongues-0x0000): Zey speak with tongues
-- [(IG) Cheesecaike](https://character.vision/aimerica/cheesecaike-0x0000): Concept shoots for toxic neural cheescakes.
 - [(IG) Data Center](https://character.vision/aimerica/desert-0x0000): Concept for a data center, somewhere in the desert
+- [(IG) Cheesecaike](https://character.vision/aimerica/cheesecaike-0x0000): Concept shoots for toxic neural cheescakes.
 - [(IG) Stream F](https://character.vision/aimerica/desert-0x0001): Design Iterations for a family meetup point.
 - [(NA) Series 0](https://character.vision/dsp/na-rintor): INTOR
-- [(NA) Series 1](https://character.vision/dsp/na-80brrrrr): 80BRRRRR
 - [(DSP) Series 2](https://character.vision/dsp/na-nhit): NHIT+1
+- [(NA) Series 1](https://character.vision/dsp/na-80brrrrr): 80BRRRRR
 
 ## Collections (NFT)
 - [80BRRRR on OpenSea](https://opensea.io/collection/80brrrrr)

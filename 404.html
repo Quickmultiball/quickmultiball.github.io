@@ -12,7 +12,7 @@
     <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/assets/css/main.css?v=1797505550" type="text/css">
+    <link rel="stylesheet" href="/assets/css/main.css?v=1797511488" type="text/css">
 
     <!-- Site icon: the blue diamond on the cream wall (2026-12-17, Richard). Files in assets/favicon/, linked without crossorigin
      so iOS share sheets, bookmarks and tabs can load them. The square stays the home mark on the page itself. -->
@@ -223,8 +223,12 @@
     if (pool.length < 2) continue;
     var pick = pool[Math.floor(Math.random() * pool.length)], orig = img.getAttribute('src');
     if (!pick || pick === orig) continue;
-    img.onerror = (function (el, src) { return function () { el.onerror = null; el.src = src; }; })(img, orig);
-    img.src = pick;
+    // load the pick first and swap only when it is there: a missing or slow still never leaves a blank tile (WebKit + lazy)
+    (function (el, src) {
+      var probe = new Image();
+      probe.onload = function () { el.src = src; };
+      probe.src = src;
+    })(img, pick);
   }
 })();
 </script>
