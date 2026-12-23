@@ -3,8 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex">
-<title>oneUp Live</title>
+<title>oneUp Live · Decosa &amp; Goodlife</title>
+<meta name="description" content="Play music in the room: oneUp Live listens through the microphone and mixes the oneUp films to it, in your browser. Machines welcome, no microphone needed.">
+<link rel="canonical" href="https://character.vision/oneup-live">
+<meta property="og:title" content="oneUp Live · Decosa &amp; Goodlife">
+<meta property="og:site_name" content="character.vision">
+<meta property="og:description" content="Play music in the room. The picture listens and mixes itself.">
+<meta property="og:url" content="https://character.vision/oneup-live">
+<meta property="og:image" content="https://character.vision/assets/images/oneup-live.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -19,6 +26,9 @@ button:hover, button:focus-visible, select:focus-visible, [aria-pressed="true"] 
 #door p { margin: 0; max-width: 36rem; }
 #door div { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 #door summary { min-height: 44px; line-height: 44px; cursor: pointer; }
+#door nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+#door a { min-height: 44px; line-height: 44px; color: inherit; text-underline-offset: 0.2em; }
+#door a:hover, #door a:focus-visible { color: #00ff66; }
 #door details p { margin-bottom: 0.75rem; }
 code { font: 0.9em ui-monospace, Menlo, monospace; overflow-wrap: anywhere; }
 #message { color: #00ff66; min-height: 1.5em; }
@@ -54,6 +64,11 @@ body.running.dark { cursor: none; }
         <p>By address: <code>#film=12&amp;shader=natoecho+natotear&amp;blend=Matte&amp;intensity=0.8</code> starts at once. <code>#auto&amp;every=30s</code> flips the shaders by itself: after beats (<code>1 4 16 32 64</code>), time (<code>15s 30s 60s</code>), <code>drop</code> or <code>random</code>. <code>flash=white&amp;flashOn=hat</code> adds a flash, white or black, on <code>beat</code>, <code>bar</code> or <code>hat</code>. <code>films=Flesh</code> stays in one set (<code>oneUp.sets</code>); films that flash only join with <code>flashing</code>.</p>
         <p>By script: <code>oneUp.start()</code>, <code>oneUp.feed({ lo: 0.8, mid: 0.4, hi: 0.2, beat: 1, hat: 1 })</code> with sound levels of your own from 0 to 1, <code>oneUp.set({ film: 'fl03', shader1: 'natomosh' })</code>, <code>oneUp.now()</code>. All names: <code>oneUp.films</code>, <code>oneUp.shaders</code>, <code>oneUp.blends</code>.</p>
     </details>
+    <nav aria-label="More from Decosa &amp; Goodlife">
+        <a href="https://character.vision/oneup-cinema">oneUp Cinema</a>
+        <a href="https://character.vision/oneup-sessions">oneUpSessions</a>
+        <a href="https://character.vision/">character.vision</a>
+    </nav>
 </main>
 
 <p id="sign" aria-hidden="true"></p>
@@ -76,6 +91,7 @@ body.running.dark { cursor: none; }
     <button id="autoFilm" aria-pressed="true">Auto film</button>
     <label id="inputLabel" hidden>Sound from <select id="input"></select></label>
     <button id="full">Full screen</button>
+    <button id="leave">Leave</button>
 </section>
 
 <script>
@@ -519,6 +535,7 @@ function goFull() {
 }
 $('full').hidden = !document.documentElement.requestFullscreen;
 $('full').onclick = goFull;
+$('leave').onclick = () => leave();
 $('next').onclick = () => nextFilm();
 $('autoShader').onclick = () => { setAutoShader(!autoShader); if (autoShader) flip(); };
 const sets = [...new Set(CLIPS.map(clip => clip.set))];
@@ -560,6 +577,7 @@ addEventListener('keydown', event => {
     else if (event.key === 'a') $('autoShader').click();
     else if (event.key === 's') flip();
     else if (event.key === 'f') goFull();
+    else if (event.key === 'Escape') leave();
 });
 document.addEventListener('visibilitychange', () => {
     if (!running || document.hidden) return;
@@ -584,6 +602,23 @@ function begin() {
     requestAnimationFrame(time => { before = time; frame(time); });
 }
 
+function leave() { // the microphone goes off, the start page comes back with the way on
+    running = false;
+    closeEar();
+    sound.source = null;
+    fading = false;
+    decks.forEach(deck => { deck.video.pause(); deck.video.removeAttribute('src'); deck.video.load(); deck.clip = null; deck.fresh = false; });
+    front = position = calm = 0;
+    clearTimeout(sleepTimer);
+    document.body.classList.remove('dark');
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    $('desk').hidden = true;
+    $('door').hidden = false;
+    $('message').textContent = '';
+    $('listen').focus({ preventScroll: true });
+}
+
 async function start(source) {
     if (source === 'microphone') await openEar(); else { closeEar(); sound.source = source; showInputs(); }
     begin();
@@ -605,6 +640,7 @@ window.oneUpLive = Object.freeze({
     blends: BLENDS.map(one => one[0]),
     flips: Object.keys(FLIPS),
     start: () => start('score'),
+    leave,
     feed: values => {
         if (sound.source !== 'feed') { closeEar(); sound.source = 'feed'; showInputs(); }
         ['lo', 'mid', 'hi'].forEach(name => { if (name in values) sound[name] = clamp(Number(values[name]) || 0); });

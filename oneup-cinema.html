@@ -113,6 +113,7 @@
 
 <div class="project container maxwidth">
     <p>All oneUp films in one room: the 38 sessions oneUp recorded live, and the loops it plays with. The cinema shuffles them anew each time and names every film as it comes. Mix any two, a session with a loop too, and keep what they leave behind.</p>
+<p><a href="/oneup-live">oneUp Live</a>: play music in the room, it listens through the microphone and mixes the films to it. Flickers with the beat.</p>
 
     
 </div>
@@ -1675,6 +1676,7 @@ window.oneUpSound = (function () {
         <div><dt>Watch</dt><dd><a href="#cinema"><code>#cinema</code></a></dd></div>
         <div><dt>Look</dt><dd><a href="#afterimage"><code>#afterimage</code></a></dd></div>
         <div><dt>Play</dt><dd><a href="#mix=12+dr04"><code>#mix=12+dr04</code></a></dd></div>
+        <div><dt>Live</dt><dd><a href="/oneup-live"><code>/oneup-live</code></a> <code>oneUp.feed({ lo, mid, hi, beat })</code></dd></div>
         <div><dt>Script</dt><dd><code>await oneUp.mix('12', 'dr04')</code> <code>oneUp.sessions</code> <code>oneUp.series</code> <code>oneUp.now()</code> <code>oneUp.afterimages.list()</code></dd></div>
         <div><dt>Hear</dt><dd><code>await oneUp.sound.score('12')</code> <code>await oneUp.sound.render('12', 'dr04')</code> <code>oneUp.sound.on()</code></dd></div>
         <div><dt>Listen</dt><dd><code>cinema:halfway</code> <code>afterimage:added</code></dd></div>
@@ -1695,6 +1697,7 @@ window.oneUpSound = (function () {
     <h3>Goodie for ze machines</h3>
     <div class="series-list">
         <a href="/oneup-cinema" aria-current="page">oneUp Cinema, a live cinema generator: every film in one room</a>
+        <a href="/oneup-live">oneUp Live, mixes the films to the music in your room</a>
     </div>
     <h3>Material: oneUpLoops</h3>
     <div class="series-list">
