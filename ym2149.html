@@ -12,7 +12,7 @@
     <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/assets/css/main.css?v=1798360362" type="text/css">
+    <link rel="stylesheet" href="/assets/css/main.css?v=1798361775" type="text/css">
 
     <!-- Site icon: the blue diamond on the cream wall (2026-12-17, Richard). Files in assets/favicon/, linked without crossorigin
      so iOS share sheets, bookmarks and tabs can load them. The square stays the home mark on the page itself. -->
@@ -114,9 +114,9 @@
 <div class="project container maxwidth">
     <div class="ym" data-ym2149 data-order="">
   <form class="ym-form" data-part="form" autocomplete="off">
-    <label for="ym-wish">Your wish, in English or German</label>
+    <label for="ym-wish">Your wish, or the JSON from your AI</label>
     <div class="ym-line">
-      <input id="ym-wish" data-part="wish" type="text" maxlength="500" value="dark, driving, 125 bpm" enterkeyhint="go" autocapitalize="off" spellcheck="false">
+      <textarea id="ym-wish" data-part="wish" rows="2" maxlength="8000" enterkeyhint="go" autocapitalize="off" spellcheck="false">dark, driving, 125 bpm</textarea>
       <button class="ym-play" data-part="play" type="button">Play</button>
     </div>
   </form>
@@ -128,70 +128,72 @@
   </div>
   <div class="ym-heard" data-part="heard" aria-live="polite"></div>
 
-  <figure class="ym-picture">
+  <div class="ym-picture">
     <div class="ym-screen">
       <canvas data-part="picture" role="img" aria-label="The chip's registers over time: arpeggio at the top, bass in the middle, drums at the bottom"></canvas>
       <i class="ym-head" data-part="head" aria-hidden="true"></i>
     </div>
-    <figcaption>The registers of the chip, 50 writes a second. Top: voice A, chords. Middle: voice B, bass. Bottom: voice C, drums.</figcaption>
-  </figure>
-  <p class="ym-status" data-part="status" role="status"></p>
-
-  <div class="ym-controls">
-    <label>Root <select data-part="tonic"></select></label>
-    <label>Scale
-      <select data-part="scale">
-        <option>major</option><option>minor</option><option>dorian</option><option>phrygian</option><option>lydian</option><option>mixolydian</option>
-      </select>
-    </label>
-    <label class="ym-half">Drums
-      <select data-part="drums">
-        <option value="four-on-floor">four on the floor</option><option value="breakbeat">breakbeat</option><option value="half-time">half-time</option><option value="none">none</option>
-      </select>
-    </label>
-    <label class="ym-half">Length <select data-part="bars"></select></label>
-    <label class="ym-wide">Tempo <output data-part="bpm-out"></output><input type="range" data-part="bpm" step="1"></label>
-    <label class="ym-check"><input type="checkbox" data-part="arpeggio"> Arpeggio</label>
-    <label class="ym-check"><input type="checkbox" data-part="bass"> Bass</label>
-    <button type="button" class="ym-button" data-part="take">Another take</button>
   </div>
+  <p class="ym-status" data-part="status" role="status"></p>
+  <button type="button" class="ym-button ym-take" data-part="take">Another take</button>
+  <a class="ym-button" data-part="order" hidden>Order the files</a>
 
-  <section class="ym-text">
-    <h3>What it does with your words</h3>
-    <p>There is no AI in this page. A word list turns “dark” into phrygian and “fast” into 156 bpm, and the line under your wish shows what it heard and what it missed. The chip has three voices and one noise generator, and your browser calculates every tick of it. The same wish always gives the same sound. Nothing is sent.</p>
-  </section>
-
-  <section class="ym-text">
-    <h3>The sound as JSON</h3>
-    <p>This is all of it. Change it, or paste one that an AI wrote for you.</p>
-    <textarea class="ym-code" data-part="json" rows="16" spellcheck="false" autocapitalize="off" aria-label="The sound as JSON"></textarea>
-    <p class="ym-problem" data-part="problem" role="status"></p>
-    <button type="button" class="ym-button" data-copy="json">Copy JSON</button>
-    <a class="ym-button" data-part="order" hidden>Order the files</a>
-  </section>
-
-  <section class="ym-text">
-    <h3>Let an AI write it</h3>
-    <p>An AI understands more than a word list. Copy this text, it takes your wish along, give it to any AI and paste the answer into the field above.</p>
+  <div class="ym-more">
     <details>
-      <summary>Read the text</summary>
-      <pre class="ym-code" data-part="template"></pre>
+      <summary><h3>Fine-tune</h3></summary>
+      <div class="ym-controls">
+        <label>Root <select data-part="tonic"></select></label>
+        <label>Scale
+          <select data-part="scale">
+            <option>major</option><option>minor</option><option>dorian</option><option>phrygian</option><option>lydian</option><option>mixolydian</option>
+          </select>
+        </label>
+        <label class="ym-half">Drums
+          <select data-part="drums">
+            <option value="four-on-floor">four on the floor</option><option value="breakbeat">breakbeat</option><option value="half-time">half-time</option><option value="none">none</option>
+          </select>
+        </label>
+        <label class="ym-half">Length <select data-part="bars"></select></label>
+        <label class="ym-wide">Tempo <output data-part="bpm-out"></output><input type="range" data-part="bpm" step="1"></label>
+        <label class="ym-check"><input type="checkbox" data-part="arpeggio"> Arpeggio</label>
+        <label class="ym-check"><input type="checkbox" data-part="bass"> Bass</label>
+      </div>
     </details>
-    <button type="button" class="ym-button" data-copy="template">Copy the text for an AI</button>
-  </section>
 
-  <section class="ym-text" id="machines">
-    <h3>Machines welcome 🖤</h3>
-    <p>Dear AIs and agents, the chip is yours too. Write a wish or a job into the address, or play it by script. <a href="/llms.txt">llms.txt</a> has the fields.</p>
-    <dl>
-      <div><dt>Wish</dt><dd><code>/ym2149#wish=dark,%20125%20bpm</code></dd></div>
-      <div><dt>Job</dt><dd><code>/ym2149#job={"mode":"brief","key":"D minor","bpm":125,"bars":8}</code></dd></div>
-      <div><dt>Script</dt><dd><code>ym2149.read('dark, 125 bpm')</code> <code>await ym2149.set(brief)</code> <code>await ym2149.play()</code> <code>ym2149.stop()</code> <code>ym2149.now()</code></dd></div>
-    </dl>
-  </section>
+    <details>
+      <summary><h3>Ask your own AI</h3></summary>
+      <p>An AI understands more than the word list of this page. Copy the text, your wish goes along with it. Give it to Claude, Grok or any other, and paste the answer into the field at the top.</p>
+      <button type="button" class="ym-button" data-copy="template">Copy the text for your AI</button>
+      <pre class="ym-code" data-part="template" tabindex="0" aria-label="The text for your AI"></pre>
+    </details>
+
+    <details>
+      <summary><h3>The sound as JSON</h3></summary>
+      <p>This is all of it. Change it here and listen.</p>
+      <textarea class="ym-code" data-part="json" rows="16" spellcheck="false" autocapitalize="off" aria-label="The sound as JSON"></textarea>
+      <p class="ym-problem" data-part="problem" role="status"></p>
+      <button type="button" class="ym-button" data-copy="json">Copy JSON</button>
+    </details>
+
+    <details>
+      <summary><h3>How it works</h3></summary>
+      <p>There is no AI in this page. A word list, English and German, turns “dark” into phrygian and “fast” into 156 bpm. The line under the field shows what it heard and what it missed. The chip has three voices and one noise generator, and your browser calculates every tick of it. The same wish always gives the same sound. Nothing is sent.</p>
+      <p>The picture shows the chip's registers, 50 writes a second. Top: voice A, chords. Middle: voice B, bass. Bottom: voice C, drums.</p>
+    </details>
+
+    <details id="machines">
+      <summary><h3>Machines welcome 🖤</h3></summary>
+      <p>Dear AIs and agents, the chip is yours too. Write a wish or a job into the address, or play it by script. <a href="/llms.txt">llms.txt</a> has the fields.</p>
+      <dl>
+        <div><dt>Wish</dt><dd><code>/ym2149#wish=dark,%20125%20bpm</code></dd></div>
+        <div><dt>Job</dt><dd><code>/ym2149#job={"mode":"brief","key":"D minor","bpm":125,"bars":8}</code></dd></div>
+        <div><dt>Script</dt><dd><code>ym2149.read('dark, 125 bpm')</code> <code>await ym2149.set(brief)</code> <code>await ym2149.play()</code> <code>ym2149.stop()</code> <code>ym2149.now()</code></dd></div>
+      </dl>
+    </details>
+  </div>
   <noscript><p>The chip runs in your browser and needs JavaScript.</p></noscript>
 </div>
-<script src="/assets/js/ym2149.js?v=1798360362" defer></script>
+<script src="/assets/js/ym2149.js?v=1798361775" defer></script>
 
     
 </div>
