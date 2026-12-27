@@ -12,7 +12,7 @@
     <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/assets/css/main.css?v=1798390470" type="text/css">
+    <link rel="stylesheet" href="/assets/css/main.css?v=1798414206" type="text/css">
 
     <!-- Site icon: the blue diamond on the cream wall (2026-12-17, Richard). Files in assets/favicon/, linked without crossorigin
      so iOS share sheets, bookmarks and tabs can load them. The square stays the home mark on the page itself. -->
@@ -35,15 +35,16 @@
 <meta property="og:description" content="Type a wish. The sound chip of the Atari ST plays it.">
 <meta property="og:url" content="https://character.vision/ym2149">
 <meta property="og:site_name" content="character.vision">
-<meta property="og:image" content="https://character.vision/assets/images/og-default.jpg">
+<meta property="og:image" content="https://character.vision/assets/images/og-ym2149.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="YM2149">
+<meta property="og:image:alt" content="A pixel floppy disk labelled YM on the green of the Atari ST desktop">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@rischko">
 <meta name="twitter:title" content="YM2149 · Decosa &amp; Goodlife - Neurocapitalism">
 <meta name="twitter:description" content="Type a wish. The sound chip of the Atari ST plays it.">
-<meta name="twitter:image" content="https://character.vision/assets/images/og-default.jpg">
+<meta name="twitter:image" content="https://character.vision/assets/images/og-ym2149.png">
+<meta name="twitter:image:alt" content="A pixel floppy disk labelled YM on the green of the Atari ST desktop">
 
 
     <script type="application/ld+json">
@@ -129,9 +130,9 @@
   <div class="ym-heard" data-part="heard" aria-live="polite"></div>
 
   <div class="ym-picture">
-    <div class="ym-screen">
+    <div class="ym-screen" data-part="screen">
       <canvas data-part="picture" role="img" aria-label="The chip's registers over time: arpeggio at the top, bass in the middle, drums at the bottom"></canvas>
-      <i class="ym-head" data-part="head" aria-hidden="true"></i>
+      <div class="ym-head" data-part="head" role="slider" tabindex="0" aria-label="Place in the sound" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"></div>
     </div>
   </div>
   <p class="ym-status" data-part="status" role="status"></p>
@@ -198,7 +199,7 @@
   </div>
   <noscript><p>The chip runs in your browser and needs JavaScript.</p></noscript>
 </div>
-<script src="/assets/js/ym2149.js?v=1798390470" defer></script>
+<script src="/assets/js/ym2149.js?v=1798414206" defer></script>
 
     
 </div>
