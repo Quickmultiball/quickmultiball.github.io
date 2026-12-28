@@ -12,7 +12,7 @@
     <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/assets/css/main.css?v=1798471002" type="text/css">
+    <link rel="stylesheet" href="/assets/css/main.css?v=1798475398" type="text/css">
 
     <!-- Site icon: the blue diamond on the cream wall (2026-12-17, Richard). Files in assets/favicon/, linked without crossorigin
      so iOS share sheets, bookmarks and tabs can load them. The square stays the home mark on the page itself. -->
@@ -170,16 +170,23 @@
     </details>
 
     <details>
-      <summary><h3>The sound as JSON</h3></summary>
-      <p>This is all of it. Change it here and listen.</p>
+      <summary><h3>The sound as JSON or link</h3></summary>
+      <p>This is all of it. Change it here and listen. The link opens this page with your sound in it.</p>
       <textarea class="ym-code" data-part="json" rows="16" spellcheck="false" autocapitalize="off" aria-label="The sound as JSON"></textarea>
       <p class="ym-problem" data-part="problem" role="status"></p>
-      <button type="button" class="ym-button" data-copy="json">Copy JSON</button>
+      <div class="ym-buttons">
+        <button type="button" class="ym-button" data-copy="json">Copy JSON</button>
+        <button type="button" class="ym-button" data-copy="link">Copy link</button>
+      </div>
     </details>
     <details id="order">
       <summary><h3>Order the files</h3><span class="ym-state">0.002149 SOL on AgenC</span></summary>
       <p>One ZIP: the registers as a .ym file, a WAV, every frame as text and the hashes of all of it. Our bot renders it. You pay in SOL from a Solana wallet, plus network fees.</p>
-      <p><strong>A surprise loop:</strong> order in the browser. That takes no request, so you get eight bars drawn for your order. After paying, confirm the activation on the same page, or the bot can't start.</p>
+      <p><strong>A surprise loop</strong> takes two steps in the browser:</p>
+      <ol class="ym-steps">
+        <li><strong>Order and pay.</strong> There is no field for a request, so you get eight bars drawn for your order.</li>
+        <li><strong>Stay on that page and confirm the activation.</strong> Without it the bot can't start.</li>
+      </ol>
       <p><strong>The sound you hear:</strong> find “Atari ST YM2149 Synthetic Render” in the AgenC Desktop app and paste the JSON as your request, nothing else.</p>
       <p>The bot works through orders while it is awake. An order stays open for up to 72 hours.</p>
       <p>Your loop is free to use, also commercially; just don't resell the unchanged files. We are happy if you name us: Decosa &amp; Goodlife.</p>
@@ -197,7 +204,7 @@
 
     <details>
       <summary><h3>How it works</h3></summary>
-      <p>There is no AI in this page. A word list, English and German, turns “dark” into phrygian and “fast” into 156 bpm. The line under the field shows what it heard and what it missed. The chip has three voices and one noise generator, and your browser calculates every tick of it. The same wish always gives the same sound. Nothing is sent.</p>
+      <p>There is no AI in this page. A word list, English and German, turns “dark” into phrygian and “fast” into 156 bpm. The line under the field shows what it heard and what it missed. The chip has three voices and one noise generator, and your browser calculates every tick of it. The same wish always gives the same sound. Your wish is not sent anywhere.</p>
       <p>The picture shows the chip's registers, 50 writes a second. Top: voice A, chords. Middle: voice B, bass. Bottom: voice C, drums.</p>
     </details>
 
@@ -213,7 +220,7 @@
   </div>
   <noscript><p>The chip runs in your browser and needs JavaScript.</p></noscript>
 </div>
-<script src="/assets/js/ym2149.js?v=1798471002" defer></script>
+<script src="/assets/js/ym2149.js?v=1798475398" defer></script>
 
     
 </div>
