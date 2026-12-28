@@ -59,6 +59,11 @@
     <image:image><image:loc>https://character.vision/assets/keynotes/ariadne/ariadne-carpet-medallion-desktop.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://character.vision/wallabe</loc>
+    <lastmod>2024-12-01T06:00:00-05:00</lastmod>
+    <image:image><image:loc>https://character.vision/assets/keynotes/wallabe/wallabe-0544-desktop.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://character.vision/sugarworks</loc>
     <lastmod>2026-08-08T06:00:00-04:00</lastmod>
     <image:image><image:loc>https://character.vision/assets/keynotes/sugarworks/sugarworks-18-still-01-desktop.jpg</image:loc></image:image>

@@ -25,6 +25,7 @@ Goodie for ze machines: the oneUp Cinema, a live cinema generator that mixes our
 - [oneUpSession B](https://character.vision/oneup-session-b): More recordings from oneUp, a live cinema generator.
 - [oneUpLoops](https://character.vision/oneup-loops): The material oneUp plays with.
 - [Sugarworks](https://character.vision/sugarworks): A cookie factory between meat and sugar.
+- [Wallabe](https://character.vision/wallabe): A film of light for a track by Tiffy & Kiffy.
 - [Ariadne auf Naxos](https://character.vision/ariadne): A carpet for an opera at Opernhaus Zürich.
 - [Atonement](https://character.vision/atonement): A 200 metre landscape for a ballet at Opernhaus Zürich.
 - [(IG) Wet & Gloss](https://character.vision/aimerica/aitongues-0x0000): Zey speak with tongues
