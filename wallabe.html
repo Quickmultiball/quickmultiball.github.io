@@ -12,7 +12,7 @@
     <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/assets/css/main.css?v=1798481849" type="text/css">
+    <link rel="stylesheet" href="/assets/css/main.css?v=1798482999" type="text/css">
 
     <!-- Site icon: the blue diamond on the cream wall (2026-12-17, Richard). Files in assets/favicon/, linked without crossorigin
      so iOS share sheets, bookmarks and tabs can load them. The square stays the home mark on the page itself. -->
@@ -131,12 +131,13 @@
            src="/assets/keynotes/wallabe/wallabe.mp4">
         <a href="/assets/keynotes/wallabe/wallabe.mp4">Download the film</a>
     </video>
-    <button type="button" aria-label="Play Wallabe with sound, 7:26 min" hidden>Play with sound, 7:26 min</button>
+    <button type="button" class="film-play" aria-label="Play Wallabe with sound, 7:26 min" hidden>Play with sound, 7:26 min</button>
+    <button type="button" class="film-whole" hidden>Whole picture, full screen</button>
 </div>
 <script>
 (function () {
     var frame = document.getElementById('film');
-    var video = frame.querySelector('video'), button = frame.querySelector('button');
+    var video = frame.querySelector('video'), button = frame.querySelector('.film-play'), whole = frame.querySelector('.film-whole');
     video.controls = false; // without scripts the controls stay
     button.hidden = false;
     video.addEventListener('play', function () { button.hidden = true; video.controls = true; });
@@ -146,6 +147,18 @@
         if (started) started.catch(function () {});
     }
     button.addEventListener('click', function () { start(); video.focus({ preventScroll: true }); });
+    // On upright windows the film is cut left and right (_sass/_video.scss); full screen shows all of it
+    whole.hidden = !(video.requestFullscreen || video.webkitEnterFullscreen);
+    whole.addEventListener('click', function () {
+        start();
+        if (video.requestFullscreen) {
+            video.requestFullscreen().then(function () { return screen.orientation.lock('landscape'); }).catch(function () {}); // turning works on Android only
+        } else if (video.readyState > 0) {
+            video.webkitEnterFullscreen(); // iPhone
+        } else {
+            video.addEventListener('loadedmetadata', function () { video.webkitEnterFullscreen(); }, { once: true });
+        }
+    });
     video.addEventListener('click', function () { if (!video.controls) start(); });
 })();
 </script>
@@ -203,7 +216,7 @@ Film: Decosa &amp; Goodlife, made in ComfyUI with AnimateDiff<br />
 <!-- Image Gallery -->
 
 <!-- A nice generic image list. Alt texts: _data/alt_texts.yml, captions and photo credits: _data/captions.yml (slug, image name) -->
-<div class="imagelist ">
+<div class="imagelist tall-stills">
     
     
     <picture>
