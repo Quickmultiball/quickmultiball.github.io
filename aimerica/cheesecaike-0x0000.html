@@ -676,13 +676,13 @@
 <section class="news-box news-box-foot" id="drop" aria-labelledby="news-box-title">
   <h2 id="news-box-title">Get informed for the next drop.</h2>
   <form novalidate>
-    <label for="news-box-contact">Your e-mail</label>
+    <label for="news-box-contact">Your e-mail or mobile number</label>
     <div class="news-box-row">
-      <input id="news-box-contact" name="contact" type="text" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="200" required>
+      <input id="news-box-contact" name="contact" type="text" autocomplete="on" autocapitalize="off" spellcheck="false" maxlength="200" required>
       <button type="submit">Tell me</button>
     </div>
     <input name="website" style="position:absolute;left:-200vw;width:1px;height:1px;opacity:0" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <p class="news-box-fine">With “Tell me” you agree that Decosa &amp; Goodlife writes to you when a drop comes. You confirm once, and every message has a link to stop. <a href="https://shop.character.vision/privacy">Privacy</a></p>
+    <p class="news-box-fine">With “Tell me” you agree that Decosa &amp; Goodlife writes to you by e-mail or text message when a drop comes. You confirm once, and every message has a link to stop. <a href="https://shop.character.vision/privacy">Privacy</a></p>
   </form>
   <p class="news-box-answer" role="status"></p>
 </section>
@@ -690,40 +690,26 @@
 (function () {
   var API = 'https://shop.character.vision/api/news';
   var box = document.getElementById('drop'), form = box.querySelector('form'), field = form.elements.contact;
-  var button = form.querySelector('button'), answer = box.querySelector('.news-box-answer'), numbers = false, asked = false;
+  var button = form.querySelector('button'), answer = box.querySelector('.news-box-answer');
   var SAY = {
-    contact: 'Please check that. An address looks like name@example.com.',
-    contact_sms: 'Please check that. An address looks like name@example.com, a number like +49 170 1234567.',
-    sms_off: 'We cannot send text messages yet. Please use your e-mail for now.',
-    country: 'Text messages only work with mobile numbers from Germany, Austria and Switzerland. Please use your e-mail.',
+    contact: 'Please check that. An address looks like name@example.com, a number like +49 170 1234567.',
+    prefix: 'Please add the country code to your number, like +1, +44 or +49.',
     too_many: 'That was a lot of sign-ups today. Please try again tomorrow.',
     other: 'That did not work. Please try again, or write to nice@character.vision.'
   };
-  // Whether mobile numbers work is asked only when the box comes into view
-  function ask() {
-    if (asked) return;
-    asked = true;
-    fetch(API).then(function (r) { return r.json(); }).then(function (r) {
-      if (!r.sms) return;
-      numbers = true; form.querySelector('label').textContent = 'Your e-mail or mobile number';
-      field.inputMode = 'text'; field.autocomplete = 'on';
-    }).catch(function () {});
-  }
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); ask(); } }, { rootMargin: '300px' });
-    io.observe(box);
-  } else ask();
   form.addEventListener('submit', function (e) {
     e.preventDefault(); button.disabled = true; answer.textContent = '';
     fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contact: field.value, website: form.elements.website.value, lang: /^de\b/i.test(navigator.language) ? 'de' : 'en', source: 'site' }) })
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (r) {
         if (!r.ok) throw new Error(r.d.error);
-        form.hidden = true;
-        answer.textContent = r.d.later ? 'Got it. Many people signed up today, so our message with the link to confirm comes by tomorrow.'
+        // Someone who left a number can add an address right away
+        if (r.d.kept) form.reset(); else form.hidden = true;
+        answer.textContent = r.d.kept ? 'Got it, we saved your number. Before the drop we send you one text message to confirm. We do not reach every country yet, so leave your e-mail too if you want to be sure.'
+          : r.d.later ? 'Got it. Many people signed up today, so our message with the link to confirm comes by tomorrow.'
           : r.d.kind === 'sms' ? 'Almost there. Tap the link in the text message we just sent you.' : 'Almost there. Open the mail we just sent you and confirm.';
       })
-      .catch(function (x) { answer.textContent = SAY[x.message === 'contact' && numbers ? 'contact_sms' : x.message] || SAY.other; field.focus(); })
+      .catch(function (x) { answer.textContent = SAY[x.message] || SAY.other; field.focus(); })
       .then(function () { button.disabled = false; });
   });
 })();
