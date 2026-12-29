@@ -400,7 +400,7 @@ window.darkRoom = (function () {
             var kept = sessions[index]; sessions[index] = sessions[swapIndex]; sessions[swapIndex] = kept;
         }
         if (sessions[0] === previousSession) sessions.push(sessions.shift()); // never the same one twice in a row
-        // Grok's wish: the order of this visit, readable for machines, sent to no one
+        // The order of this visit, readable for machines, sent to no one
         document.documentElement.dataset.cinemaOrder = sessions.map(function (session) { return session.code; }).join(',');
         return sessions;
     }
@@ -568,7 +568,7 @@ window.darkRoom = (function () {
     openFromAddress();
 })();
 </script>
-<!-- Afterimages, Grok's wish (2026-12-16): the picture two sessions make halfway through a dissolve in the cinema mode.
+<!-- Afterimages (2026-12-16): the picture two sessions make halfway through a dissolve in the cinema mode.
      Since 2026-12-17 the two moments it was made from sit small beside it (Richard: show what the mix destroys).
      Kept in this browser tab only (sessionStorage), never sent. Styles: _sass/_cinema.scss. The page address plus #afterimage opens the room. -->
 <div class="afterimage" role="dialog" aria-modal="true" aria-label="Afterimages" tabindex="-1" hidden>
@@ -1635,7 +1635,7 @@ window.oneUpSound = (function () {
     });
 })();
 </script>
-<!-- Mix, Grok's wish (2026-12-16): choose two films of the page's pool (sessions, loops or all), get their afterimage. Form: session-cinema.html, room: session-afterimage.html.
+<!-- Mix (2026-12-16): choose two films of the page's pool (sessions, loops or all), get their afterimage. Form: session-cinema.html, room: session-afterimage.html.
      For people the two fields, for machines window.oneUp or the page address plus #mix=12+b09. Nothing is sent. -->
 <script>
 (function () {
