@@ -42,6 +42,17 @@ code { font: 0.9em ui-monospace, Menlo, monospace; overflow-wrap: anywhere; }
 #levels i { width: 12px; height: 100%; background: linear-gradient(#ece8e0, #ece8e0) bottom / 100% var(--level, 0%) no-repeat #333; }
 #levels i:last-child { background-image: linear-gradient(#00ff66, #00ff66); }
 body.running.dark { cursor: none; }
+#desk:not(.advanced) .more:not(.tapped) { display: none; }
+#desk output { font-variant-numeric: tabular-nums; }
+#tempo { position: fixed; z-index: 1; top: calc(0.75rem + env(safe-area-inset-top)); right: calc(0.75rem + env(safe-area-inset-right)); display: flex; align-items: center; gap: 6px; padding: 0 0.75rem; border: 0; background: rgba(0, 0, 0, 0.72); font-size: 14px; font-variant-numeric: tabular-nums; transition: opacity 0.4s; }
+#tempo[hidden] { display: none; }
+#tempo.asleep { opacity: 0; pointer-events: none; }
+#tempo i { width: 12px; height: 12px; background: #444; }
+#tempo i:first-of-type { height: 20px; }
+#tempo i.on { background: #ece8e0; }
+#tempo i.on:first-of-type { background: #00ff66; }
+#tempo.free i.on { opacity: 0.45; }
+#bpm { min-width: 4.6em; text-align: right; }
 </style>
 </head>
 <body>
@@ -61,8 +72,8 @@ body.running.dark { cursor: none; }
     <details>
         <summary>Machines welcome 🖤</summary>
         <p>No ears needed. An AI can play this too, without a microphone, and nothing is sent.</p>
-        <p>By address: <code>#film=12&amp;shader=natoecho+natotear&amp;blend=Matte&amp;intensity=0.8</code> starts at once. <code>#auto&amp;every=30s</code> flips the shaders by itself: after beats (<code>1 4 16 32 64</code>), time (<code>15s 30s 60s</code>), <code>drop</code> or <code>random</code>. <code>flash=white&amp;flashOn=hat</code> adds a flash, white or black, on <code>beat</code>, <code>bar</code> or <code>hat</code>. <code>films=Flesh</code> stays in one set (<code>oneUp.sets</code>); films that flash only join with <code>flashing</code>.</p>
-        <p>By script: <code>oneUp.start()</code>, <code>oneUp.feed({ lo: 0.8, mid: 0.4, hi: 0.2, beat: 1, hat: 1 })</code> with sound levels of your own from 0 to 1, <code>oneUp.set({ film: 'fl03', shader1: 'natomosh' })</code>, <code>oneUp.now()</code>. All names: <code>oneUp.films</code>, <code>oneUp.shaders</code>, <code>oneUp.blends</code>.</p>
+        <p>By address: <code>#film=12&amp;shader=natoecho+natotear&amp;blend=Matte&amp;intensity=0.8</code> starts at once. <code>#auto&amp;every=30s</code> flips the shaders by itself: after beats (<code>1 4 16 32 64</code>), time (<code>15s 30s 60s</code>), <code>drop</code> or <code>random</code>. <code>flash=white&amp;flashOn=hat</code> adds a flash, white or black, on <code>beat</code>, <code>bar</code> or <code>hat</code>. <code>films=Flesh</code> stays in one set (<code>oneUp.sets</code>); films that flash only join with <code>flashing</code>. <code>mode=advanced</code> opens every control, <code>clock=bpm</code> or <code>clock=bass</code> decides what flips, cuts and effects follow, <code>filterBass=100-250</code> and <code>filterHi=5000-7000</code> set in hertz what the beat and the hi-hat listen to, <code>reaction=0.6</code> how hard the picture moves.</p>
+        <p>By script: <code>oneUp.start()</code>, <code>oneUp.feed({ lo: 0.8, mid: 0.4, hi: 0.2, beat: 1, hat: 1 })</code> with sound levels of your own from 0 to 1, <code>oneUp.set({ film: 'fl03', shader1: 'natomosh' })</code>, <code>oneUp.now()</code>, which also tells the <code>bpm</code> and the <code>tick</code> of the bar, 1 to 4. All names: <code>oneUp.films</code>, <code>oneUp.shaders</code>, <code>oneUp.blends</code>.</p>
     </details>
     <nav aria-label="More from Decosa &amp; Goodlife">
         <a href="https://character.vision/oneup-cinema">oneUp Cinema</a>
@@ -73,24 +84,37 @@ body.running.dark { cursor: none; }
 
 <p id="sign" aria-hidden="true"></p>
 
+<button id="tempo" class="asleep" aria-label="Tempo. Press on the one to set the bar, press four beats to set the tempo" title="Press on the one. Press four beats to set the tempo" hidden><i></i><i></i><i></i><i></i><span id="bpm">– BPM</span></button>
+
 <section id="desk" aria-label="Controls" hidden>
     <div id="levels" role="img" aria-label="Bass, middle, treble, beat"><i></i><i></i><i></i><i></i></div>
-    <button id="autoShader" aria-pressed="true">Auto shader flip</button>
+    <button id="autoShader" class="more" aria-pressed="true">Auto shader flip</button>
     <label>Flip <select id="every"></select></label>
-    <label>Shader 1 <select id="slot1"></select></label>
-    <label>Shader 2 <select id="slot2"></select></label>
     <label>Intensity <input id="intensity" type="range" min="0" max="1" step="0.01" value="0.7"></label>
-    <label>Mix <select id="blend"></select></label>
+    <label>Reaction <input id="reaction" type="range" min="0" max="1" step="0.01" value="0.6"></label>
     <label>Flash <select id="flash"><option value="">off</option><option>white</option><option>black</option></select></label>
-    <label>Flash on <select id="flashOn"><option value="beat">beat</option><option value="bar">bar</option><option value="hat">hi-hat</option></select></label>
-    <label>Flash strength <input id="flashLevel" type="range" min="0" max="1" step="0.01" value="0.6"></label>
-    <label>Films <select id="set"></select></label>
-    <label>Film <select id="film"></select></label>
-    <button id="flashing" aria-pressed="false">Flashing films</button>
+    <label class="more">Flash on <select id="flashOn"><option value="beat">beat</option><option value="bar">bar</option><option value="hat">hi-hat</option></select></label>
+    <label class="more">Flash strength <input id="flashLevel" type="range" min="0" max="1" step="0.01" value="0.6"></label>
+    <label class="more" id="clockLabel">Clock <select id="clock"><option value="bpm">BPM</option><option value="tap">BPM, tapped</option><option value="bass">bass</option></select></label>
+    <label class="more"><span>Filter Bass from <output id="bassFromText"></output></span> <input id="bassFrom" type="range" min="20" max="150" step="10" value="100"></label>
+    <label class="more"><span>Filter Bass to <output id="bassToText"></output></span> <input id="bassTo" type="range" min="200" max="400" step="10" value="250"></label>
+    <label class="more"><span>Filter Hi from <output id="hiFromText"></output></span> <input id="hiFrom" type="range" min="2000" max="6000" step="100" value="5000"></label>
+    <label class="more"><span>Filter Hi to <output id="hiToText"></output></span> <input id="hiTo" type="range" min="6500" max="14000" step="100" value="7000"></label>
+    <label class="more">Shader 1 <select id="slot1"></select></label>
+    <label class="more">Shader 2 <select id="slot2"></select></label>
+    <label class="more">Mix <select id="blend"></select></label>
+    <label class="more">Films <select id="set"></select></label>
+    <label class="more">Film <select id="film"></select></label>
+    <label class="more">New film <select id="filmEvery"><option value="4">every bar</option><option value="8" selected>2 bars</option><option value="16">4 bars</option><option value="32">8 bars</option></select></label>
+    <label class="more">Change <select id="change"><option value="cut">hard cut</option><option value="fade">fade</option></select></label>
+    <button id="flashing" class="more" aria-pressed="false">Flashing films</button>
+    <button id="autoFilm" class="more" aria-pressed="true">Auto film</button>
+    <button id="ticksStay" class="more" aria-pressed="false">Keep ticks on screen</button>
+    <label id="inputLabel" class="more" hidden>Sound from <select id="input"></select></label>
+    <button id="nextShader">Next shader</button>
     <button id="next">Next film</button>
-    <button id="autoFilm" aria-pressed="true">Auto film</button>
-    <label id="inputLabel" hidden>Sound from <select id="input"></select></label>
     <button id="full">Full screen</button>
+    <button id="mode">Advanced</button>
     <button id="leave">Leave</button>
 </section>
 
@@ -109,7 +133,8 @@ function hit(now, strength = 1) {
     sound.lastBeat = now;
     sound.beat = Math.max(sound.beat, strength);
     sound.beats += 1;
-    onBeat();
+    learnTempo(now);
+    if (!onClock()) onBeat(sound.beats);
 }
 
 function hat(now, strength = 1) {
@@ -119,9 +144,82 @@ function hat(now, strength = 1) {
     flash('hat', strength);
 }
 
+/* The tempo: which steady grid, 70 to 180 beats a minute, fits the beats of the last twelve seconds best?
+   Then the clock ticks on by itself, and every heard beat pulls it back into place. */
+const tempo = { heard: [], bpm: 0, next: 0, count: 0, ticks: 0, taps: [] };
+function learnTempo(now) {
+    if ($('clock').value === 'tap') return; // the hand knows better
+    tempo.heard = tempo.heard.filter(one => now - one < 12).concat(now);
+    if (tempo.heard.length < 6) return;
+    const found = [];
+    for (let bpm = 70; bpm <= 180; bpm += 0.5) {
+        let x = 0, y = 0;
+        tempo.heard.forEach(one => { const turn = (one - now) * bpm / 60 * 2 * Math.PI; x += Math.cos(turn); y += Math.sin(turn); });
+        found.push({ bpm, fit: Math.hypot(x, y) / tempo.heard.length, turn: Math.atan2(y, x) / (2 * Math.PI) });
+    }
+    const best = Math.max(...found.map(one => one.fit));
+    if (best < 0.75) return; // no steady beat, better none than a wrong one
+    // the double tempo fits just as well, so the slowest good one counts, at its own peak
+    const from = found.findIndex(one => one.fit > best * 0.93);
+    let at = from;
+    while (found[at + 1] && found[at + 1].fit > found[at].fit) at += 1;
+    const one = found[at], length = 60 / one.bpm, last = now + one.turn * length; // the grid line closest to now
+    if (!tempo.bpm || Math.abs(one.bpm - tempo.bpm) > 4) {
+        tempo.bpm = one.bpm;
+        tempo.next = last > now ? last : last + length;
+        return;
+    }
+    tempo.bpm += (one.bpm - tempo.bpm) * 0.3;
+    let off = (last - tempo.next) / length;
+    off -= Math.round(off);
+    tempo.next += off * length * 0.4;
+}
+function watchTempo(now) {
+    if (!tempo.bpm) return;
+    const length = 60 / tempo.bpm;
+    if (now - sound.lastBeat > 20) return forgetTempo();
+    if (now < tempo.next) return;
+    tempo.next += length * Math.max(1, Math.ceil((now - tempo.next) / length));
+    tempo.count = tempo.count % 4 + 1;
+    tempo.ticks += 1;
+    if (!onClock()) return;
+    sound.beat = 1;
+    onBeat(tempo.count);
+}
+function forgetTempo() { tempo.heard = []; tempo.taps = []; tempo.bpm = tempo.count = 0; if ($('clock').value === 'tap') setClock('bpm'); }
+function setClock(value) { $('clock').value = value; $('clockLabel').classList.toggle('tapped', value === 'tap'); }
+const heardLately = () => clock - sound.lastBeat < 8 * 60 / (tempo.bpm || 120); // in a break the ticks go on, the picture rests
+const onClock = () => $('clock').value !== 'bass' && tempo.bpm > 0 && heardLately();
+// One press: the closest tick is the first of the bar. Four presses on the beat: that is the tempo, for music with broken beats.
+function press(event) {
+    const now = event.timeStamp / 1000, taps = tempo.taps;
+    if (taps.length && now - taps[taps.length - 1] > 1.2) taps.length = 0;
+    taps.push(now);
+    if (taps.length < 4) {
+        if (taps.length === 1 && tempo.bpm) tempo.count = (tempo.next - clock) * tempo.bpm / 60 < 0.5 ? 0 : 1;
+        return;
+    }
+    tempo.bpm = clamp(60 * (taps.length - 1) / (now - taps[0]), 50, 200);
+    tempo.next = clock + 60 / tempo.bpm;
+    tempo.count = (taps.length - 1) % 4 + 1;
+    setClock('tap');
+}
+
 // A microphone hears quiet and loud rooms, so every band is measured against its own last seconds
 function band(from, to) { return { from, to, top: 0.02, bottom: 0, value: 0 }; }
-const ear = { context: null, node: null, analyser: null, stream: null, spectrum: null, before: null, flux: [], hatFlux: [], bass: 0, bassTop: 0.004, bands: { lo: band(35, 150), mid: band(300, 2200), hi: band(4000, 12000) } };
+const ear = { context: null, node: null, analyser: null, stream: null, spectrum: null, before: null, flux: [], hatFlux: [], bass: 0, bassTop: 0.004, bands: { lo: band(100, 250), mid: band(300, 2200), hi: band(5000, 7000) } };
+
+// The two filters: beats, cuts and drops only listen to the bass band, the hi-hat only to the hi band
+function setFilter(name, from, to) {
+    const one = ear.bands[name], id = name === 'lo' ? 'bass' : 'hi';
+    [['From', from], ['To', to]].forEach(([end, value]) => {
+        const slider = $(id + end);
+        if (Number(value) > 0) slider.value = value;
+        $(id + end + 'Text').textContent = slider.value + ' Hz';
+    });
+    Object.assign(one, band(Number($(id + 'From').value), Number($(id + 'To').value)));
+    if (name === 'lo') { ear.flux = []; ear.bass = 0; ear.bassTop = 0.004; } else ear.hatFlux = [];
+}
 
 async function openEar(deviceId) {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('This browser gives no microphone to this page. It needs https, localhost, or Chrome for a file.');
@@ -156,12 +254,12 @@ function closeEar() {
 function hear(now, seconds) {
     const { analyser, spectrum, before, bands } = ear, width = ear.context.sampleRate / analyser.fftSize;
     analyser.getFloatFrequencyData(spectrum);
+    const inside = (one, hertz) => hertz >= one.from - width / 2 && hertz <= one.to + width / 2;
     let rise = 0, hiss = 0;
     for (let bin = 1; bin < spectrum.length; bin++) {
         const loudness = spectrum[bin] > -110 ? Math.pow(10, spectrum[bin] / 20) : 0;
-        if (bin * width < 180) rise += Math.max(0, loudness - before[bin]);
-        else if (bin * width < 5000) rise += Math.max(0, loudness - before[bin]) * 0.25;
-        else if (bin * width > 6000 && bin * width < 14000) hiss += Math.max(0, loudness - before[bin]);
+        if (inside(bands.lo, bin * width)) rise += Math.max(0, loudness - before[bin]);
+        if (inside(bands.hi, bin * width)) hiss += Math.max(0, loudness - before[bin]);
         before[bin] = loudness;
     }
     for (const name in bands) {
@@ -176,8 +274,8 @@ function hear(now, seconds) {
         one.value += (value - one.value) * clamp(seconds * (value > one.value ? 40 : 9)); // quick up, slow down
         sound[name] = one.value;
     }
-    if (stands(ear.flux, rise, 0.004)) hit(now);
-    if (stands(ear.hatFlux, hiss, 0.003)) hat(now, clamp(0.4 + sound.hi * 0.6));
+    if (stands(ear.flux, rise, 0.002)) hit(now);
+    if (stands(ear.hatFlux, hiss, 0.003 * (bands.hi.to - bands.hi.from) / 8000)) hat(now, clamp(0.4 + sound.hi * 0.6));
 }
 
 // does this rise stand out from the last second and a half?
@@ -210,7 +308,8 @@ function readScore(now, seconds) {
 const canvas = $('screen');
 const gl = canvas.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'high-performance' });
 const VERTEX = 'attribute vec2 corner; varying vec2 texcoord; void main(){ texcoord = corner*0.5 + 0.5; gl_Position = vec4(corner, 0.0, 1.0); }';
-const COPY = 'precision mediump float; varying vec2 texcoord; uniform sampler2D tex0; uniform float flash, tone; uniform vec2 stripe; void main(){ float inside = step(stripe.x, texcoord.y)*step(texcoord.y, stripe.y); gl_FragColor = vec4(mix(texture2D(tex0, texcoord).rgb, vec3(tone), flash*inside), 1.0); }';
+// the last pass: the beat pushes the picture towards you, the hi band pulls its colours apart, then the flash
+const COPY = 'precision mediump float; varying vec2 texcoord; uniform sampler2D tex0; uniform float flash, tone, zoom, split; uniform vec2 stripe; void main(){ vec2 at = (texcoord - 0.5)*(1.0 - zoom) + 0.5; vec2 aside = vec2(split, 0.0); vec3 seen = vec3(texture2D(tex0, at + aside).r, texture2D(tex0, at).g, texture2D(tex0, at - aside).b); float inside = step(stripe.x, texcoord.y)*step(texcoord.y, stripe.y); gl_FragColor = vec4(mix(seen, vec3(tone), flash*inside), 1.0); }';
 
 /* The third layer: white or black, over everything. The whole picture never flashes more than three times a second,
    more than that can trigger seizures. The hi-hat is faster, so it only gets a narrow stripe. */
@@ -338,14 +437,15 @@ function load(deck, clip) {
     deck.video.play().catch(() => {});
 }
 
-let fading = false;
-function nextFilm(code) {
+let fading = false, cutting = false;
+function nextFilm(code, cut = false) {
     if (fading) return;
     const back = decks[1 - front];
     const wanted = code && CLIPS.find(clip => clip.code === code);
     if (wanted && wanted === decks[front].clip) return;
     if (wanted && wanted !== back.clip) { load(back, wanted); }
     lastFilm = clock;
+    cutting = cut;
     fading = true; // the picture moves over to the back deck, then the old one gets a new film
 }
 
@@ -401,13 +501,21 @@ function showSign() {
     $('sign').animate([{ opacity: 1 }, { opacity: 1, offset: 0.6 }, { opacity: 0 }], 1500);
 }
 
-function onBeat() {
+// one beat, from the clock or from the bass itself; count tells where in the bar
+function onBeat(count) {
     flash('beat', 1);
-    if (sound.beats % 4 === 1) flash('bar', 1);
+    if (count % 4 === 1) flash('bar', 1);
     sinceFlip += 1;
     sinceFilm += 1;
-    if (autoFilm && sinceFilm >= 8) { sinceFilm = 0; nextFilm(); }
-    if (autoShader && sinceFlip >= flipRule().beats) flip();
+    const due = (since, every) => since >= every && (every < 4 || !onClock() || count % 4 === 1 || since >= every + 4); // whole bars change on the one
+    if (autoFilm && due(sinceFilm, Number($('filmEvery').value))) cutFilm();
+    if (autoShader && due(sinceFlip, flipRule().beats)) flip();
+}
+function cutFilm() {
+    const cut = $('change').value === 'cut';
+    if (cut && !decks[1 - front].fresh) return; // still loading: the next beat tries again
+    sinceFilm = 0;
+    nextFilm(undefined, cut);
 }
 
 // A drop: the bass was gone for a while and comes back
@@ -418,7 +526,8 @@ function watchBass(seconds) {
         sound.drops += 1;
         const rule = flipRule();
         if (autoShader && !rule.seconds && !rule.random) flip();
-        if (autoFilm) { sinceFilm = 0; nextFilm(); }
+        if (autoFilm) cutFilm();
+        tempo.count = tempo.count && (tempo.next - clock) * tempo.bpm / 60 < 0.5 ? 0 : 1; // a drop lands on the one
     }
     withoutBass = 0;
 }
@@ -446,13 +555,14 @@ function fit(video) {
 function frame(time) {
     if (!running) return;
     requestAnimationFrame(frame);
-    const seconds = Math.min(0.1, (time - before) / 1000 || 0);
+    const passed = Math.min(1, (time - before) / 1000 || 0), seconds = Math.min(0.1, passed); // the clock stays true on a slow machine
     before = time;
-    clock += seconds;
+    clock += passed;
     resize();
     sound.beat *= Math.exp(-seconds * 6);
     if (sound.source === 'microphone') hear(clock, seconds); else if (sound.source === 'score') readScore(clock, seconds);
     watchBass(seconds);
+    watchTempo(clock);
     watchClock();
 
     decks.forEach(deck => {
@@ -465,13 +575,13 @@ function frame(time) {
     });
     if (fading && decks[1 - front].fresh) {
         const goal = 1 - front;
-        position = clamp(position + (goal ? 1 : -1) * seconds / 1.2);
+        position = clamp(position + (goal ? 1 : -1) * (cutting ? 1 : seconds / 1.2));
         if (position === goal) afterFade();
     }
     calm = clamp(calm + (decks[1 - front].fresh ? seconds : -1));
 
     // the resting deck breaks through with the beat and the middle of the sound
-    const push = calm * (sound.beat * 0.55 + sound.mid * 0.25) * intensity();
+    const push = calm * (sound.beat * 0.7 + sound.mid * 0.25) * intensity();
     const xfade = clamp(position + (position < 0.5 ? push : -push));
     // blends lie over the first deck, so the film that is in front goes there
     const [below, above, amount] = front === 0 ? [decks[0], decks[1], xfade] : [decks[1], decks[0], 1 - xfade];
@@ -485,20 +595,47 @@ function frame(time) {
         slot.phase += seconds * (SPEED[shader.name] || (() => 1))();
         const rolls = shader.name.startsWith('natoroll'); // a roll only closes at its full amount
         const values = { ...shader.params, u_t: clock, u_ph: slot.phase, audlo: sound.lo, audhi: sound.hi, u_beat: sound.beat,
-            amount: intensity() === 0 ? 0 : shader.full * (rolls ? 1 : intensity() * clamp(0.2 + sound.lo * 0.5 + sound.beat * 0.6)) };
+            amount: intensity() === 0 ? 0 : shader.full * (rolls ? 1 : intensity() * clamp(0.12 + sound.lo * 0.5 + sound.beat * 0.8)) };
         draw(shader.name, shader.code, [picture.texture, slot.before.texture], values, slot.now);
         [slot.now, slot.before] = [slot.before, slot.now];
         picture = slot.before;
     });
-    draw('copy', COPY, [picture.texture], { flash: light.level, tone: $('flash').value === 'black' ? 0 : 1, stripe: light.stripe }, null);
+    draw('copy', COPY, [picture.texture], { flash: light.level, tone: $('flash').value === 'black' ? 0 : 1, stripe: light.stripe, zoom: sound.beat * reaction() * 0.16, split: sound.hi * reaction() * 0.014 }, null);
     light.level *= Math.exp(-seconds * 12);
     showLevels();
 }
 
 /* ---------- desk ---------- */
 const intensity = () => Number($('intensity').value);
+const reaction = () => Number($('reaction').value);
 const bars = $('levels').children;
-function showLevels() { ['lo', 'mid', 'hi', 'beat'].forEach((name, index) => bars[index].style.setProperty('--level', Math.round(clamp(sound[name]) * 100) + '%')); }
+function showLevels() { ['lo', 'mid', 'hi', 'beat'].forEach((name, index) => bars[index].style.setProperty('--level', Math.round(clamp(sound[name]) * 100) + '%'));
+    const ticks = $('tempo').querySelectorAll('i');
+    ticks.forEach((tick, index) => tick.classList.toggle('on', tempo.bpm > 0 && index === tempo.count - 1));
+    $('tempo').classList.toggle('free', !heardLately());
+    const text = (tempo.bpm ? Math.round(tempo.bpm) : '–') + ' BPM';
+    if ($('bpm').textContent !== text) $('bpm').textContent = text;
+}
+
+/* Easy: a few controls, the rest runs by itself. Advanced: everything. The browser remembers which. */
+let advanced = false, ticksStay = false;
+function setMode(on, remember = true) {
+    advanced = on;
+    $('desk').classList.toggle('advanced', on);
+    $('mode').textContent = on ? 'Easy' : 'Advanced';
+    if (remember) try { localStorage.setItem('oneup-live-mode', on ? 'advanced' : 'easy'); } catch (error) { /* private window */ }
+}
+function setTicksStay(on) { ticksStay = on; $('ticksStay').setAttribute('aria-pressed', String(on)); }
+try { setMode(localStorage.getItem('oneup-live-mode') === 'advanced', false); } catch (error) { setMode(false, false); }
+$('mode').onclick = () => { setMode(!advanced); if (!advanced) { setAuto(true); autoBlend = true; $('blend').value = 'auto'; } };
+$('ticksStay').onclick = () => setTicksStay(!ticksStay);
+$('tempo').onclick = press;
+$('clock').onchange = event => { const value = event.target.value; if (value === 'bpm') { tempo.heard = []; tempo.bpm = tempo.count = 0; } setClock(value); };
+$('nextShader').onclick = () => flip();
+['lo', 'hi'].forEach(name => {
+    setFilter(name);
+    [name === 'lo' ? 'bass' : 'hi'].forEach(id => { $(id + 'From').oninput = $(id + 'To').oninput = () => setFilter(name); });
+});
 
 $('slot1').append(new Option('none', ''), ...SHADERS.map(one => new Option(one.label, one.name)));
 $('slot2').append(new Option('none', ''), ...SHADERS.map(one => new Option(one.label, one.name)));
@@ -517,11 +654,13 @@ let sleepTimer;
 function wake() {
     if (!running) return;
     $('desk').classList.remove('asleep');
+    $('tempo').classList.remove('asleep');
     document.body.classList.remove('dark');
     clearTimeout(sleepTimer);
     sleepTimer = setTimeout(() => {
         if ($('desk').matches(':focus-within') && document.activeElement.tagName === 'SELECT') return wake();
         $('desk').classList.add('asleep');
+        $('tempo').classList.toggle('asleep', !ticksStay);
         document.body.classList.add('dark');
     }, 4000);
 }
@@ -569,13 +708,15 @@ $('slot2').onchange = event => { setAutoShader(false); setSlot(1, event.target.v
 $('blend').onchange = event => { autoBlend = event.target.value === 'auto'; if (!autoBlend) setBlend(event.target.value); };
 $('input').onchange = event => openEar(event.target.value).catch(showInputs);
 addEventListener('keydown', event => {
-    if (!running || event.metaKey || event.ctrlKey || event.altKey || /SELECT|INPUT|BUTTON/.test(document.activeElement.tagName)) return;
+    if (!running || event.metaKey || event.ctrlKey || event.altKey || /SELECT|INPUT|BUTTON/.test(document.activeElement.tagName) && !(event.key.length === 1 && event.key !== ' ' && document.activeElement.tagName === 'BUTTON')) return;
     const step = way => { setAutoShader(false); const at = SHADERS.indexOf(slots[0].shader); setSlot(0, SHADERS[(at + way + SHADERS.length) % SHADERS.length].name); showSign(); };
     if (event.key === ' ') nextFilm();
     else if (event.key === 'ArrowRight') step(1);
     else if (event.key === 'ArrowLeft') step(-1);
     else if (event.key === 'a') $('autoShader').click();
     else if (event.key === 's') flip();
+    else if (event.key === 't') press(event);
+    else if (event.key === 'm') $('mode').click();
     else if (event.key === 'f') goFull();
     else if (event.key === 'Escape') leave();
 });
@@ -595,7 +736,7 @@ function begin() {
     $('film').value = decks[0].clip.code;
     flip();
     $('door').hidden = true;
-    $('desk').hidden = false;
+    $('desk').hidden = $('tempo').hidden = false;
     $('desk').querySelector('button').blur();
     if (navigator.wakeLock) navigator.wakeLock.request('screen').catch(() => {});
     wake();
@@ -613,7 +754,8 @@ function leave() { // the microphone goes off, the start page comes back with th
     document.body.classList.remove('dark');
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     if (location.hash) history.replaceState(null, '', location.pathname + location.search);
-    $('desk').hidden = true;
+    $('desk').hidden = $('tempo').hidden = true;
+    forgetTempo();
     $('door').hidden = false;
     $('message').textContent = '';
     $('listen').focus({ preventScroll: true });
@@ -639,6 +781,7 @@ window.oneUpLive = Object.freeze({
     shaders: SHADERS.map(({ name, label }) => ({ name, label })),
     blends: BLENDS.map(one => one[0]),
     flips: Object.keys(FLIPS),
+    modes: ['easy', 'advanced'],
     start: () => start('score'),
     leave,
     feed: values => {
@@ -648,7 +791,12 @@ window.oneUpLive = Object.freeze({
         if (values.beat) hit(clock, clamp(Number(values.beat)));
         begin();
     },
-    set: ({ shader1, shader2, blend: wanted, film, intensity: level, auto, every, films, flashing, flash: colour, flashOn, flashLevel }) => {
+    set: ({ shader1, shader2, blend: wanted, film, intensity: level, auto, every, films, flashing, flash: colour, flashOn, flashLevel, mode, reaction: push, clock: beatFrom, filterBass, filterHi, filmEvery, change }) => {
+        if (mode !== undefined) setMode(mode === 'advanced', false);
+        if (push !== undefined) $('reaction').value = push;
+        [['clock', beatFrom], ['filmEvery', filmEvery], ['change', change]].forEach(([id, value]) => { if ([...$(id).options].some(one => one.value === String(value))) $(id).value = value; });
+        if (beatFrom !== undefined) setClock($('clock').value);
+        [['lo', filterBass], ['hi', filterHi]].forEach(([name, value]) => { if (value !== undefined) setFilter(name, ...(Array.isArray(value) ? value : String(value).split('-'))); });
         if ([shader1, shader2, wanted, film].some(one => one !== undefined)) setAuto(false);
         if (shader1 !== undefined) setSlot(0, shader1);
         if (shader2 !== undefined) setSlot(1, shader2);
@@ -665,18 +813,21 @@ window.oneUpLive = Object.freeze({
     },
     now: () => ({ running, source: sound.source, film: decks[front].clip && decks[front].clip.code, behind: decks[1 - front].clip && decks[1 - front].clip.code,
         shaders: slots ? slots.map(slot => slot.shader && slot.shader.name) : [], blend: blend[0], auto: autoShader, autoFilm, every: $('every').value, drops: sound.drops, flash: $('flash').value || 'off', flashOn: $('flashOn').value, hats: sound.hats,
-        lo: sound.lo, mid: sound.mid, hi: sound.hi, beat: sound.beat, beats: sound.beats })
+        lo: sound.lo, mid: sound.mid, hi: sound.hi, beat: sound.beat, beats: sound.beats,
+        mode: advanced ? 'advanced' : 'easy', bpm: Math.round(tempo.bpm * 10) / 10, tick: tempo.count, ticks: tempo.ticks, clock: $('clock').value, reaction: reaction(), change: $('change').value, filmEvery: Number($('filmEvery').value),
+        filterBass: [ear.bands.lo.from, ear.bands.lo.to], filterHi: [ear.bands.hi.from, ear.bands.hi.to] })
 });
 window.oneUp = window.oneUpLive; // the name machines know from the other oneUp pages
 
 function openFromAddress() {
     if (!location.hash) return;
     const wish = new URLSearchParams(location.hash.slice(1)), given = key => wish.get(key) || undefined;
-    if (!['auto', 'films', 'every', 'flash', 'film', 'shader', 'blend', 'intensity'].some(key => wish.has(key))) return;
+    if (!['auto', 'films', 'every', 'flash', 'film', 'shader', 'blend', 'intensity', 'mode', 'reaction', 'clock', 'filterBass', 'filterHi', 'filmEvery', 'change'].some(key => wish.has(key))) return;
     const shaders = wish.has('shader') ? wish.get('shader').split(/[ +,]+/) : [];
     if (!running) start('score').then(set, error => { $('message').textContent = error.message; }); else set();
     function set() {
-        window.oneUpLive.set({ film: given('film'), films: given('films'), flashing: wish.has('flashing') || undefined, blend: given('blend'), intensity: given('intensity'), shader1: shaders[0], shader2: shaders.length ? shaders[1] || '' : undefined, every: given('every'), flash: given('flash'), flashOn: given('flashOn') });
+        window.oneUpLive.set({ film: given('film'), films: given('films'), flashing: wish.has('flashing') || undefined, blend: given('blend'), intensity: given('intensity'), shader1: shaders[0], shader2: shaders.length ? shaders[1] || '' : undefined, every: given('every'), flash: given('flash'), flashOn: given('flashOn'),
+            mode: given('mode'), reaction: given('reaction'), clock: given('clock'), filterBass: given('filterBass'), filterHi: given('filterHi'), filmEvery: given('filmEvery'), change: given('change') });
         if (wish.has('auto')) setAuto(true);
     }
 }
