@@ -37,13 +37,18 @@ code { font: 0.9em ui-monospace, Menlo, monospace; overflow-wrap: anywhere; }
 #desk label { display: grid; gap: 0.2rem; }
 #desk select { max-width: 11rem; font-size: 16px; }
 #desk input[type="range"] { width: 9rem; height: 44px; accent-color: #00ff66; }
-#sign { position: fixed; top: calc(0.75rem + env(safe-area-inset-top)); left: calc(0.9rem + env(safe-area-inset-left)); margin: 0; opacity: 0; pointer-events: none; text-shadow: 0 0 6px #000; }
+#sign { position: fixed; top: calc(0.75rem + env(safe-area-inset-top)); left: calc(5.8vw + max(44px, 4.18vw) + 0.9rem + env(safe-area-inset-left)); margin: 0; opacity: 0; pointer-events: none; text-shadow: 0 0 6px #000; }
 #levels { display: flex; align-items: end; gap: 4px; height: 44px; }
 #levels i { width: 12px; height: 100%; background: linear-gradient(#ece8e0, #ece8e0) bottom / 100% var(--level, 0%) no-repeat #333; }
 #levels i:last-child { background-image: linear-gradient(#00ff66, #00ff66); }
 body.running.dark { cursor: none; }
 #desk:not(.advanced) .more:not(.tapped) { display: none; }
 #desk output { font-variant-numeric: tabular-nums; }
+/* the square of the site: home. Same place, same live complementary colour */
+#home { --size: max(44px, 4.18vw); position: fixed; z-index: 1; top: calc(0.75rem + env(safe-area-inset-top)); left: calc(5.8vw + env(safe-area-inset-left)); width: var(--size); height: var(--size); background: var(--chroma, #00f0ff); transition: opacity 0.4s, background-color 0.35s linear; }
+#home[hidden] { display: none; }
+#home.asleep { opacity: 0; pointer-events: none; }
+#home:hover, #home:focus-visible { background: #00ff66; outline: none; }
 #corner { position: fixed; z-index: 1; top: calc(0.75rem + env(safe-area-inset-top)); right: calc(0.75rem + env(safe-area-inset-right)); display: flex; gap: 0.5rem; }
 #corner[hidden] { display: none; }
 #mode { display: flex; padding: 0; border: 2px solid #00ff66; background: #000; color: #ece8e0; font-size: 14px; transition: opacity 0.4s; }
@@ -51,7 +56,8 @@ body.running.dark { cursor: none; }
 #mode span { display: grid; place-items: center; align-self: stretch; padding: 0 0.8em; }
 #mode[aria-checked="false"] span:first-child, #mode[aria-checked="true"] span:last-child { background: #00ff66; color: #000; }
 #mode:focus-visible { outline: 2px solid #ece8e0; outline-offset: 2px; }
-@media (max-width: 600px) { #sign { margin-top: 3.25rem; } #tempo { padding: 0 0.5rem; } #mode span { padding: 0 0.6em; } }
+@media (max-width: 600px) { #home { left: calc(0.75rem + env(safe-area-inset-left)); } #sign { left: calc(0.75rem + env(safe-area-inset-left)); margin-top: 3.25rem; } #tempo { padding: 0 0.5rem; } #mode span { padding: 0 0.6em; } }
+@media (max-width: 370px) { #corner { flex-direction: column-reverse; align-items: flex-end; } }
 #tempo { display: flex; align-items: center; gap: 6px; padding: 0 0.75rem; border: 0; background: rgba(0, 0, 0, 0.72); font-size: 14px; font-variant-numeric: tabular-nums; transition: opacity 0.4s; }
 #tempo.asleep { opacity: 0; pointer-events: none; }
 #tempo i { width: 12px; height: 12px; background: #444; }
@@ -90,6 +96,8 @@ body.running.dark { cursor: none; }
 </main>
 
 <p id="sign" aria-hidden="true"></p>
+
+<a id="home" class="asleep" href="https://character.vision/" title="Home" aria-label="Home" hidden></a>
 
 <div id="corner" hidden>
 <button id="tempo" class="asleep" aria-label="Tempo. Press on the one to set the bar, press four beats to set the tempo" title="Press on the one. Press four beats to set the tempo"><i></i><i></i><i></i><i></i><span id="bpm">– BPM</span></button>
@@ -610,8 +618,29 @@ function frame(time) {
         picture = slot.before;
     });
     draw('copy', COPY, [picture.texture], { flash: light.level, tone: $('flash').value === 'black' ? 0 : 1, stripe: light.stripe, zoom: sound.beat * reaction() * 0.16, split: sound.hi * reaction() * 0.014 }, null);
+    colourHome();
     light.level *= Math.exp(-seconds * 12);
     showLevels();
+}
+
+// the site's own colours; the square takes the one furthest from what lies under it
+const CHROMA = [['#00F0FF', 185], ['#1400FF', 245], ['#FF00D4', 310], ['#FFF200', 57]];
+const under = new Uint8Array(8 * 8 * 4);
+let coloured = -1;
+function colourHome() {
+    if (clock - coloured < 0.7 || $('home').classList.contains('asleep')) return;
+    coloured = clock;
+    const place = $('home').getBoundingClientRect(), scale = canvas.width / innerWidth;
+    gl.readPixels(Math.round((place.left + place.width / 2) * scale) - 4, canvas.height - Math.round((place.top + place.height / 2) * scale) - 4, 8, 8, gl.RGBA, gl.UNSIGNED_BYTE, under);
+    const [red, green, blue] = [0, 1, 2].map(at => { let sum = 0; for (let index = at; index < under.length; index += 4) sum += under[index]; return sum / 64; });
+    const most = Math.max(red, green, blue), span = most - Math.min(red, green, blue);
+    let colour = most > 128 ? CHROMA[1] : CHROMA[3]; // grey: blue on light, yellow on dark
+    if (span > 8) {
+        const hue = 60 * (most === red ? (green - blue) / span : most === green ? (blue - red) / span + 2 : (red - green) / span + 4);
+        const away = one => { const gap = Math.abs(one[1] - hue - 180) % 360; return Math.min(gap, 360 - gap); };
+        colour = CHROMA.reduce((best, one) => away(one) < away(best) ? one : best);
+    }
+    $('home').style.setProperty('--chroma', colour[0]);
 }
 
 /* ---------- desk ---------- */
@@ -665,6 +694,7 @@ function wake() {
     $('desk').classList.remove('asleep');
     $('tempo').classList.remove('asleep');
     $('mode').classList.remove('asleep');
+    $('home').classList.remove('asleep');
     document.body.classList.remove('dark');
     clearTimeout(sleepTimer);
     sleepTimer = setTimeout(() => {
@@ -672,9 +702,14 @@ function wake() {
         $('desk').classList.add('asleep');
         $('tempo').classList.toggle('asleep', !ticksStay);
         $('mode').classList.add('asleep');
+        $('home').classList.add('asleep');
         document.body.classList.add('dark');
     }, 4000);
 }
+// on a phone the tap that wakes the controls must not press the one that appears under the finger
+let wakingTap = false;
+addEventListener('pointerdown', () => { wakingTap = running && $('desk').classList.contains('asleep'); });
+addEventListener('click', event => { if (wakingTap && event.detail > 0) { event.preventDefault(); event.stopPropagation(); } wakingTap = false; }, true);
 ['pointermove', 'pointerdown', 'keydown', 'focusin'].forEach(name => addEventListener(name, wake));
 $('desk').addEventListener('scroll', wake, { passive: true });
 // a phone in low power mode only starts films inside a tap
@@ -747,7 +782,7 @@ function begin() {
     $('film').value = decks[0].clip.code;
     flip();
     $('door').hidden = true;
-    $('desk').hidden = $('corner').hidden = false;
+    $('desk').hidden = $('home').hidden = $('corner').hidden = false;
     $('desk').querySelector('button').blur();
     if (navigator.wakeLock) navigator.wakeLock.request('screen').catch(() => {});
     wake();
@@ -765,7 +800,7 @@ function leave() { // the microphone goes off, the start page comes back with th
     document.body.classList.remove('dark');
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     if (location.hash) history.replaceState(null, '', location.pathname + location.search);
-    $('desk').hidden = $('corner').hidden = true;
+    $('desk').hidden = $('home').hidden = $('corner').hidden = true;
     forgetTempo();
     $('door').hidden = false;
     $('message').textContent = '';
