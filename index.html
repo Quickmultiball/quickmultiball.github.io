@@ -64,7 +64,7 @@
 
 <link rel="manifest" href="/manifest.json">
 
-  <link rel="stylesheet" href="/assets/css/entry.css?v=1798536273">
+  <link rel="stylesheet" href="/assets/css/entry.css?v=1798536574">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -442,7 +442,14 @@
   function isArt(el) {
     return !!(el && el.closest && el.closest('img, picture, video, .crossfade, .coversplasher, .imagelist, .hero, .frame'));
   }
+  // stay away while the sign-up box for the next drop is on screen: the nudge would cover it
+  function boxInView() {
+    var drop = document.getElementById('drop'), r = drop && drop.getBoundingClientRect();
+    return !!r && r.height > 0 && r.bottom > 0 && r.top < window.innerHeight;
+  }
+  window.addEventListener('scroll', function () { if (!box.hidden && boxInView()) { clearTimeout(hideT); hide(); } }, { passive: true });
   function show(why) {
+    if (boxInView()) return;
     var now = Date.now();
     if (now - lastShown < 8000) return;          // don't nag
     lastShown = now;

@@ -13,7 +13,7 @@
     <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/assets/css/main.css?v=1798536273" type="text/css">
+    <link rel="stylesheet" href="/assets/css/main.css?v=1798536574" type="text/css">
 
     <!-- Site icon: the blue diamond on the cream wall (2026-12-17, Richard). Files in assets/favicon/, linked without crossorigin
      so iOS share sheets, bookmarks and tabs can load them. The square stays the home mark on the page itself. -->
@@ -301,7 +301,14 @@ VAT ID (§ 27a UStG): DE282355837</p>
   function isArt(el) {
     return !!(el && el.closest && el.closest('img, picture, video, .crossfade, .coversplasher, .imagelist, .hero, .frame'));
   }
+  // stay away while the sign-up box for the next drop is on screen: the nudge would cover it
+  function boxInView() {
+    var drop = document.getElementById('drop'), r = drop && drop.getBoundingClientRect();
+    return !!r && r.height > 0 && r.bottom > 0 && r.top < window.innerHeight;
+  }
+  window.addEventListener('scroll', function () { if (!box.hidden && boxInView()) { clearTimeout(hideT); hide(); } }, { passive: true });
   function show(why) {
+    if (boxInView()) return;
     var now = Date.now();
     if (now - lastShown < 8000) return;          // don't nag
     lastShown = now;
