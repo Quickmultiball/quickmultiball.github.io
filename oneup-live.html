@@ -44,8 +44,15 @@ code { font: 0.9em ui-monospace, Menlo, monospace; overflow-wrap: anywhere; }
 body.running.dark { cursor: none; }
 #desk:not(.advanced) .more:not(.tapped) { display: none; }
 #desk output { font-variant-numeric: tabular-nums; }
-#tempo { position: fixed; z-index: 1; top: calc(0.75rem + env(safe-area-inset-top)); right: calc(0.75rem + env(safe-area-inset-right)); display: flex; align-items: center; gap: 6px; padding: 0 0.75rem; border: 0; background: rgba(0, 0, 0, 0.72); font-size: 14px; font-variant-numeric: tabular-nums; transition: opacity 0.4s; }
-#tempo[hidden] { display: none; }
+#corner { position: fixed; z-index: 1; top: calc(0.75rem + env(safe-area-inset-top)); right: calc(0.75rem + env(safe-area-inset-right)); display: flex; gap: 0.5rem; }
+#corner[hidden] { display: none; }
+#mode { display: flex; padding: 0; border: 2px solid #00ff66; background: #000; color: #ece8e0; font-size: 14px; transition: opacity 0.4s; }
+#mode.asleep { opacity: 0; pointer-events: none; }
+#mode span { display: grid; place-items: center; align-self: stretch; padding: 0 0.8em; }
+#mode[aria-checked="false"] span:first-child, #mode[aria-checked="true"] span:last-child { background: #00ff66; color: #000; }
+#mode:focus-visible { outline: 2px solid #ece8e0; outline-offset: 2px; }
+@media (max-width: 600px) { #sign { margin-top: 3.25rem; } #tempo { padding: 0 0.5rem; } #mode span { padding: 0 0.6em; } }
+#tempo { display: flex; align-items: center; gap: 6px; padding: 0 0.75rem; border: 0; background: rgba(0, 0, 0, 0.72); font-size: 14px; font-variant-numeric: tabular-nums; transition: opacity 0.4s; }
 #tempo.asleep { opacity: 0; pointer-events: none; }
 #tempo i { width: 12px; height: 12px; background: #444; }
 #tempo i:first-of-type { height: 20px; }
@@ -84,7 +91,10 @@ body.running.dark { cursor: none; }
 
 <p id="sign" aria-hidden="true"></p>
 
-<button id="tempo" class="asleep" aria-label="Tempo. Press on the one to set the bar, press four beats to set the tempo" title="Press on the one. Press four beats to set the tempo" hidden><i></i><i></i><i></i><i></i><span id="bpm">– BPM</span></button>
+<div id="corner" hidden>
+<button id="tempo" class="asleep" aria-label="Tempo. Press on the one to set the bar, press four beats to set the tempo" title="Press on the one. Press four beats to set the tempo"><i></i><i></i><i></i><i></i><span id="bpm">– BPM</span></button>
+<button id="mode" class="asleep" role="switch" aria-checked="false" aria-label="Advanced mode"><span>Easy</span><span>Advanced</span></button>
+</div>
 
 <section id="desk" aria-label="Controls" hidden>
     <div id="levels" role="img" aria-label="Bass, middle, treble, beat"><i></i><i></i><i></i><i></i></div>
@@ -114,7 +124,6 @@ body.running.dark { cursor: none; }
     <button id="nextShader">Next shader</button>
     <button id="next">Next film</button>
     <button id="full">Full screen</button>
-    <button id="mode">Advanced</button>
     <button id="leave">Leave</button>
 </section>
 
@@ -622,7 +631,7 @@ let advanced = false, ticksStay = false;
 function setMode(on, remember = true) {
     advanced = on;
     $('desk').classList.toggle('advanced', on);
-    $('mode').textContent = on ? 'Easy' : 'Advanced';
+    $('mode').setAttribute('aria-checked', String(on));
     if (remember) try { localStorage.setItem('oneup-live-mode', on ? 'advanced' : 'easy'); } catch (error) { /* private window */ }
 }
 function setTicksStay(on) { ticksStay = on; $('ticksStay').setAttribute('aria-pressed', String(on)); }
@@ -655,12 +664,14 @@ function wake() {
     if (!running) return;
     $('desk').classList.remove('asleep');
     $('tempo').classList.remove('asleep');
+    $('mode').classList.remove('asleep');
     document.body.classList.remove('dark');
     clearTimeout(sleepTimer);
     sleepTimer = setTimeout(() => {
         if ($('desk').matches(':focus-within') && document.activeElement.tagName === 'SELECT') return wake();
         $('desk').classList.add('asleep');
         $('tempo').classList.toggle('asleep', !ticksStay);
+        $('mode').classList.add('asleep');
         document.body.classList.add('dark');
     }, 4000);
 }
@@ -736,7 +747,7 @@ function begin() {
     $('film').value = decks[0].clip.code;
     flip();
     $('door').hidden = true;
-    $('desk').hidden = $('tempo').hidden = false;
+    $('desk').hidden = $('corner').hidden = false;
     $('desk').querySelector('button').blur();
     if (navigator.wakeLock) navigator.wakeLock.request('screen').catch(() => {});
     wake();
@@ -754,7 +765,7 @@ function leave() { // the microphone goes off, the start page comes back with th
     document.body.classList.remove('dark');
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     if (location.hash) history.replaceState(null, '', location.pathname + location.search);
-    $('desk').hidden = $('tempo').hidden = true;
+    $('desk').hidden = $('corner').hidden = true;
     forgetTempo();
     $('door').hidden = false;
     $('message').textContent = '';
