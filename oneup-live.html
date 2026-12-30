@@ -81,12 +81,16 @@ body.running.dark { cursor: none; }
         <button id="silent">Without microphone</button>
     </div>
     <p id="message" role="status"></p>
+    <p><button id="maskDoor" type="button">Play through your own picture</button></p>
+    <p>A Blind Glitch, or any black and white picture: the films show through its white pixels. It stays in this browser. It is not uploaded.</p>
+    <input id="maskFile" type="file" accept="image/*,.bits,.bin,.raw,application/octet-stream" aria-label="Picture for the mask" hidden>
     <p>The sound stays in this browser: nothing is recorded, nothing is sent. The pictures jump and flicker with the beat. Do not watch if you are sensitive to flashing light.</p>
     <details>
         <summary>Machines welcome 🖤</summary>
         <p>No ears needed. An AI can play this too, without a microphone, and nothing is sent.</p>
         <p>By address: <code>#film=12&amp;shader=natoecho+natotear&amp;blend=Matte&amp;intensity=0.8</code> starts at once. <code>#auto&amp;every=30s</code> flips the shaders by itself: after beats (<code>1 4 16 32 64</code>), time (<code>15s 30s 60s</code>), <code>drop</code> or <code>random</code>. <code>flash=white&amp;flashOn=hat</code> adds a flash, white or black, on <code>beat</code>, <code>bar</code> or <code>hat</code>. <code>films=Flesh</code> stays in one set (<code>oneUp.sets</code>); films that flash only join with <code>flashing</code>. <code>mode=advanced</code> opens every control, <code>clock=bpm</code> or <code>clock=bass</code> decides what flips, cuts and effects follow, <code>filterBass=100-250</code> and <code>filterHi=5000-7000</code> set in hertz what the beat and the hi-hat listen to, <code>reaction=0.6</code> how hard the picture moves.</p>
         <p>By script: <code>oneUp.start()</code>, <code>oneUp.feed({ lo: 0.8, mid: 0.4, hi: 0.2, beat: 1, hat: 1 })</code> with sound levels of your own from 0 to 1, <code>oneUp.set({ film: 'fl03', shader1: 'natomosh' })</code>, <code>oneUp.now()</code>, which also tells the <code>bpm</code> and the <code>tick</code> of the bar, 1 to 4. All names: <code>oneUp.films</code>, <code>oneUp.shaders</code>, <code>oneUp.blends</code>.</p>
+        <p>With a picture of your own as a mask: <code>await oneUp.mask(picture)</code> takes a Blob, an ImageBitmap, a canvas or the 2,097,152 raw bytes of a Blind Glitch, <code>oneUp.mask(null)</code> takes it off, <code>oneUp.set({ maskShows: 'both', maskSize: 2 })</code> lets the films through <code>white</code>, <code>black</code> or <code>both</code>. The picture never leaves the page, so it takes the data, not an address.</p>
     </details>
     <nav aria-label="More from Decosa &amp; Goodlife">
         <a href="https://character.vision/oneup-cinema">oneUp Cinema</a>
@@ -129,6 +133,9 @@ body.running.dark { cursor: none; }
     <button id="autoFilm" class="more" aria-pressed="true">Auto film</button>
     <button id="ticksStay" class="more" aria-pressed="false">Keep ticks on screen</button>
     <label id="inputLabel" class="more" hidden>Sound from <select id="input"></select></label>
+    <label class="more" id="maskShowsLabel" hidden>Films through <select id="maskShows"><option value="white">white</option><option value="black">black</option><option value="both">both, two films</option></select></label>
+    <label class="more" id="maskSizeLabel" hidden>Mask size <input id="maskSize" type="range" min="1" max="8" step="0.1" value="1"></label>
+    <button id="mask" aria-pressed="false" title="The picture stays in this browser. It is not uploaded.">Mask</button>
     <button id="nextShader">Next shader</button>
     <button id="next">Next film</button>
     <button id="full">Full screen</button>
@@ -343,6 +350,72 @@ function flash(from, strength) {
     }
     light.level = strength * Number($('flashLevel').value);
 }
+/* The mask: a picture of the visitor, one bit is enough. It only ever goes from the file into the graphics memory of this
+   browser: no request, no storage, no address. It stands still, the films move behind it. */
+const MASK = `precision highp float; varying vec2 texcoord; uniform sampler2D tex0, tex1, tex2; uniform vec2 part, fit; uniform float shows;
+void main(){
+    float open = texture2D(tex1, (texcoord - 0.5)*part + 0.5).r;
+    vec3 film = texture2D(tex0, texcoord).rgb, other = shows > 1.5 ? texture2D(tex2, (texcoord - 0.5)*fit + 0.5).rgb : vec3(0.0);
+    gl_FragColor = vec4(mix(other, film, shows == 1.0 ? 1.0 - open : open), 1.0);
+}`;
+const mask = { texture: null, shape: 1 };
+const BITS = 4096 * 512; // a Blind Glitch as raw bits: 4096 rows of 512 bytes, leftmost pixel is the highest bit, 1 is white
+async function setMask(source) {
+    if (!source) return dropMask();
+    if (!gl) throw new Error('This browser has no WebGL.');
+    if (typeof source === 'string') throw new Error('Hand over the picture itself, not an address.');
+    let bits = source instanceof ArrayBuffer ? new Uint8Array(source) : ArrayBuffer.isView(source) ? new Uint8Array(source.buffer, source.byteOffset, source.byteLength) : null, picture = source;
+    if (source instanceof Blob && source.size === BITS) {
+        const start = new Uint8Array(await source.slice(0, 4).arrayBuffer()); // a PNG of just this size is still a PNG
+        if (!(start[0] === 0x89 && start[1] === 0x50 && start[2] === 0x4e)) bits = new Uint8Array(await source.arrayBuffer());
+    }
+    if (bits && bits.length !== BITS) { picture = new Blob([bits]); bits = null; }
+    const made = gl.createTexture(), most = gl.getParameter(gl.MAX_TEXTURE_SIZE);
+    let shape = 1;
+    if (bits) {
+        const step = most < 4096 ? 2 : 1, side = 4096 / step, light = new Uint8Array(side * side);
+        for (let y = 0, at = 0; y < side; y++) for (let x = 0; x < side; x++) light[at++] = bits[y * step * 512 + (x * step >> 3)] >> (7 - (x * step & 7)) & 1 ? 255 : 0;
+        gl.bindTexture(gl.TEXTURE_2D, made);
+        gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, side, side, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, light);
+        gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
+    } else {
+        if (picture instanceof Blob) picture = await createImageBitmap(picture).catch(() => { gl.deleteTexture(made); throw new Error('This file is not a picture this browser can read.'); });
+        const wide = picture.width, high = picture.height;
+        if (!(wide > 0 && high > 0)) throw new Error('This is not a picture.');
+        const square = document.createElement('canvas'), side = Math.min(4096, most, Math.max(256, 2 ** Math.ceil(Math.log2(Math.max(wide, high))))); // clean small copies need a power of two
+        square.width = square.height = side;
+        const paper = square.getContext('2d');
+        paper.fillRect(0, 0, side, side);
+        if (wide === side && high === side) paper.imageSmoothingEnabled = false;
+        paper.drawImage(picture, 0, 0, side, side);
+        if (picture !== source) picture.close();
+        gl.bindTexture(gl.TEXTURE_2D, made);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, gl.LUMINANCE, gl.UNSIGNED_BYTE, square);
+        square.width = square.height = 0; // or a phone keeps the memory
+        shape = wide / high;
+    }
+    gl.generateMipmap(gl.TEXTURE_2D);
+    [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR], [gl.TEXTURE_MAG_FILTER, gl.NEAREST]].forEach(([key, value]) => gl.texParameteri(gl.TEXTURE_2D, key, value));
+    if (mask.texture) gl.deleteTexture(mask.texture);
+    Object.assign(mask, { texture: made, shape });
+    showMask();
+}
+function dropMask() {
+    if (mask.texture) gl.deleteTexture(mask.texture);
+    mask.texture = null;
+    showMask();
+}
+function maskPart() { // like object-fit: cover
+    const screen = canvas.width / canvas.height, size = Number($('maskSize').value);
+    return [Math.min(1, screen / mask.shape) / size, Math.min(1, mask.shape / screen) / size];
+}
+function showMask() {
+    const on = Boolean(mask.texture);
+    $('mask').setAttribute('aria-pressed', String(on));
+    $('maskShowsLabel').hidden = $('maskSizeLabel').hidden = !on;
+    $('maskDoor').textContent = on ? 'Take the picture out' : 'Play through your own picture';
+}
 const programs = {};
 
 function program(name, code) {
@@ -472,7 +545,7 @@ if (gl) {
     gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
     mixed = target();
-    brake = { fresh: target(), trail: target(), trailBefore: target(), light: target(), slow: target(), soft: target(), plan: target(), field: target(), fieldBefore: target(), judge: target(), judgeBefore: target(), fields: [32, 18] };
+    brake = { behind: target(), fresh: target(), trail: target(), trailBefore: target(), light: target(), slow: target(), soft: target(), plan: target(), field: target(), fieldBefore: target(), judge: target(), judgeBefore: target(), fields: [32, 18] };
     slots = [0, 1].map(() => ({ shader: null, now: target(), before: target(), phase: 0 })); // "before" is the frame store of the patch
 }
 
@@ -485,7 +558,7 @@ function resize() {
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
     brake.fields = width > height ? [32, 18] : [18, 32];
     const small = [brake.light, brake.slow, brake.soft, brake.plan, brake.field, brake.fieldBefore], pair = [brake.judge, brake.judgeBefore];
-    [mixed, brake.fresh, brake.trail, brake.trailBefore, ...small, ...pair].concat(...slots.map(slot => [slot.now, slot.before])).forEach(one => {
+    [mixed, brake.behind, brake.fresh, brake.trail, brake.trailBefore, ...small, ...pair].concat(...slots.map(slot => [slot.now, slot.before])).forEach(one => {
         const [wide, high] = one.size = pair.includes(one) ? [2, 1] : small.includes(one) ? brake.fields : [width, height];
         gl.bindTexture(gl.TEXTURE_2D, one.texture);
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, wide, high, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
@@ -597,6 +670,9 @@ function flip() {
 // the names of what just came on, for a moment
 function showSign() {
     $('sign').textContent = slots.filter(slot => slot.shader).map(slot => slot.shader.label).join(' + ');
+    signOn();
+}
+function signOn() {
     $('sign').getAnimations().forEach(one => one.cancel());
     $('sign').animate([{ opacity: 1 }, { opacity: 1, offset: 0.6 }, { opacity: 0 }], 1500);
 }
@@ -700,7 +776,8 @@ function frame(time) {
         [slot.now, slot.before] = [slot.before, slot.now];
         picture = slot.before;
     });
-    draw('copy', COPY, [picture.texture], { flash: light.level, tone: $('flash').value === 'black' ? 0 : 1, stripe: light.stripe, zoom: sound.beat * reaction() * 0.16, split: sound.hi * reaction() * 0.014 }, brake.fresh);
+    draw('copy', COPY, [picture.texture], { flash: light.level, tone: $('flash').value === 'black' ? 0 : 1, stripe: light.stripe, zoom: sound.beat * reaction() * 0.16, split: sound.hi * reaction() * 0.014 }, mask.texture ? brake.behind : brake.fresh);
+    if (mask.texture) draw('mask', MASK, [brake.behind.texture, mask.texture, above.texture], { part: maskPart(), fit: above.shape || [1, 1], shows: ['white', 'black', 'both'].indexOf($('maskShows').value) }, brake.fresh);
     const watched = { fields: brake.fields, seconds: passed, chance: Math.random() * 100, part: clock % 1, fresh: Math.floor(clock) > Math.floor(clock - passed) ? 1 : 0 };
     draw('measure', MEASURE, [brake.fresh.texture], watched, brake.light);
     draw('field', FIELD, [brake.light.texture, brake.fieldBefore.texture, brake.judgeBefore.texture], watched, brake.field);
@@ -763,6 +840,19 @@ $('ticksStay').onclick = () => setTicksStay(!ticksStay);
 $('tempo').onclick = press;
 $('clock').onchange = event => { const value = event.target.value; if (value === 'bpm') { tempo.heard = []; tempo.bpm = tempo.count = 0; } setClock(value); };
 $('nextShader').onclick = () => flip();
+const tellMask = error => { $('message').textContent = error ? error.message : 'Your picture is in. Start with or without the microphone.'; if (error && running) { $('sign').textContent = error.message; signOn(); } };
+const takeMask = file => setMask(file).then(() => tellMask(), tellMask);
+$('mask').onclick = $('maskDoor').onclick = () => { if (mask.texture) { dropMask(); $('message').textContent = ''; } else $('maskFile').click(); };
+$('maskFile').onchange = event => { const file = event.target.files[0]; event.target.value = ''; if (file) takeMask(file); };
+addEventListener('dragover', event => event.preventDefault());
+addEventListener('drop', event => { event.preventDefault(); const file = event.dataTransfer.files[0]; if (file) takeMask(file); });
+// the glitch page may hand an opened picture over, from window to window inside this browser
+const GLITCH = 'https://glitch.character.vision';
+addEventListener('message', event => {
+    if (event.origin !== GLITCH || !event.data || !event.data.oneUpMask) return;
+    setMask(event.data.oneUpMask).then(() => { tellMask(); event.source.postMessage({ oneUpLive: 'mask is in' }, GLITCH); }, tellMask);
+});
+if (new URLSearchParams(location.hash.slice(1)).has('mask') && window.opener) window.opener.postMessage({ oneUpLive: 'ready for mask' }, GLITCH);
 ['lo', 'hi'].forEach(name => {
     setFilter(name);
     [name === 'lo' ? 'bass' : 'hi'].forEach(id => { $(id + 'From').oninput = $(id + 'To').oninput = () => setFilter(name); });
@@ -897,6 +987,7 @@ function leave() { // the microphone goes off, the start page comes back with th
     forgetTempo();
     $('door').hidden = false;
     $('message').textContent = '';
+    dropMask();
     $('listen').focus({ preventScroll: true });
 }
 
@@ -921,6 +1012,7 @@ window.oneUpLive = Object.freeze({
     blends: BLENDS.map(one => one[0]),
     flips: Object.keys(FLIPS),
     modes: ['easy', 'advanced'],
+    mask: setMask,
     start: () => start('score'),
     leave,
     feed: values => {
@@ -930,10 +1022,11 @@ window.oneUpLive = Object.freeze({
         if (values.beat) hit(clock, clamp(Number(values.beat)));
         begin();
     },
-    set: ({ shader1, shader2, blend: wanted, film, intensity: level, auto, every, films, flashing, flash: colour, flashOn, flashLevel, mode, reaction: push, clock: beatFrom, filterBass, filterHi, filmEvery, change }) => {
+    set: ({ shader1, shader2, blend: wanted, film, intensity: level, auto, every, films, flashing, flash: colour, flashOn, flashLevel, mode, reaction: push, clock: beatFrom, filterBass, filterHi, filmEvery, change, maskShows, maskSize }) => {
         if (mode !== undefined) setMode(mode === 'advanced', false);
+        if (maskSize !== undefined) $('maskSize').value = maskSize;
         if (push !== undefined) $('reaction').value = push;
-        [['clock', beatFrom], ['filmEvery', filmEvery], ['change', change]].forEach(([id, value]) => { if ([...$(id).options].some(one => one.value === String(value))) $(id).value = value; });
+        [['clock', beatFrom], ['filmEvery', filmEvery], ['change', change], ['maskShows', maskShows]].forEach(([id, value]) => { if ([...$(id).options].some(one => one.value === String(value))) $(id).value = value; });
         if (beatFrom !== undefined) setClock($('clock').value);
         [['lo', filterBass], ['hi', filterHi]].forEach(([name, value]) => { if (value !== undefined) setFilter(name, ...(Array.isArray(value) ? value : String(value).split('-'))); });
         if ([shader1, shader2, wanted, film].some(one => one !== undefined)) setAuto(false);
@@ -954,6 +1047,7 @@ window.oneUpLive = Object.freeze({
         shaders: slots ? slots.map(slot => slot.shader && slot.shader.name) : [], blend: blend[0], auto: autoShader, autoFilm, every: $('every').value, drops: sound.drops, flash: $('flash').value || 'off', flashOn: $('flashOn').value, hats: sound.hats,
         lo: sound.lo, mid: sound.mid, hi: sound.hi, beat: sound.beat, beats: sound.beats,
         mode: advanced ? 'advanced' : 'easy', bpm: Math.round(tempo.bpm * 10) / 10, tick: tempo.count, ticks: tempo.ticks, clock: $('clock').value, reaction: reaction(), change: $('change').value, filmEvery: Number($('filmEvery').value),
+        mask: Boolean(mask.texture), maskShows: $('maskShows').value, maskSize: Number($('maskSize').value),
         filterBass: [ear.bands.lo.from, ear.bands.lo.to], filterHi: [ear.bands.hi.from, ear.bands.hi.to] })
 });
 window.oneUp = window.oneUpLive; // the name machines know from the other oneUp pages
