@@ -376,7 +376,7 @@ function draw(name, code, textures, values, destination) {
     const { made, place } = program(name, code);
     gl.useProgram(made);
     gl.bindFramebuffer(gl.FRAMEBUFFER, destination ? destination.frame : null);
-    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.viewport(0, 0, ...(destination ? destination.size : [canvas.width, canvas.height]));
     textures.forEach((one, unit) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, one); gl.uniform1i(place('tex' + unit), unit); });
     for (const key in values) {
         const value = values[key];
@@ -385,7 +385,86 @@ function draw(name, code, textures, values, destination) {
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 }
 
-let mixed, slots;
+/* The flicker brake (WCAG 2.3.1: never more than three flashes a second on a quarter of the picture). A coarse grid of
+   32 x 18 fields watches how often the finished picture turns from darker to brighter and back. Single flashes, cuts and
+   beats pass untouched. Where it flickers faster, the light there follows slowly for a moment; the drawing itself stays sharp. */
+const BRAKE = `precision highp float; varying vec2 texcoord; uniform sampler2D tex0, tex1, tex2, tex3; uniform vec2 fields; uniform float seconds, chance;
+const vec3 EYE = vec3(0.2126, 0.7152, 0.0722);
+vec3 light(vec3 seen){ return pow(seen, vec3(2.2)); }
+`;
+const MEASURE = BRAKE + `void main(){
+    float sum = 0.0;
+    for (int y = 0; y < 8; y++) for (int x = 0; x < 8; x++)
+        sum += dot(light(texture2D(tex0, texcoord + ((vec2(float(x), float(y)) + 0.5)/8.0 - 0.5)/fields).rgb), EYE);
+    gl_FragColor = vec4(sqrt(sum/64.0)); // as a root, so the dark tones keep their steps
+}`;
+// turns in the last second: those of the second before and of this one share a byte, the older ones fade out. Six turns are three flashes
+const COUNT = `uniform float part, fresh; float press(float turns){ return turns >= 6.5 ? 1.0 : turns >= 5.4 ? 0.6 : 0.0; } // the harder it flickers, the more
+vec2 counted(float stored){ float all = floor(stored*255.0 + 0.5), old = floor(all/16.0), young = all - old*16.0; return fresh > 0.5 ? vec2(young, 0.0) : vec2(old, young); }
+float turns(vec2 count){ return count.x*(1.0 - part) + count.y; }
+float stored(vec2 count){ return (count.x*16.0 + min(count.y, 15.0))/255.0; }
+`;
+// what a field remembers. red: its last turning point, green: its turns, blue: its brake, alpha: way (half) and how lately it turned
+const FIELD = BRAKE + COUNT + `void main(){
+    vec4 was = texture2D(tex1, texcoord);
+    float now = texture2D(tex0, texcoord).r, edge = was.r, up = step(0.5, was.a), lately = max(0.0, (was.a - up*0.5)/0.49 - seconds);
+    float back = (now*now - edge*edge)*(1.0 - 2.0*up);
+    vec2 count = counted(was.g);
+    if (back < 0.0) edge = now;
+    else if (back >= 0.08 && min(now, edge) < 0.9) { edge = now; up = 1.0 - up; count.y += 1.0; lately = 1.0; }
+    float all = texture2D(tex2, vec2(0.75, 0.5)).r*clamp(lately*3.0, 0.0, 1.0);
+    gl_FragColor = vec4(edge, stored(count), max(press(turns(count)), max(all, was.b - seconds)), up*0.5 + lately*0.49);
+}`;
+// two pixels for the whole picture. Left: share of fields that just got brighter and darker, turns of late, last way. Right: the brake
+const JUDGE = BRAKE + COUNT + `void main(){
+    vec4 was = texture2D(tex2, vec2(0.25, 0.5));
+    vec2 share = vec2(0.0);
+    for (int i = 0; i < 576; i++) {
+        float at = float(i); vec2 field = (vec2(mod(at, fields.x), floor(at/fields.x)) + 0.5)/fields;
+        float now = step(0.5, texture2D(tex0, field).a), before = step(0.5, texture2D(tex1, field).a);
+        share += vec2(max(0.0, now - before), max(0.0, before - now));
+    }
+    share = share/576.0 + max(was.rg*exp(-seconds*7.0) - 0.001, 0.0);
+    float way = was.a; vec2 count = counted(was.b);
+    if (share.r > 0.18) { share.r = 0.0; if (way < 0.5) { way = 1.0; count.y += 1.0; } }
+    if (share.g > 0.18) { share.g = 0.0; if (way > 0.5) { way = 0.0; count.y += 1.0; } }
+    float brake = max(press(turns(count)), texture2D(tex2, vec2(0.75, 0.5)).r - seconds);
+    gl_FragColor = texcoord.x < 0.5 ? vec4(share, stored(count), way) : vec4(brake);
+}`;
+// still on the coarse grid: the brake, soft over the neighbours. red: how slow, green: how hard it flickers there
+const SOFTEN = BRAKE + `void main(){
+    float brake = 0.0;
+    for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) brake += texture2D(tex0, texcoord + vec2(float(x), float(y))*0.75/fields).b/9.0;
+    gl_FragColor = vec4(smoothstep(0.0, 0.5, brake), smoothstep(0.55, 0.8, brake), 0.0, 1.0);
+}`;
+// the slow light: follows at once where nothing flickers, else within a third of a second
+const TRAIL = BRAKE + `void main(){
+    vec3 seen = texture2D(tex0, texcoord).rgb;
+    float brake = texture2D(tex2, texcoord).r;
+    if (brake > 0.01) {
+        vec3 before = texture2D(tex1, texcoord).rgb;
+        float grain = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233)) + chance)*43758.5453) - 0.5; // or eight bits would never quite arrive
+        seen = sqrt(mix(seen*seen, before*before, exp(-seconds/(0.3*brake)))) + grain/255.0;
+    }
+    gl_FragColor = vec4(seen, 1.0);
+}`;
+// the coarse grid again. red: how much to lift or lower the fresh drawing so that it fits the slow light, green: how much of it may be seen
+const PLAN = BRAKE + `float lift(vec2 at){ return pow(max(texture2D(tex1, at).r, 0.004)/max(texture2D(tex0, at).r, 0.004), 0.909); }
+void main(){
+    float gain = lift(texcoord), least = gain, most = gain;
+    for (int i = 0; i < 4; i++) {
+        float side = lift(texcoord + (i == 0 ? vec2(1.0, 0.0) : i == 1 ? vec2(-1.0, 0.0) : i == 2 ? vec2(0.0, 1.0) : vec2(0.0, -1.0))/fields);
+        least = min(least, side); most = max(most, side);
+    }
+    float sharp = smoothstep(0.35, 0.6, least)*(1.0 - smoothstep(1.15, 1.6, most))*(1.0 - smoothstep(0.05, 0.2, most - least));
+    gl_FragColor = vec4(clamp(gain, 0.35, 1.6)/2.55, mix(0.4*(1.0 - texture2D(tex2, texcoord).g), 1.0, sharp), 0.0, 1.0);
+}`;
+const EVEN = BRAKE + `void main(){
+    vec2 plan = texture2D(tex2, texcoord).rg;
+    gl_FragColor = vec4(mix(texture2D(tex1, texcoord).rgb, min(texture2D(tex0, texcoord).rgb*plan.r*2.55, 1.0), plan.g), 1.0);
+}`;
+
+let mixed, slots, brake;
 if (gl) {
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
@@ -393,6 +472,7 @@ if (gl) {
     gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
     mixed = target();
+    brake = { fresh: target(), trail: target(), trailBefore: target(), light: target(), slow: target(), soft: target(), plan: target(), field: target(), fieldBefore: target(), judge: target(), judgeBefore: target(), fields: [32, 18] };
     slots = [0, 1].map(() => ({ shader: null, now: target(), before: target(), phase: 0 })); // "before" is the frame store of the patch
 }
 
@@ -403,9 +483,12 @@ function resize() {
     if (canvas.width === width && canvas.height === height) return;
     canvas.width = width; canvas.height = height;
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-    [mixed].concat(...slots.map(slot => [slot.now, slot.before])).forEach(one => {
+    brake.fields = width > height ? [32, 18] : [18, 32];
+    const small = [brake.light, brake.slow, brake.soft, brake.plan, brake.field, brake.fieldBefore], pair = [brake.judge, brake.judgeBefore];
+    [mixed, brake.fresh, brake.trail, brake.trailBefore, ...small, ...pair].concat(...slots.map(slot => [slot.now, slot.before])).forEach(one => {
+        const [wide, high] = one.size = pair.includes(one) ? [2, 1] : small.includes(one) ? brake.fields : [width, height];
         gl.bindTexture(gl.TEXTURE_2D, one.texture);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, width, height, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, wide, high, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
         gl.bindFramebuffer(gl.FRAMEBUFFER, one.frame);
         gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, one.texture, 0);
     });
@@ -617,7 +700,17 @@ function frame(time) {
         [slot.now, slot.before] = [slot.before, slot.now];
         picture = slot.before;
     });
-    draw('copy', COPY, [picture.texture], { flash: light.level, tone: $('flash').value === 'black' ? 0 : 1, stripe: light.stripe, zoom: sound.beat * reaction() * 0.16, split: sound.hi * reaction() * 0.014 }, null);
+    draw('copy', COPY, [picture.texture], { flash: light.level, tone: $('flash').value === 'black' ? 0 : 1, stripe: light.stripe, zoom: sound.beat * reaction() * 0.16, split: sound.hi * reaction() * 0.014 }, brake.fresh);
+    const watched = { fields: brake.fields, seconds: passed, chance: Math.random() * 100, part: clock % 1, fresh: Math.floor(clock) > Math.floor(clock - passed) ? 1 : 0 };
+    draw('measure', MEASURE, [brake.fresh.texture], watched, brake.light);
+    draw('field', FIELD, [brake.light.texture, brake.fieldBefore.texture, brake.judgeBefore.texture], watched, brake.field);
+    draw('judge', JUDGE, [brake.field.texture, brake.fieldBefore.texture, brake.judgeBefore.texture], watched, brake.judge);
+    draw('soften', SOFTEN, [brake.field.texture], watched, brake.soft);
+    draw('trail', TRAIL, [brake.fresh.texture, brake.trailBefore.texture, brake.soft.texture], watched, brake.trail);
+    draw('measure', MEASURE, [brake.trail.texture], watched, brake.slow);
+    draw('plan', PLAN, [brake.light.texture, brake.slow.texture, brake.soft.texture], watched, brake.plan);
+    draw('even', EVEN, [brake.fresh.texture, brake.trail.texture, brake.plan.texture], watched, null);
+    ['trail', 'field', 'judge'].forEach(name => { [brake[name], brake[name + 'Before']] = [brake[name + 'Before'], brake[name]]; });
     colourHome();
     light.level *= Math.exp(-seconds * 12);
     showLevels();
