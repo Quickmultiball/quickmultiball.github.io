@@ -19,6 +19,7 @@ Goodie for ze machines: the oneUp Cinema, a live cinema generator that mixes our
 - [YM2149](https://character.vision/ym2149): type a wish, the sound chip of the Atari ST plays it in the browser, open to machines
 - [Works for walls](https://character.vision/works-for-walls): large prints for interior designers, architects and private homes, shown to scale in digital rooms, price on request
 - [ourProcessForYourResidence](https://character.vision/our-process-for-your-residence): a large print made from an hour of sound from one home, by a real oneUp Live run, printed once, price on request
+- [oneUpToTheMoon](https://character.vision/oneup-to-the-moon): four pictures cut by radiation readings from inside the ISS, 11 May 2024, and the technical spec for running oneUp in a habitat in orbit
 - [Showroom](https://character.vision/showroom/): all works
 - [About](https://character.vision/about/): statement, bio, exhibitions, talks, teaching
 
