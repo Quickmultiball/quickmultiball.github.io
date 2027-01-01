@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>glitch toTheMoon, live · Decosa &amp; Goodlife</title>
+<meta name="description" content="Radiation in, one-bit pictures out. A solar storm from 2024, the Sun right now, or your own values. Machines welcome.">
+<link rel="canonical" href="https://character.vision/glitch-tothemoon">
+<meta property="og:title" content="glitch toTheMoon, live · Decosa &amp; Goodlife">
+<meta property="og:site_name" content="character.vision">
+<meta property="og:description" content="Radiation in, one-bit pictures out. Machines welcome.">
+<meta property="og:url" content="https://character.vision/glitch-tothemoon">
+<meta property="og:image" content="https://character.vision/assets/images/oneup-to-the-moon/glitch-pwm-01.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<style>
+@font-face { font-family: C; src: url(/assets/fonts/circ/circ-book-s.woff) format("woff"); }
+@font-face { font-family: C; font-weight: 700; src: url(/assets/fonts/circ/circ-medium-s.woff) format("woff"); }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: #f4f2ec; color: #1a1a1a; font: 16px/1.5 C, Helvetica, Arial, sans-serif; }
+#home { position: fixed; z-index: 2; top: calc(1rem + env(safe-area-inset-top)); left: calc(1rem + env(safe-area-inset-left)); width: 54px; height: 54px; background: #1400ff; }
+#home:hover, #home:focus-visible { background: #00ff66; outline: none; }
+main { display: grid; grid-template-columns: auto minmax(17rem, 30rem); gap: 1.5rem 4vw; align-items: start; padding: 1rem 1.5rem 1rem calc(54px + 2.5rem); }
+#screen { display: block; width: min(calc(100vh - 2rem), 58vw); width: min(calc(100svh - 2rem), 58vw); height: auto; aspect-ratio: 1; background: #000; }
+h1 { margin: 0 0 0.5rem; font-weight: 400; font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.05; letter-spacing: -0.02em; }
+h2 { margin: 2.5rem 0 0.5rem; font-size: 1.15rem; line-height: 1.3; }
+p { margin: 0 0 0.8rem; max-width: 46ch; }
+a { color: inherit; text-underline-offset: 0.2em; }
+a:hover, a:focus-visible { color: #1400ff; }
+fieldset { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 0.9rem; padding: 0; border: 0; min-width: 0; }
+legend { padding: 0 0 0.35rem; font-size: 14px; color: #4a463f; }
+button { min-height: 44px; padding: 0 0.9em; border: 1px solid #1a1a1a; border-radius: 0; background: none; color: inherit; font: inherit; font-size: 15px; cursor: pointer; }
+button:hover, button[aria-pressed="true"] { background: #1a1a1a; color: #f4f2ec; }
+button:focus-visible { outline: 3px solid #1400ff; outline-offset: 2px; }
+#state { min-height: 4.5em; margin: 1rem 0; font-variant-numeric: tabular-nums; }
+#state b { display: block; font-size: 1.5rem; line-height: 1.2; }
+pre, code { font: 13px/1.5 ui-monospace, Menlo, monospace; }
+pre { margin: 0 0 1rem; padding: 0.9rem; overflow-x: auto; background: #1a1a1a; color: #f4f2ec; }
+.fine { font-size: 14px; color: #4a463f; }
+.on { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.on a { min-height: 44px; line-height: 44px; }
+@media (max-width: 800px) {
+  #home { width: 44px; height: 44px; }
+  main { grid-template-columns: minmax(0, 1fr); padding: calc(1rem + 44px + 1rem) 1rem 1rem; }
+  #screen { width: 100%; }
+}
+</style>
+</head>
+<body>
+<a id="home" href="/" aria-label="character.vision, home"></a>
+<main>
+  <canvas id="screen" width="1024" height="1024" role="img" aria-label="A black and white picture, drawn live from radiation readings"></canvas>
+  <div>
+    <h1>glitch toTheMoon</h1>
+    <p>Radiation in, one-bit pictures out. Nothing here is left to chance.</p>
+    <p id="state" aria-live="off"><b></b><span></span></p>
+    <fieldset id="source"><legend>Readings</legend>
+      <button value="storm" aria-pressed="true">Storm, 11 May 2024</button><button value="sun" aria-pressed="false">The Sun now</button><button value="own" aria-pressed="false" hidden>Your values</button>
+    </fieldset>
+    <fieldset id="picture"><legend>Picture</legend>
+      <button value="all" aria-pressed="true">All in turn</button><button value="xor-01" aria-pressed="false">XOR 01</button><button value="xor-02" aria-pressed="false">XOR 02</button><button value="xor-03" aria-pressed="false">XOR 03</button><button value="pwm-01" aria-pressed="false">PWM 01</button><button value="pwm-02" aria-pressed="false">PWM 02</button><button value="pwm-03" aria-pressed="false">PWM 03</button>
+    </fieldset>
+    <fieldset><legend>Take it with you</legend>
+      <button id="save">Save picture, 4096 × 4096</button><button id="whole">Full screen</button>
+    </fieldset>
+
+    <h2>What you see</h2>
+    <p>Storm: 1,004 readings from a detector inside the ISS, one day in 32 seconds.</p>
+    <p>The Sun now: X-rays measured by a weather satellite, a new reading every minute. A strong flare counts as a hit, like the storm did on board.</p>
+    <p>XOR lays three moments over each other, 93 minutes apart, one turn of the ISS. What is the same cancels out. In PWM more radiation makes wider white lines.</p>
+
+    <h2 id="machines">Machines welcome 🖤</h2>
+    <p>Take the module and make the picture yourself. Same readings, same bits, in a browser or in Node.</p>
+<pre tabindex="0">curl -O https://character.vision/assets/js/glitch-tothemoon.mjs
+
+import { sun, render, Stream } from './glitch-tothemoon.mjs'
+
+// 2,097,152 bytes: 4096 × 4096 pixels, 1 = white
+const bits = render(await sun(), 'xor-01')
+
+// one value of yours in, one column of 512 bytes out
+const s = new Stream()
+s.push(12.5)</pre>
+    <p>On this page: <code>glitch.feed(12.5)</code>, <code>glitch.set({ source: 'sun', picture: 'pwm-01' })</code>, <code>glitch.bits()</code>, <code>await glitch.png()</code>, <code>glitch.now()</code>. By address: <code>#source=sun&amp;picture=xor-01</code>. Values run from 0 to about 200, from 30 on they are a hit.</p>
+    <p>Everything is calculated where you are. Nothing is sent to us.</p>
+
+    <p class="on"><a href="/oneup-to-the-moon">oneUpToTheMoon</a> <a href="/oneup-live">oneUp Live</a> <a href="https://glitch.character.vision/">Blind Glitch</a> <a href="/">character.vision</a></p>
+    <p class="fine">Storm data: detector DosTel1, developed by Kiel University and DLR, in Columbus. Courtesy of the <a href="https://visualization.osdr.nasa.gov/radlab/" target="_blank" rel="noopener">RadLab Portal</a>, NASA Open Science Data Repository. Sun data: GOES satellite, <a href="https://www.swpc.noaa.gov/products/goes-x-ray-flux" target="_blank" rel="noopener">NOAA Space Weather Prediction Center</a>, loaded by your browser straight from NOAA. None of them have reviewed or endorsed this work.</p>
+  </div>
+</main>
+<script type="module">
+import * as G from '/assets/js/glitch-tothemoon.mjs';
+const $ = (s) => document.querySelector(s), V = 1024, Z = G.N / V, names = Object.keys(G.SERIES);
+const screen = $('#screen'), pen = screen.getContext('2d', { alpha: false });
+const state = { source: 'storm', picture: 'all' }, data = {}, own = [];
+let set, shown, done = 0, begin = 0, rest = 0, pace = 32000, turn = 0, job = 0, tick, ready;
+const press = (id, v) => document.querySelectorAll(`${id} button`).forEach((b) => b.setAttribute('aria-pressed', String(b.value === v)));
+const clock = (s) => new Date(s * 1000).toISOString().slice(11, 16);
+
+// one tile of the 4096 picture onto the 1024 screen: every fourth pixel is read, so black stays black and white stays white
+function draw(i) {
+  const { x, y, w, h, line } = set.tile(i), g = G.SERIES[shown].grid, k = g ? G.N / g : 0;
+  if (!k) { strip(x / Z, y / Z, w / Z, h / Z, (v) => line[v * Z]); return; }
+  for (let c = Math.ceil((x - k / 2) / k); c * k + k / 2 < x + w; c++) strip(c * k / Z, 0, k / Z, V, (v) => line[Math.floor(v * Z / k) * k + k / 2]);
+}
+function strip(x, y, w, h, white) {
+  const im = pen.createImageData(w, h), p = new Uint32Array(im.data.buffer);
+  for (let v = 0; v < h; v++) p.fill(white(v) ? 0xffffffff : 0xff000000, v * w, (v + 1) * w);
+  pen.putImageData(im, x, y);
+}
+function words(i) {
+  const dose = set.dose(i), b = $('#state b'), s = $('#state span'), name = shown.toUpperCase().replace('-', ' ');
+  if (state.source === 'sun') { b.textContent = `Sun: class ${G.flare(G.fluxOf(dose))}`; s.textContent = `${name}. ${clock(set.time(i))} UTC${done >= set.count ? ', live. Next reading within a minute or so' : ''}`; }
+  else if (state.source === 'own') { b.textContent = `${Math.round(dose * 10) / 10}`; s.textContent = `${name}. Your value number ${own.length}`; }
+  else { b.textContent = `${dose.toFixed(1)} µGy/h${dose >= G.HIT ? ', hit' : ''}`; s.textContent = `${name}. 11 May 2024, ${clock(set.time(i))} UTC`; }
+}
+/** the writing head goes over the picture once, the old one stays until it is written over */
+function start(ms, from = 0) {
+  shown = state.picture === 'all' ? names[turn % names.length] : state.picture;
+  set = G.tiles(data[state.source], shown); done = Math.min(from, set.count); begin = performance.now(); pace = ms; rest = 0;
+}
+function frame(now) {
+  requestAnimationFrame(frame);
+  if (!set) return;
+  if (done < set.slots) {
+    const goal = Math.min(set.slots, Math.ceil((now - begin) / pace * set.slots));
+    for (; done < goal; done++) if (done < set.count) draw(done); else blank(done);
+    words(Math.min(done, set.count) - 1 < 0 ? 0 : Math.min(done, set.count) - 1);
+    return;
+  }
+  if (!rest) rest = now;
+  if (state.source !== 'own' && state.picture === 'all' && now - rest > 4000) { turn++; start(state.source === 'sun' ? 8000 : 32000); }
+}
+function blank(i) { // places without a reading stay black
+  const c = G.SERIES[shown]; pen.fillStyle = '#000';
+  if (c.process === 'page') pen.fillRect((i & 31) * 32, (i >> 5) * 32, 32, 32);
+  else if (!c.grid) pen.fillRect(i * V / set.slots, 0, V / set.slots, V);
+  else for (let w = G.N / set.slots, k = G.N / c.grid, a = Math.ceil((i * w - k / 2) / k); a * k + k / 2 < (i + 1) * w; a++) pen.fillRect(a * k / Z, 0, k / Z, V);
+}
+async function load(source) {
+  if (source === 'storm') data.storm ??= G.prepare(await G.storm());
+  if (source === 'sun') data.sun = G.prepare(await G.sun());
+  if (source === 'own' && !own.length) throw new Error('feed a value first: glitch.feed(12.5)');
+}
+async function choose(next = {}) {
+  const want = { ...state, ...next }, mine = ++job;
+  if (!['storm', 'sun', 'own'].includes(want.source)) throw new Error('source: storm, sun or own');
+  if (want.picture !== 'all' && !names.includes(want.picture)) throw new Error(`picture: all, ${names.join(', ')}`);
+  try { await load(want.source); } catch (error) {
+    if (mine !== job) return api.now();
+    if (want.source === 'sun') { $('#state b').textContent = 'The Sun does not answer'; $('#state span').textContent = 'The NOAA server gives no readings right now. The storm goes on.'; setTimeout(() => { if (mine === job) choose({ source: 'storm' }); }, 4000); set = null; }
+    throw error;
+  }
+  if (mine !== job) return api.now();
+  Object.assign(state, want); press('#source', state.source); press('#picture', state.picture); clearInterval(tick);
+  if (state.source === 'sun') tick = setInterval(async () => { // a new minute: only when there really is a new reading
+    try { const last = data.sun.t.at(-1), fresh = G.prepare(await G.sun()); if (mine !== job || fresh.t.at(-1) <= last) return; data.sun = fresh; if (done >= set.slots) { start(8000); tell(fresh.d.at(-1), fresh.t.at(-1)); } } catch { /* next minute */ }
+  }, 60000);
+  history.replaceState(null, '', `#source=${state.source}&picture=${state.picture}`);
+  turn = 0; start(state.source === 'sun' ? 8000 : state.source === 'own' ? 500 : 32000); return api.now();
+}
+const tell = (dose, seconds) => document.dispatchEvent(new CustomEvent('glitch:reading', { detail: { dose, seconds } }));
+const current = () => G.render(data[state.source], shown);
+
+/** for machines and for the console */
+const api = window.glitch = {
+  pictures: names, module: G,
+  ready: new Promise((r) => { ready = r; }),
+  set: choose,
+  feed(dose, seconds = own.length ? own.at(-1)[0] + 100 : 0) {
+    dose = Number(dose); seconds = Number(seconds);
+    if (!Number.isFinite(dose) || dose < 0 || !Number.isFinite(seconds) || (own.length && seconds <= own.at(-1)[0])) throw new Error('feed(dose, seconds): dose 0 or more, seconds must grow');
+    own.push([seconds, dose]); if (own.length > 1024) own.shift();
+    const readings = own.slice(); readings.from = own.at(-1)[0] - own[0][0] < G.DAY ? own[0][0] : own.at(-1)[0] - G.DAY + G.DAY / 512;
+    data.own = G.prepare(readings); $('#source [value="own"]').hidden = false;
+    if (state.source !== 'own') { state.source = 'own'; job++; clearInterval(tick); press('#source', 'own'); if (state.picture === 'all') { state.picture = 'xor-01'; press('#picture', 'xor-01'); } }
+    start(1); tell(dose, seconds); return api.now();
+  },
+  bits: () => current(),
+  png: () => G.png(current()),
+  now: () => ({ ...state, shown, readings: data[state.source]?.n ?? 0, dose: data[state.source]?.d.at(-1), drawn: set ? Math.min(1, done / set.slots) : 0 }),
+};
+for (const id of ['source', 'picture']) $(`#${id}`).addEventListener('click', (e) => { const v = e.target.closest('button')?.value; if (v) choose({ [id]: v }).catch(() => {}); });
+$('#save').addEventListener('click', async () => {
+  const file = new File([await api.png()], `glitch-tothemoon-${state.source}-${shown}.png`, { type: 'image/png' });
+  if (/iPhone|iPad/.test(navigator.userAgent) && navigator.canShare?.({ files: [file] })) { navigator.share({ files: [file] }).catch(() => {}); return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+});
+if (screen.requestFullscreen) $('#whole').addEventListener('click', () => screen.requestFullscreen()); else $('#whole').hidden = true;
+const hash = () => { const h = new URLSearchParams(location.hash.slice(1)), n = {}; for (const k of ['source', 'picture']) if (h.get(k)) n[k] = h.get(k); if (n.source === 'own') delete n.source; return n; };
+addEventListener('hashchange', () => choose(hash()).catch(() => {}));
+requestAnimationFrame(frame);
+choose(hash()).catch(() => choose({ source: 'storm', picture: 'all' })).finally(() => ready(api.now()));
+</script>
+</body>
+</html>
