@@ -1,0 +1,50 @@
+# Saves the Sun's readings for glitch toTheMoon, one file per UTC day, on the branch "sun".
+# NOAA keeps seven days, so a run that fails is made up for by a later one. A failure opens an issue.
+name: Sun
+on:
+  schedule:
+    - cron: '23 1,7,13,19 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/sun.yml', '.github/sun/**']
+permissions:
+  contents: write
+  issues: write
+concurrency: sun
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            /.github/
+            /assets/js/glitch-tothemoon.mjs
+          sparse-checkout-cone-mode: false
+      - name: Open the archive
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          code=0; git ls-remote --exit-code --heads origin sun || code=$?
+          if [ $code = 0 ]; then git fetch --depth 1 origin sun && git worktree add --no-checkout -B sun ../sun FETCH_HEAD
+          elif [ $code = 2 ]; then git worktree add --orphan -b sun ../sun
+          else exit $code; fi
+          cd ../sun && git config extensions.worktreeConfig true && git config --worktree core.sparseCheckout false && { git rev-parse -q --verify HEAD && git reset --hard || true; }
+      - name: Collect
+        id: collect
+        run: node .github/sun/collect.mjs ../sun assets/js/glitch-tothemoon.mjs
+      - name: Save
+        if: ${{ !cancelled() && steps.collect.outcome != 'skipped' }}
+        run: |
+          cd ../sun && git add -A
+          git diff --cached --quiet || { git commit -qm "Sun $(date -u +%F)" && git push origin sun; }
+      - name: Report
+        if: failure()
+        run: |
+          open=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search 'in:title "Sun: a day is missing"' --json number --jq length)
+          [ "$open" != 0 ] || gh issue create -R "$GITHUB_REPOSITORY" --title 'Sun: a day is missing' --assignee rischkong \
+            --body "The collector for glitch toTheMoon failed: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID . NOAA keeps seven days, so it has to run again within that time. Close this issue once it does."
