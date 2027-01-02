@@ -126,7 +126,17 @@
   </figure>
   <div class="container walls-text walls-who">
     <p>We are Myrthe Decosa and Riško Goodlife, an artist duo. We bend electrical fields in real time, let neural networks misread the world, and bring what comes back into physical space. Shown at ZKM Karlsruhe, FILE São Paulo and WIRED NextFest. <a href="/about/">About us</a></p>
-    
+    <div class="walls-talk" id="walls-talk" hidden>
+  <p class="walls-talk-link"><a href="https://zeeg.me/nice/20-minutes-with-us" rel="nofollow noopener noreferrer">20 minutes with us</a></p>
+  <p>By FaceTime, WhatsApp or phone, any day, at any hour. Or just call: <a class="walls-talk-phone" href="tel:+491727348084">+49 172 7348084</a></p>
+  <p class="walls-talk-note">The link opens our calendar at Zeeg in Berlin. <a href="/privacy/#talk">What happens to your data</a></p>
+</div>
+<script>
+(function () {
+  var scan = (history.state && history.state.scan) || /^#hi(=|$)/.test(location.hash) || /[?&]utm_source=(w\d\d|interior-[a-z0-9-]+)(&|$)/.test(location.search);
+  if (scan) document.getElementById('walls-talk').hidden = false;
+})();
+</script>
   </div>
   <figure>
     <img src="/assets/images/works-for-walls/small.jpg" srcset="/assets/images/works-for-walls/small-800.jpg 800w, /assets/images/works-for-walls/small.jpg 1600w" sizes="100vw" width="1600" height="900" alt="One small print of a black diamond in a white glow, alone on a large empty wall beside a patch of sunlight." loading="lazy" decoding="async">
@@ -285,7 +295,7 @@
   var m = /^#hi=([^&#]{1,200})$/.exec(location.hash), box = document.getElementById('walls-hello'), name;
   if (!m) return;
   try { name = decodeURIComponent(m[1].replace(/\+/g, ' ')).normalize('NFC').trim(); } catch (e) { return; }
-  if (window.history && history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+  if (window.history && history.replaceState) history.replaceState({ scan: true }, '', location.pathname + location.search);
   if (!/^[\p{L}\p{M} .,&'’\-]{1,40}$/u.test(name)) return; // letters only: no digits, links or markup
   function close() { box.classList.remove('is-on'); setTimeout(function () { box.hidden = true; }, 500); }
   box.querySelector('button').addEventListener('click', close);
